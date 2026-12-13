@@ -48,10 +48,12 @@ DISTFILES += \
     qml/auth/YouTubeLogin.qml \
     qml/Backend.qml \
     qml/logic.js \
+    qml/IconDefinitions.js \
     qml/MprisControls.qml \
     qml/pages/HomePage.qml \
     qml/pages/TubeNavigation.qml \
     qml/pages/TubeHeader.qml \
+    qml/pages/TubeFeedHeading.qml \
     qml/pages/TubePage.qml \
     qml/pages/TubeArtwork.qml \
     qml/pages/TubeCollectionCard.qml \
@@ -87,6 +89,7 @@ DISTFILES += \
     qml/pages/SearchPage.qml \
     qml/pages/VideoPage.qml \
     qml/pages/TransportControls.qml \
+    qml/pages/TubePlaybackBack.qml \
     qml/pages/SubscriptionsPage.qml \
     qml/pages/ChannelPage.qml \
     qml/pages/SettingsPage.qml \

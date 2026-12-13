@@ -3,9 +3,12 @@
 from pathlib import Path
 import os
 import argparse
+import json
 os.chdir(Path(__file__).resolve().parent.parent)
 import cairosvg
 icons={
+'filter-silica':'<path d="M3 4h18l-7 8v7l-4 2v-9L3 4z"/>',
+'follow-filled':'<path fill="currentColor" stroke="none" d="M4 18c3-4 3-7 3-9a5 5 0 0 1 10 0c0 2 0 5 3 9H4zm6 2h4a2 2 0 0 1-4 0z"/>',
 'home':'<path d="M3 10l9-7 9 7v11h-6v-7H9v7H3z"/>',
 'search':'<circle cx="10.5" cy="10.5" r="6.5"/><path d="m16 16 5 5"/>',
 'subscriptions':'<rect x="3" y="8" width="18" height="13" rx="2"/><path d="M6 5h12M9 2h6m-5 10 5 2.5-5 2.5z"/>',
@@ -34,11 +37,24 @@ icons={
 'filter':'<path d="M3 5h18M6 12h12m-9 7h6"/><circle cx="7" cy="5" r="2"/><circle cx="15" cy="12" r="2"/>'}
 Path('qml/pages/tube-icons').mkdir(exist_ok=True)
 parser = argparse.ArgumentParser(description=__doc__)
+parser.add_argument('--verify', action='store_true', help='Check reproducible exports without changing files')
 parser.add_argument('--only', choices=sorted(icons), help='Regenerate one icon pair')
 args = parser.parse_args()
+preserved = set(json.loads(Path("tools/ui-icon-variants.json").read_text())["preserved"])
+if args.only in preserved:
+    parser.error("This legacy raster is preserved; its exact historical vector master is not recorded.")
 for name,shape in icons.items():
+    if name in preserved:
+        continue
     if args.only and name != args.only:
         continue
     for suffix,col in [('light','#ffffff'),('dark','#151515')]:
-        svg=f'<svg xmlns="http://www.w3.org/2000/svg" width="144" height="144" viewBox="0 0 24 24"><g fill="none" stroke="{col}" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round">{shape}</g></svg>'
-        cairosvg.svg2png(bytestring=svg.encode(),write_to=f'qml/pages/tube-icons/{name}-{suffix}.png')
+        stroke_width = 0.85 if name == 'filter-silica' else 1.65
+        svg=f'<svg xmlns="http://www.w3.org/2000/svg" width="144" height="144" viewBox="0 0 24 24"><g fill="none" stroke="{col}" stroke-width="{stroke_width}" color="{col}" stroke-linecap="round" stroke-linejoin="round">{shape}</g></svg>'
+        target=Path(f'qml/pages/tube-icons/{name}-{suffix}.png')
+        rendered=cairosvg.svg2png(bytestring=svg.encode())
+        if args.verify:
+            if not target.exists() or target.read_bytes()!=rendered:
+                raise SystemExit('Export differs: '+str(target))
+        else:
+            target.write_bytes(rendered)

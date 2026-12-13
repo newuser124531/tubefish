@@ -7,6 +7,7 @@ import "../../qml/logic.js" as Logic
 
 Item {
     id: app
+    property string iconStyle: "sailfish"
     width: 800; height: 640
     property string densitySetting: "balanced"
     property string textSetting: "medium"
@@ -36,13 +37,15 @@ Item {
     Component { id:iconComponent; Pages.TubeIconAction { glyph:"settings"; showLabel:false } }
     Component { id:headerComponent; Pages.TubeHeader { title:"A longer screen title"; rootPage:true; settings:true; brand:true; filterAvailable:true; refreshAvailable:true } }
     Component { id:navComponent; Pages.TubeNavigation { width:640 } }
-    Component { id:glyphComponent; Pages.TubeNavIcon { width:96 } }
-    Component { id:rowComponent; Pages.TubeActionRow { width:360; title:"Add to playlist"; glyph:"playlist"; originalArtwork:true } }
+    Component { id:glyphComponent; Pages.TubeNavIcon {} }
+    Component { id:feedComponent; Pages.TubeFeedHeading { width:640; caption:"Latest from YouTube" } }
+    Component { id:tabsComponent; Pages.TubeTabs { width:640; options:[{key:"video",title:"Videos"},{key:"channel",title:"Channels"},{key:"playlist",title:"Playlists"}] } }
+    Component { id:rowComponent; Pages.TubeActionRow { width:360; title:"Add to playlist"; glyph:"playlist" } }
 
     TestCase {
         name: "AdaptiveLayout"
         when: windowShown
-        function init() { app.densitySetting="balanced";app.textSetting="medium";app.iconSetting="medium";app.topSafeInset=0;app.bottomSafeInset=0 }
+        function init() { app.iconStyle="sailfish";app.densitySetting="balanced";app.textSetting="medium";app.iconSetting="medium";app.topSafeInset=0;app.bottomSafeInset=0 }
 
         function test_text_and_icon_preferences_change_actual_controls() {
             var button=createTemporaryObject(buttonComponent,app)
@@ -116,29 +119,32 @@ Item {
             glyph.kind="channels"
             compare(glyph.nativeName,"icon-m-users")
             glyph.kind="subscriptions"
-            compare(glyph.nativeName,"icon-m-browser-notifications")
+            compare(glyph.nativeName,"icon-m-users")
             glyph.kind="grip"
             var bars=findChild(glyph,"dragBars")
             verify(bars.visible)
             compare(glyph.source.toString(),"")
             app.Window.window.update();verify(waitForRendering(glyph))
-            var shot=grabImage(glyph)
-            verify(shot.red(48,30)>200)
-            verify(shot.red(48,48)>200)
-            verify(shot.red(48,66)>200)
-            verify(shot.red(48,39)<100)
-            verify(shot.red(48,57)<100)
+            var shot=grabImage(glyph), bands=0,previous=false
+            verify(glyph.width <= Theme.iconSizeSmall*0.70)
+            for(var y=0;y<Math.floor(glyph.height);y++) {
+                var bright=shot.red(Math.floor(glyph.width/2),y)>180
+                if(bright&&!previous)bands++
+                previous=bright
+            }
+            compare(bands,3)
         }
 
         function test_original_action_row_artwork_and_chevron() {
+            app.iconStyle="original"
             var row=createTemporaryObject(rowComponent,app)
             var leading=findChild(row,"actionRowGlyph"), trailing=findChild(row,"actionRowChevron")
-            verify(leading.originalArtwork)
-            verify(trailing.originalArtwork)
+            compare(leading.definition.artwork,"playlist")
+            compare(trailing.definition.artwork,"chevron")
             verify(leading.source.toString().indexOf("playlist-light.png")>=0)
             verify(trailing.source.toString().indexOf("chevron-light.png")>=0)
             var kinds=["save","playlist","download","audio","share","addqueue","next","queue","copy","external","subscribe","check","channels","delete","close"]
-            var glyph=createTemporaryObject(glyphComponent,app,{originalArtwork:true})
+            var glyph=createTemporaryObject(glyphComponent,app,{})
             for(var i=0;i<kinds.length;i++) {
                 glyph.kind=kinds[i]
                 compare(glyph.nativeName,"")
@@ -148,7 +154,7 @@ Item {
         }
 
         function test_source_marks_keep_colour_with_both_ink_colours() {
-            var glyph=createTemporaryObject(glyphComponent,app,{kind:"youtube"})
+            var glyph=createTemporaryObject(glyphComponent,app,{kind:"youtube",width:96})
             var mark=findChild(glyph,"serviceMark")
             verify(mark.visible)
             compare(glyph.source.toString(),"")
@@ -169,5 +175,54 @@ Item {
             verify(coloured>10)
             grabImage(glyph).save("release/source-icon-colour.png")
         }
+        function test_one_style_updates_buttons_rows_and_action_icons_together() {
+            var button=createTemporaryObject(buttonComponent,app,{glyph:"download"})
+            var row=createTemporaryObject(rowComponent,app,{glyph:"download"})
+            var action=createTemporaryObject(iconComponent,app,{glyph:"download"})
+            var glyphs=[findChild(button,"buttonGlyph"),findChild(row,"actionRowGlyph"),findChild(action,"actionGlyph")]
+            for(var i=0;i<glyphs.length;i++)compare(glyphs[i].nativeName,"icon-m-cloud-download")
+            app.iconStyle="original";wait(1)
+            for(var j=0;j<glyphs.length;j++)verify(glyphs[j].source.toString().indexOf("download-light.png")>=0)
+            app.iconStyle="sailfish";wait(1)
+            for(var k=0;k<glyphs.length;k++)compare(glyphs[k].nativeName,"icon-m-cloud-download")
+        }
+        function test_following_label_has_room_at_narrow_widths_and_large_scales() {
+            app.textSetting="large";app.iconSetting="large";app.densitySetting="compact"
+            var heading=createTemporaryObject(feedComponent,app,{width:320})
+            var button=findChild(heading,"followingButton"),label=findChild(button,"buttonLabel")
+            wait(1)
+            verify(heading.stacked)
+            verify(!label.truncated)
+            verify(label.contentWidth<=label.width+1)
+            verify(button.x>=0 && button.x+button.width<=heading.width+1)
+            verify(button.y+button.height<=heading.height+1)
+            heading.width=220;wait(1)
+            verify(!label.truncated)
+            verify(label.contentWidth<=label.width+1)
+            verify(label.height+2*app.uiPaddingSmall<=button.height+1)
+            heading.width=800;wait(1)
+            verify(!label.truncated)
+        }
+        function test_tabs_wrap_before_their_labels_are_cut() {
+            app.textSetting="large";app.densitySetting="compact"
+            var tabs=createTemporaryObject(tabsComponent,app,{width:320})
+            wait(1)
+            verify(tabs.columns<3)
+            verify(tabs.width/tabs.columns>=tabs.minimumItemWidth-1)
+            verify(tabs.height>=tabs.rowHeight*2)
+            tabs.width=1000;wait(1)
+            compare(tabs.columns,3)
+            compare(tabs.height,tabs.rowHeight)
+        }
+        function test_small_accept_is_scaled_in_a_normal_action_box() {
+            var select=createTemporaryObject(glyphComponent,app,{kind:"select-all"})
+            var normal=createTemporaryObject(glyphComponent,app,{kind:"settings"})
+            var rendered=findChild(select,"monochromeGlyph")
+            compare(select.nativeName,"icon-s-accept")
+            compare(select.width,normal.width)
+            verify(rendered.width>=normal.width*0.85 && rendered.width<=normal.width)
+            compare(rendered.sourceSize.width,Math.ceil(rendered.width))
+        }
+
     }
 }

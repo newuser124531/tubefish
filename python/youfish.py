@@ -4964,7 +4964,7 @@ def _subs_path():
 # --------------------------------------------------------------------------- #
 # Settings (a small JSON file the app owns) + Shorts filtering.
 # --------------------------------------------------------------------------- #
-_SETTINGS_DEFAULTS = {"ui_canvas": "ambience", "ui_density": "balanced", "ui_text": "medium", "ui_icons": "medium",
+_SETTINGS_DEFAULTS = {"ui_canvas": "ambience", "ui_density": "balanced", "ui_text": "medium", "ui_icons": "medium", "ui_icon_style": "sailfish",
                       "web_block_third_party": True, "web_tracking_protection": True, "web_do_not_track": True,
                       "default_search_source": "youtube", "double_tap_seek": True, "queue_autoplay": True,
                       "hide_shorts": True, "sponsorblock": False,
@@ -5081,6 +5081,7 @@ def set_interface_preference(key, value):
                "ui_density": ("compact", "balanced", "comfortable"),
                "ui_text": ("small", "medium", "large"),
                "ui_icons": ("small", "medium", "large"),
+               "ui_icon_style": ("sailfish", "original"),
                "default_search_source": ("youtube", "peertube", "dailymotion", "archive")}
     switches = ("web_block_third_party", "web_tracking_protection", "web_do_not_track", "double_tap_seek", "queue_autoplay")
     if not ((key in choices and isinstance(value, str) and value in choices[key]) or

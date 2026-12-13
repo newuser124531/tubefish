@@ -57,11 +57,12 @@ TubePage {
                 id: newItem
                 width: parent.width
                 height: Theme.itemSizeMedium
-                Image {
+                TubeNavIcon {
                     id: plusIcon
                     anchors { left: parent.left; leftMargin: Theme.horizontalPageMargin
                               verticalCenter: parent.verticalCenter }
-                    source: "image://theme/icon-m-add"
+                    kind: "add"
+                    highlighted: newItem.highlighted
                     width: Theme.iconSizeMedium; height: width
                 }
                 Label {

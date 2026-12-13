@@ -1,21 +1,25 @@
-# TubeFish 0.5.6
+# TubeFish 0.5.7
 
-- Fix shared-player ownership when returning from video B to the older video A.
-  B remains in the mini-player; **Play this video** resumes A safely. Stale
-  controls and delayed callbacks cannot change the newer video.
-- Use the system ambience by default for new installations, theme colours and
-  standard Silica action icons. Preserve saved appearance preferences.
-- Improve touch sizes, press feedback and replay-button layout with large text.
-- Include the revised Sailfish launcher icon at every density.
-- Complete the pinned-source, file-by-file licensing audit; restore inherited
-  renderer notices and bundle the required licence texts and provenance.
+- Choose **Sailfish** or **TubeFish original** icons in Settings → Appearance.
+  Both are included in one package. A shared mapping keeps the same action
+  consistent in menus, quick actions, the player, Library and Settings.
+- Apply the selected Sailfish glyphs, including cloud downloads, users for
+  Following, the filled Follow bell, plain CC and the scaled selection tick.
+  Saved items retain their symbol. Source identity marks retain their colours.
+- Keep three dots for actions and smaller three-bar handles for queue dragging.
+  Rows lift into a floating preview with a destination marker and edge scrolling.
+- Prevent Following and source/tab controls from clipping. Compact Search hides
+  the per-row quick-action strip; all actions remain available under three dots.
+- Preserve the player icon interface and verify live icon switching in playback
+  controls and all five playback menu sections.
+- Correct provenance classifications for preserved legacy raster variants without
+  changing their bytes. Required third-party notices and licence texts remain.
 
-The user confirmed that the 0.5.6 candidate works well on device. Offline and
-Qt Quick checks accompany the release. This RPM rebuilds runtime assets around
-the unchanged verified 0.5.5 ARM64 executable; it is not a fresh native build.
-Upgrade over the existing package to preserve data and settings.
+The earlier shared-player ownership fix and revised launcher icon are retained.
+Upgrade the existing package to preserve data and settings. Automated checks do
+not replace the [phone checks](docs/TEST-BUILD.md) for this version. Build logs,
+source and package hashes accompany the release.
 
 Existing provider, remembered-session, optional-helper and Android browser
 handoff limitations remain in [STATUS.md](docs/STATUS.md) and
-[DEPENDENCY-REVIEW.md](docs/DEPENDENCY-REVIEW.md). Full Silica/Harbour compliance
-and the lockscreen media widget are not certified by this release.
+[DEPENDENCY-REVIEW.md](docs/DEPENDENCY-REVIEW.md).

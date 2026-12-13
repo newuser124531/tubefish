@@ -40,7 +40,7 @@ TubePage {
                 onClicked: { app.backend.searchSuggestions = !app.backend.searchSuggestions; app.backend.setSetting("search_suggestions", app.backend.searchSuggestions) }
             }
             ValueButton { label: qsTr("SponsorBlock"); value: app.backend.sponsorBlock ? qsTr("On") : qsTr("Off"); onClicked: pageStack.push(Qt.resolvedUrl("SponsorBlockPage.qml")) }
-            TubeActionRow { x:Theme.horizontalPageMargin; width:parent.width-2*x; glyph:"shield"; title:qsTr("Web protection"); subtitle:qsTr("Sign-in browser protection"); onClicked:pageStack.push(Qt.resolvedUrl("TubeSettingsDetailPage.qml"),{section:"web"}) }
+            TubeActionRow { x:Theme.horizontalPageMargin; width:parent.width-2*x; glyph:"web-protection"; title:qsTr("Web protection"); subtitle:qsTr("Sign-in browser protection"); onClicked:pageStack.push(Qt.resolvedUrl("TubeSettingsDetailPage.qml"),{section:"web"}) }
             SectionHeader { text: qsTr("Content") }
 
             TubeToggle {
@@ -78,9 +78,9 @@ TubePage {
             Column { width:parent.width; spacing:Theme.paddingSmall; visible:page.section === "playback"
             SectionHeader { text: qsTr("Playback") }
 
-            TubeActionRow { x:Theme.horizontalPageMargin; width:parent.width-2*x; glyph:"settings"; title:qsTr("Quality"); subtitle:app.backend.defaultQuality==="0" ? qsTr("Best available") : app.backend.defaultQuality+"p"; onClicked:pageStack.push(Qt.resolvedUrl("TubeSettingsDetailPage.qml"),{section:"quality"}) }
+            TubeActionRow { x:Theme.horizontalPageMargin; width:parent.width-2*x; glyph:"quality"; title:qsTr("Quality"); subtitle:app.backend.defaultQuality==="0" ? qsTr("Best available") : app.backend.defaultQuality+"p"; onClicked:pageStack.push(Qt.resolvedUrl("TubeSettingsDetailPage.qml"),{section:"quality"}) }
             TubeActionRow { x:Theme.horizontalPageMargin; width:parent.width-2*x; glyph:"captions"; title:qsTr("Captions"); subtitle:app.backend.captionLang || qsTr("Off"); onClicked:pageStack.push(Qt.resolvedUrl("TubeSettingsDetailPage.qml"),{section:"captions"}) }
-            TubeActionRow { x:Theme.horizontalPageMargin; width:parent.width-2*x; glyph:"play"; title:qsTr("Gestures"); subtitle:qsTr("Double-tap seek"); onClicked:pageStack.push(Qt.resolvedUrl("TubeSettingsDetailPage.qml"),{section:"gestures"}) }
+            TubeActionRow { x:Theme.horizontalPageMargin; width:parent.width-2*x; glyph:"gestures"; title:qsTr("Gestures"); subtitle:qsTr("Double-tap seek"); onClicked:pageStack.push(Qt.resolvedUrl("TubeSettingsDetailPage.qml"),{section:"gestures"}) }
             TubeToggle { text:qsTr("Autoplay next queued video"); checked:app.backend.queueAutoplay; enabled:app.backend.settingsLoaded && !app.backend.interfaceSaving; onClicked:app.backend.interfacePreference("queue_autoplay",!checked) }
 
             TubeToggle {
@@ -196,11 +196,12 @@ TubePage {
                     model:[{title:qsTr("Surface"),key:"ui_canvas",values:["ambience","editorial"],labels:[qsTr("Wallpaper"),qsTr("Plain")]},
                            {title:qsTr("Density"),key:"ui_density",values:["compact","balanced","comfortable"],labels:[qsTr("Compact"),qsTr("Balanced"),qsTr("Comfortable")]},
                            {title:qsTr("Text size"),key:"ui_text",values:["small","medium","large"],labels:[qsTr("Small"),qsTr("Medium"),qsTr("Large")]},
+                           {title:qsTr("Icon style"),key:"ui_icon_style",values:["sailfish","original"],labels:[qsTr("Sailfish"),qsTr("TubeFish original")]},
                            {title:qsTr("Icon size"),key:"ui_icons",values:["small","medium","large"],labels:[qsTr("Small"),qsTr("Medium"),qsTr("Large")]}]
                     Column {
                         id:choice; x:Theme.horizontalPageMargin; width:parent.width-2*x; spacing:Theme.paddingSmall
                         property var option:modelData
-                        property string selected:({ui_canvas:app.backend.uiCanvas,ui_density:app.backend.uiDensity,ui_text:app.backend.uiText,ui_icons:app.backend.uiIcons})[option.key]
+                        property string selected:({ui_canvas:app.backend.uiCanvas,ui_density:app.backend.uiDensity,ui_text:app.backend.uiText,ui_icons:app.backend.uiIcons,ui_icon_style:app.backend.uiIconStyle})[option.key]
                         Label { text:choice.option.title; font.pixelSize:Theme.fontSizeSmall * app.textScale; font.weight:Font.Medium; color:app.textInk }
                         Row {
                             width:parent.width; spacing:Theme.paddingSmall
@@ -208,7 +209,7 @@ TubePage {
                                 model:choice.option.values
                                 TubeButton {
                                     width:(parent.width-(choice.option.values.length-1)*parent.spacing)/choice.option.values.length
-                                    text:choice.option.labels[index]; compact:true; emphasized:choice.selected===modelData
+                                    text:choice.option.labels[index]; compact:true; wrapText:true; emphasized:choice.selected===modelData
                                     enabled:app.backend.settingsLoaded && !app.backend.interfaceSaving
                                     onClicked:app.backend.interfacePreference(choice.option.key,modelData)
                                 }
@@ -221,7 +222,7 @@ TubePage {
                 width:parent.width; spacing:Theme.paddingMedium; visible:page.section==="links"
                 TubeActionRow { x:Theme.horizontalPageMargin; width:parent.width-2*x; glyph:"link"; title:qsTr("Supported links"); subtitle:"youtube.com · youtu.be · PeerTube · Vimeo · Dailymotion"; enabled:false }
                 Label { x:Theme.horizontalPageMargin; width:parent.width-2*x; text:qsTr("System dispatch and Android forwarding depend on Sailfish. Copy a link to open it directly."); wrapMode:Text.Wrap; color:Theme.secondaryColor; font.pixelSize:Theme.fontSizeSmall * app.textScale }
-                TubeActionRow { x:Theme.horizontalPageMargin; width:parent.width-2*x; glyph:"copy"; title:qsTr("Open copied link"); onClicked:app.openCopiedLink() }
+                TubeActionRow { x:Theme.horizontalPageMargin; width:parent.width-2*x; glyph:"links"; title:qsTr("Open copied link"); onClicked:app.openCopiedLink() }
                 SectionHeader { text:qsTr("Native browser routing") }
                 Label { x:Theme.horizontalPageMargin; width:parent.width-2*x; wrapMode:Text.Wrap; color:app.textInk; font.pixelSize:Theme.fontSizeSmall*app.textScale; text:qsTr("This optional chooser changes native HTTP and HTTPS defaults. Supported media links ask to open in TubeFish; other links continue to Jolla Browser. Both existing defaults must be Jolla Browser.") }
                 TubeActionRow { x:Theme.horizontalPageMargin; width:parent.width-2*x; glyph:"copy"; title:qsTr("Copy setup command"); subtitle:qsTr("Run as the normal phone user."); onClicked:{Clipboard.text="python3 /usr/share/harbour-tubefish/tools/android-links.py enable";app.showToast(qsTr("Run the copied command in Terminal"))} }
@@ -237,12 +238,12 @@ TubePage {
                 Label { x:Theme.horizontalPageMargin; width:parent.width-2*x; text:qsTr("Applies to the next sign-in. If login fails, check cookie compatibility."); wrapMode:Text.Wrap; color:app.textMuted; font.pixelSize:Theme.fontSizeExtraSmall * app.textScale }
                 Label { x:Theme.horizontalPageMargin; width:parent.width-2*x; text:qsTr("Native playback"); font.weight:Font.DemiBold; color:app.textInk }
                 TubeActionRow { x:Theme.horizontalPageMargin; width:parent.width-2*x; glyph:"account"; title:qsTr("Account use"); subtitle:qsTr("Account-free by default"); onClicked:pageStack.push(Qt.resolvedUrl("TubeAccountsPage.qml")) }
-                TubeActionRow { x:Theme.horizontalPageMargin; width:parent.width-2*x; glyph:"play"; title:qsTr("SponsorBlock"); subtitle:app.backend.sponsorBlock ? qsTr("On") : qsTr("Off"); onClicked:pageStack.push(Qt.resolvedUrl("SponsorBlockPage.qml")) }
+                TubeActionRow { x:Theme.horizontalPageMargin; width:parent.width-2*x; glyph:"sponsorblock"; title:qsTr("SponsorBlock"); subtitle:app.backend.sponsorBlock ? qsTr("On") : qsTr("Off"); onClicked:pageStack.push(Qt.resolvedUrl("SponsorBlockPage.qml")) }
                 Label { x:Theme.horizontalPageMargin; width:parent.width-2*x; text:qsTr("No general native ad blocker. SponsorBlock skips marked segments."); wrapMode:Text.Wrap; color:app.textMuted; font.pixelSize:Theme.fontSizeExtraSmall * app.textScale }
             }
             Column {
                 width:parent.width; spacing:Theme.paddingMedium; visible:page.section==="about"
-                Label { x:Theme.horizontalPageMargin; width:parent.width-2*x; text:"TubeFish 0.5.5"; font.pixelSize:Theme.fontSizeLarge * app.textScale }
+                Label { x:Theme.horizontalPageMargin; width:parent.width-2*x; text:"TubeFish 0.5.7"; font.pixelSize:Theme.fontSizeLarge * app.textScale }
                 TubeActionRow { x:Theme.horizontalPageMargin; width:parent.width-2*x; glyph:"settings"; title:qsTr("Playback tools"); subtitle:"yt-dlp · ffmpeg"; onClicked:pageStack.push(Qt.resolvedUrl("ProvidersPage.qml")) }
                 Label { x:Theme.horizontalPageMargin; width:parent.width-2*x; text:qsTr("Native video client derived from FinTube. GPLv3."); wrapMode:Text.Wrap; color:Theme.secondaryColor; font.pixelSize:Theme.fontSizeSmall * app.textScale }
             }

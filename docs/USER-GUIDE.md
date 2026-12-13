@@ -81,7 +81,7 @@ Open the gear, then select the relevant Settings section.
 
 | Section | Controls and scope |
 | --- | --- |
-| Appearance | Editorial or Wallpaper surface; Compact, Balanced or Comfortable density; independent Small, Medium or Large text and icon sizes. The preview reflects these choices. Some inherited controls retain system sizing. |
+| Appearance | Sailfish (default) or TubeFish original icon style, applied throughout the app; Editorial or Wallpaper surface; Compact, Balanced or Comfortable density; independent Small, Medium or Large text and icon sizes. The preview reflects these choices. Some inherited controls retain system sizing. |
 | Playback | Preferred quality, caption language, double-tap seeking, queue autoplay, hardware decoding, portrait fullscreen, equalizer and volume boost. Available streams and captions depend on the source. Hardware decoding is experimental and applies to the next video. |
 | Downloads | Choose a writable media folder or reset to the app folder. |
 | Sources | Choose the default discovery provider and configure PeerTube discovery. |

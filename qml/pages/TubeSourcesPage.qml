@@ -13,8 +13,8 @@ TubePage {
             Repeater {
                 model: [{key:"youtube",title:"YouTube",glyph:"youtube",desc:qsTr("Search, playback, downloads")},
                         {key:"peertube",title:"PeerTube",glyph:"peertube",desc:qsTr("Global search or custom server")},
-                        {key:"dailymotion",title:"Dailymotion",glyph:"play",desc:qsTr("Public search")},
-                        {key:"archive",title:"Internet Archive",glyph:"play",desc:qsTr("Public search")}]
+                        {key:"dailymotion",title:"Dailymotion",glyph:"source",desc:qsTr("Public search")},
+                        {key:"archive",title:"Internet Archive",glyph:"source",desc:qsTr("Public search")}]
                 TubeActionRow {
                     x:Theme.horizontalPageMargin; width:parent.width-2*x; glyph:app.backend.defaultSearchSource===modelData.key ? "check" : modelData.glyph
                     title:modelData.title; subtitle:modelData.desc; enabled:app.backend.settingsLoaded && !app.backend.interfaceSaving

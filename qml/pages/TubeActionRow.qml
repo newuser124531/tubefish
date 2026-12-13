@@ -6,7 +6,7 @@ BackgroundItem {
     property string title: ""
     property string subtitle: ""
     property string glyph: ""
-    property bool originalArtwork: false
+    property bool active: false
     property bool flat: false
     height: Math.max(app.minimumTouchSize, (flat ? Theme.itemSizeSmall : Theme.itemSizeMedium)*app.densityScale,
                      words.height + 2 * app.uiPaddingSmall, leadingIcon.height + 2 * app.uiPaddingSmall)
@@ -22,10 +22,10 @@ BackgroundItem {
         id: leadingIcon
         objectName: "actionRowGlyph"
         anchors { left: parent.left; leftMargin: app.uiPaddingMedium; verticalCenter: parent.verticalCenter }
-        ink: action.highlighted ? Theme.highlightColor : app.textInk
+        ink: action.highlighted || action.active ? Theme.highlightColor : app.textInk
         kind: action.glyph || "more"
-        originalArtwork: action.originalArtwork
-        visible: action.glyph.length > 0
+        active: action.active
+        visible: action.glyph.length > 0 && hasGlyph
         width: visible ? Theme.iconSizeSmall*app.iconScale : 0
     }
     Column {
@@ -57,7 +57,6 @@ BackgroundItem {
         anchors { right: parent.right; rightMargin: app.uiPaddingMedium; verticalCenter: parent.verticalCenter }
         ink: action.highlighted ? Theme.secondaryHighlightColor : app.textMuted
         kind: "chevron"
-        originalArtwork: action.originalArtwork
         width: Theme.iconSizeSmall * 0.68 * app.iconScale
         opacity: 0.65
     }

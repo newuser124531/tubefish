@@ -67,7 +67,7 @@ Item {
             objectName: "headerActions"
             anchors { right: parent.right; rightMargin: app.uiPaddingSmall }
             y: body.stacked ? heading.height : (heading.height-height)/2
-            TubeIconAction { visible: header.selecting; width: visible ? app.iconActionSize : 0; showLabel: false; glyph: "check"; label: qsTr("Select all visible"); onClicked: header.selection.selectAll() }
+            TubeIconAction { visible: header.selecting; width: visible ? app.iconActionSize : 0; showLabel: false; glyph: "select-all"; label: qsTr("Select all visible"); onClicked: header.selection.selectAll() }
             Item {
                 width: visible ? app.iconActionSize : 0; height: app.iconActionSize
                 visible: !header.selecting && header.refreshAvailable

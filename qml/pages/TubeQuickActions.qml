@@ -11,7 +11,7 @@ Row {
     height:visible ? app.iconActionSize : 0
     spacing:0
     Repeater {
-        model:[{glyph:quick.saved ? "check" : "save",label:quick.saved ? qsTr("Saved") : qsTr("Save"),action:"save"},{glyph:quick.downloaded ? "check" : "download",label:quick.downloaded ? qsTr("Downloaded") : qsTr("Download"),action:"download"},{glyph:"playlist",label:qsTr("Add to playlist"),action:"playlist"}]
+        model:[{glyph:"watch-later",label:quick.saved ? qsTr("Saved") : qsTr("Save"),action:"save"},{glyph:"download",label:quick.downloaded ? qsTr("Downloaded") : qsTr("Download"),action:"download"},{glyph:"add-playlist",label:qsTr("Add to playlist"),action:"playlist"}]
         TubeIconAction {
             width:Math.min(app.iconActionSize,quick.width/3); height:quick.height; showLabel:false
             glyph:modelData.glyph; label:modelData.label

@@ -55,8 +55,7 @@ CoverBackground {
     CoverActionList {
         enabled: cover.active
         CoverAction {
-            iconSource: cover.playing ? "image://theme/icon-cover-pause"
-                                      : "image://theme/icon-cover-play"
+            iconSource: app.coverIconSource(cover.playing ? "pause" : "play", app.iconStyle)
             onTriggered: cover.toggle()
         }
     }

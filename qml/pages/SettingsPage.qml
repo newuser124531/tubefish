@@ -17,9 +17,9 @@ TubePage {
                 TubeActionRow { x:Theme.horizontalPageMargin; width:parent.width-2*x; glyph:modelData.glyph; title:modelData.name; subtitle:modelData.sub; onClicked:pageStack.push(Qt.resolvedUrl("TubeSettingsDetailPage.qml"),{section:modelData.key}) }
             }
             SectionHeader { text:qsTr("Services and privacy") }
-            TubeActionRow { x:Theme.horizontalPageMargin; width:parent.width-2*x; glyph:"channels"; title:qsTr("Sources"); subtitle:qsTr("Providers and discovery"); onClicked:pageStack.push(Qt.resolvedUrl("TubeSourcesPage.qml")) }
+            TubeActionRow { x:Theme.horizontalPageMargin; width:parent.width-2*x; glyph:"sources"; title:qsTr("Sources"); subtitle:qsTr("Providers and discovery"); onClicked:pageStack.push(Qt.resolvedUrl("TubeSourcesPage.qml")) }
             Repeater {
-                model:[{name:qsTr("Privacy"),glyph:"shield",sub:qsTr("Private viewing, history and web protection"),key:"privacy"},{name:qsTr("Link handling"),glyph:"link",sub:qsTr("External video links"),key:"links"},{name:qsTr("About and tools"),glyph:"info",sub:qsTr("Version and playback tools"),key:"about"}]
+                model:[{name:qsTr("Privacy"),glyph:"privacy",sub:qsTr("Private viewing, history and web protection"),key:"privacy"},{name:qsTr("Link handling"),glyph:"link",sub:qsTr("External video links"),key:"links"},{name:qsTr("About and tools"),glyph:"info",sub:qsTr("Version and playback tools"),key:"about"}]
                 TubeActionRow { x:Theme.horizontalPageMargin; width:parent.width-2*x; glyph:modelData.glyph; title:modelData.name; subtitle:modelData.sub; onClicked:pageStack.push(Qt.resolvedUrl("TubeSettingsDetailPage.qml"),{section:modelData.key}) }
             }
         }

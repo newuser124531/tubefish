@@ -40,7 +40,7 @@ TubePage {
             Row {
                 x:Theme.horizontalPageMargin; width:parent.width-2*x; spacing:Theme.paddingSmall
                 TubeButton { width:(parent.width-parent.spacing)/2; glyph:"search"; compact:true; text:qsTr("Find channels"); onClicked:app.navigateTo("search", "channel") }
-                TubeButton { width:(parent.width-parent.spacing)/2; glyph:"plus"; compact:true; text:qsTr("Import"); enabled:!app.backend.privateSession; onClicked:app.importNewpipe() }
+                TubeButton { width:(parent.width-parent.spacing)/2; glyph:"import"; compact:true; text:qsTr("Import"); enabled:!app.backend.privateSession; onClicked:app.importNewpipe() }
             }
             Label { x:Theme.horizontalPageMargin; width:parent.width-2*x; color:app.textMuted; font.pixelSize:Theme.fontSizeExtraSmall*app.textScale; text:qsTr("%1 channels").arg(page.subscriptions.length) }
         }
@@ -62,7 +62,7 @@ TubePage {
             TubeIconAction {
                 id: unsubscribe; visible:!bulkSelection.active; width:visible ? Theme.itemSizeSmall : 0;
                 anchors { right:parent.right; rightMargin:Theme.paddingSmall; verticalCenter:parent.verticalCenter }
-                glyph:bulkSelection.active ? (bulkSelection.contains(modelData) ? "check" : "plus") : "check"; label:bulkSelection.active ? qsTr("Toggle selection") : qsTr("Unfollow"); showLabel:false; enabled:!app.backend.privateSession
+                glyph:bulkSelection.active ? "selection" : "unfollow"; label:bulkSelection.active ? qsTr("Toggle selection") : qsTr("Unfollow"); showLabel:false; enabled:!app.backend.privateSession
                 onClicked: {
                     if (bulkSelection.active) { bulkSelection.toggle(modelData); return }
                     var row=modelData

@@ -7,6 +7,7 @@ import TubeFish 1.0
 import "pages"
 import "cover"
 import "logic.js" as Logic
+import "IconDefinitions.js" as Icons
 
 ApplicationWindow {
     id: app
@@ -21,6 +22,11 @@ ApplicationWindow {
     readonly property color uiMuted: blend(uiCanvas,uiInk,0.74)
     readonly property color uiLine: blend(uiCanvas,uiInk,0.13)
     readonly property color uiAccent: Theme.highlightColor
+    readonly property string iconStyle: backend.uiIconStyle
+    function coverIconSource(kind, style) {
+        var icon = Icons.coverDefinition(kind, style)
+        return icon.native ? "image://theme/"+icon.native : Qt.resolvedUrl("pages/tube-icons/"+icon.artwork+"-light.png")
+    }
     readonly property bool editorial: backend.uiCanvas === "editorial"
     readonly property color textInk: Theme.primaryColor
     readonly property color textMuted: Theme.secondaryColor

@@ -15,9 +15,11 @@ CC BY 3.0 texts, attribution, pins and inventory accompany the source and RPM.
 The application remains GPLv3; the renderer's original terms and the icon
 background's CC BY 3.0 terms remain identified separately.
 
-Launcher exports come from the committed SVG; standard custom icon pairs with
-recorded geometry name their generator. Remaining raster icons are identified
-as existing TubeFish additions with no editable generator recorded. Screenshots
+Launcher exports come from the committed SVG; custom icon pairs that match the current
+generator output name that generator. Legacy raster variants are preserved;
+`tools/ui-icon-variants.json` records those that differ from the geometry
+reference, checked with CairoSVG 2.8.2. Other rasters are identified as existing
+TubeFish additions with no exact editable master recorded. Screenshots
 are user-supplied captures, with redaction provenance; embedded third-party
 content and marks are not relicensed. The five upstream response fixtures retain
 the same qualification. No downloaded playback-helper executable or platform

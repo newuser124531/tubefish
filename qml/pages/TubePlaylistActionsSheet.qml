@@ -8,7 +8,7 @@ TubeSheet {
     onDismissed: app.closeSheet()
     TubeActionRow {
         x: Theme.horizontalPageMargin; width: parent.width - 2*x
-        glyph: "playlist"; title: qsTr("View playlist"); flat: true
+        glyph: "playlists"; title: qsTr("View playlist"); flat: true
         onClicked: {
             var id = sheet.record.id, name = sheet.record.title
             app.closeSheet()
@@ -16,11 +16,12 @@ TubeSheet {
         }
     }
     Repeater {
-        model: [{key:"save",glyph:sheet.saved ? "check" : "save",title:sheet.saved ? qsTr("Saved to Library") : qsTr("Save playlist")},
+        model: [{key:"save",glyph:"watch-later",title:sheet.saved ? qsTr("Saved to Library") : qsTr("Save playlist")},
                 {key:"download",glyph:"download",title:qsTr("Download videos")},
-                {key:"playlist",glyph:"plus",title:qsTr("Add videos to playlist")}]
+                {key:"playlist",glyph:"add-playlist",title:qsTr("Add videos to playlist")}]
         TubeActionRow {
             x: Theme.horizontalPageMargin; width: parent.width - 2*x
+            active: modelData.key === "save" && sheet.saved
             glyph: modelData.glyph; title: modelData.title; flat: true
             enabled: !app.backend.privateSession && !(modelData.key === "save" && sheet.saved)
             onClicked: {

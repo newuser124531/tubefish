@@ -15,12 +15,12 @@ Item {
         Repeater {
             id:buttons
             model: {
-                var a=[{glyph:"close",label:qsTr("Cancel"),action:"cancel"},{glyph:"check",label:qsTr("All"),action:"all"}]
+                var a=[{glyph:"close",label:qsTr("Cancel"),action:"cancel"},{glyph:"select-all",label:qsTr("All"),action:"all"}]
                 if(bar.videos && bar.mode!=="downloads")a.push({glyph:"download",label:qsTr("Download"),action:"video"})
-                if(bar.videos)a.push({glyph:"playlist",label:qsTr("Playlist"),action:"playlist"})
-                if(bar.videos && bar.mode!=="queue")a.push({glyph:"addqueue",label:qsTr("Queue"),action:"queue"})
+                if(bar.videos)a.push({glyph:"add-playlist",label:qsTr("Playlist"),action:"playlist"})
+                if(bar.videos && bar.mode!=="queue")a.push({glyph:"add-queue",label:qsTr("Queue"),action:"queue"})
                 var remove=({downloads:"delete_downloads",following:"unsubscribe",playlists:"delete_playlists",playlist:"remove_playlist",queue:"remove_queue",history:"remove_history",jobs:"remove_jobs"})[bar.mode]
-                if(remove)a.push({glyph:"delete",label:qsTr("Remove"),action:remove})
+                if(remove)a.push({glyph:bar.mode==="following" ? "unfollow" : ["downloads","playlists"].indexOf(bar.mode)>=0 ? "delete" : "remove",label:qsTr("Remove"),action:remove})
                 a.push({glyph:"more",label:qsTr("More"),action:"more"})
                 return a
             }

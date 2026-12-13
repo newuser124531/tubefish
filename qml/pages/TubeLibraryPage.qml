@@ -31,20 +31,20 @@ TubePage {
                 }
                 TubeCollectionCard {
                     width: (collections.width - (collections.columns-1)*collections.spacing) / collections.columns
-                    title: qsTr("Watch later"); glyph: "save"; artwork: page.watchLaterArt()
+                    title: qsTr("Watch later"); glyph: "watch-later"; artwork: page.watchLaterArt()
                     subtitle: qsTr("%1 saved videos").arg(app.backend.watchLaterIds.length)
                     onClicked: app.openWatchLater()
                 }
             }
             TubeActionRow {
                 x: Theme.horizontalPageMargin; width: parent.width - 2*x
-                glyph: "channels"; title: qsTr("Following"); flat: true
+                glyph: "following"; title: qsTr("Following"); flat: true
                 subtitle: qsTr("%1 channels").arg(app.backend.subscriptions.length + app.backend.sourceFollows.length)
                 onClicked: app.navigateTo("subscriptions")
             }
             TubeActionRow {
                 x: Theme.horizontalPageMargin; width: parent.width - 2*x
-                glyph: "playlist"; title: qsTr("Playlists"); flat: true
+                glyph: "playlists"; title: qsTr("Playlists"); flat: true
                 subtitle: qsTr("%1 collections").arg(app.backend.playlists.length)
                 onClicked: pageStack.push(Qt.resolvedUrl("PlaylistsPage.qml"))
             }
@@ -67,7 +67,7 @@ TubePage {
             }
             TubeActionRow {
                 x: Theme.horizontalPageMargin; width: parent.width - 2*x
-                glyph: "download"; title: qsTr("Download queue"); flat: true
+                glyph: "download-queue"; title: qsTr("Download queue"); flat: true
                 subtitle: qsTr("%1 transfers").arg(app.backend.downloadQueue.length)
                 onClicked: pageStack.push(Qt.resolvedUrl("TubeDownloadQueuePage.qml"))
             }

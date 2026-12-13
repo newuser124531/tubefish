@@ -98,6 +98,7 @@ SilicaItem {
         color: Theme.rgba(Theme.darkPrimaryColor,0.65)
 
         TubeNavIcon {
+            objectName: "playerPlayGlyph"
             highlightColor: root.mediaAccent
             anchors.centerIn: parent
             width: parent.width * 0.40
@@ -132,6 +133,7 @@ SilicaItem {
         TubeNavIcon {
             highlightColor: root.mediaAccent
             id: gearGlyph
+            objectName: "playerSettingsGlyph"
             anchors.centerIn: parent
             width: Theme.iconSizeSmall * 0.85 * root.controlScale
             ink: root.mediaInk
@@ -155,7 +157,7 @@ SilicaItem {
         width:gearButton.width; height:gearButton.height; radius:Theme.paddingSmall
         color:root.currentCaptionLang ? Theme.rgba(Theme.lightPrimaryColor,0.86) : Theme.rgba(Theme.darkPrimaryColor,0.78)
         opacity:root.captionAvailable ? 1 : 0.45
-        Label { anchors.centerIn:parent; text:"CC"; font.pixelSize:Theme.fontSizeSmall * app.textScale; font.weight:Font.DemiBold; color:root.currentCaptionLang ? Theme.darkPrimaryColor : root.mediaInk }
+        TubeNavIcon { objectName:"captionGlyph"; anchors.centerIn:parent; kind:"captions"; width:Theme.iconSizeSmall*root.controlScale; ink:root.currentCaptionLang ? Theme.darkPrimaryColor : root.mediaInk; highlightColor:root.mediaAccent }
         BackgroundItem { anchors.fill:parent; enabled:root.captionAvailable; Accessible.name:qsTr("Captions"); onClicked:{
             if(root.currentCaptionLang)root.captionChosen(null)
             else { root.playbackMenuOpen=true; root.playbackSection="captions" }
@@ -329,10 +331,10 @@ SilicaItem {
                         font.pixelSize: Theme.fontSizeSmall * app.textScale
                         color: root.currentCaptionLang.length > 0 ? root.mediaAccent : root.mediaMuted
                     }
-                    Label { id: cChev
+                    TubeNavIcon { id: cChev
                         anchors { right: parent.right; rightMargin: Theme.horizontalPageMargin
                                   verticalCenter: parent.verticalCenter }
-                        text: "›"; font.pixelSize: Theme.fontSizeLarge * app.textScale; color: root.mediaMuted }
+                        kind:"disclosure"; width:Theme.iconSizeSmall*0.65; ink:root.mediaMuted; highlightColor:root.mediaAccent }
                     BackgroundItem { id: cRow; anchors.fill: parent
                         onClicked: { root.playbackSection = "captions"; root.interacted() } }
                 }
@@ -340,23 +342,31 @@ SilicaItem {
                     visible: root.audioAvailable
                     width: mainCol.width; height: Math.max(Theme.itemSizeSmall, Theme.fontSizeSmall * app.textScale + 2*Theme.paddingSmall)
                     color: aRow.highlighted ? Theme.rgba(Theme.lightPrimaryColor,0.20) : "transparent"
+                    TubeNavIcon {
+                        id: audioTrackGlyph
+                        objectName: "audioTrackGlyph"
+                        anchors { left:parent.left; leftMargin:Theme.horizontalPageMargin; verticalCenter:parent.verticalCenter }
+                        kind: "audio-track"
+                        width: Theme.iconSizeSmall*0.8
+                        ink: root.mediaInk
+                    }
                     Label {
-                        anchors { left: parent.left; leftMargin: Theme.horizontalPageMargin
+                        anchors { left: audioTrackGlyph.right; leftMargin: Theme.paddingSmall
                                   verticalCenter: parent.verticalCenter }
                         text: qsTr("Audio"); font.pixelSize: Theme.fontSizeSmall * app.textScale; color: root.mediaInk
                     }
                     Label {
                         anchors { right: aChev.left; rightMargin: Theme.paddingSmall
                                   verticalCenter: parent.verticalCenter
-                                  left: parent.left; leftMargin: root.width * 0.28 }
+                                  left: parent.left; leftMargin: Math.max(Theme.iconSizeSmall+Theme.horizontalPageMargin*2,root.width*0.35) }
                         text: root.currentAudioName()
                         truncationMode: TruncationMode.Fade; horizontalAlignment: Text.AlignRight
                         font.pixelSize: Theme.fontSizeSmall * app.textScale; color: root.mediaAccent
                     }
-                    Label { id: aChev
+                    TubeNavIcon { id: aChev
                         anchors { right: parent.right; rightMargin: Theme.horizontalPageMargin
                                   verticalCenter: parent.verticalCenter }
-                        text: "›"; font.pixelSize: Theme.fontSizeLarge * app.textScale; color: root.mediaMuted }
+                        kind:"disclosure"; width:Theme.iconSizeSmall*0.65; ink:root.mediaMuted; highlightColor:root.mediaAccent }
                     BackgroundItem { id: aRow; anchors.fill: parent
                         onClicked: { root.playbackSection = "audio"; root.interacted() } }
                 }
@@ -375,10 +385,10 @@ SilicaItem {
                         text: root.currentQuality.length > 0 ? root.currentQuality : qsTr("Auto")
                         font.pixelSize: Theme.fontSizeSmall * app.textScale; color: root.mediaAccent
                     }
-                    Label { id: qChev
+                    TubeNavIcon { id: qChev
                         anchors { right: parent.right; rightMargin: Theme.horizontalPageMargin
                                   verticalCenter: parent.verticalCenter }
-                        text: "›"; font.pixelSize: Theme.fontSizeLarge * app.textScale; color: root.mediaMuted }
+                        kind:"disclosure"; width:Theme.iconSizeSmall*0.65; ink:root.mediaMuted; highlightColor:root.mediaAccent }
                     BackgroundItem { id: qRow; anchors.fill: parent
                         onClicked: { root.playbackSection = "quality"; root.interacted() } }
                 }
@@ -397,10 +407,10 @@ SilicaItem {
                         text: root.fmtRate(root.playbackRate)
                         font.pixelSize: Theme.fontSizeSmall * app.textScale; color: root.mediaAccent
                     }
-                    Label { id: sChev
+                    TubeNavIcon { id: sChev
                         anchors { right: parent.right; rightMargin: Theme.horizontalPageMargin
                                   verticalCenter: parent.verticalCenter }
-                        text: "›"; font.pixelSize: Theme.fontSizeLarge * app.textScale; color: root.mediaMuted }
+                        kind:"disclosure"; width:Theme.iconSizeSmall*0.65; ink:root.mediaMuted; highlightColor:root.mediaAccent }
                     BackgroundItem { id: sRow; anchors.fill: parent
                         onClicked: { root.playbackSection = "speed"; root.interacted() } }
                 }
@@ -412,18 +422,12 @@ SilicaItem {
             Item {
                 visible: root.playbackSection === "quality"
                 anchors.fill: parent
-                Rectangle {
+                TubePlaybackBack {
                     id: qBack
-                    anchors { left: parent.left; right: parent.right; top: parent.top }
-                    height: Math.max(Theme.itemSizeSmall, Theme.fontSizeSmall * app.textScale + 2*Theme.paddingSmall)
-                    color: qBackArea.highlighted ? Theme.rgba(Theme.lightPrimaryColor,0.20) : "transparent"
-                    Label {
-                        anchors { left: parent.left; leftMargin: Theme.paddingMedium
-                                  verticalCenter: parent.verticalCenter }
-                        text: qsTr("‹  Quality"); font.pixelSize: Theme.fontSizeSmall * app.textScale; color: root.mediaInk
-                    }
-                    BackgroundItem { id: qBackArea; anchors.fill: parent
-                        onClicked: { root.playbackSection = ""; root.interacted() } }
+                    anchors { left:parent.left; right:parent.right; top:parent.top }
+                    text: qsTr("Quality")
+                    ink: root.mediaInk
+                    onClicked: { root.playbackSection = ""; root.interacted() }
                 }
                 SilicaFlickable {
                     anchors { left: parent.left; right: parent.right
@@ -461,18 +465,12 @@ SilicaItem {
             Item {
                 visible: root.playbackSection === "audio"
                 anchors.fill: parent
-                Rectangle {
+                TubePlaybackBack {
                     id: aBack
-                    anchors { left: parent.left; right: parent.right; top: parent.top }
-                    height: Math.max(Theme.itemSizeSmall, Theme.fontSizeSmall * app.textScale + 2*Theme.paddingSmall)
-                    color: aBackArea.highlighted ? Theme.rgba(Theme.lightPrimaryColor,0.20) : "transparent"
-                    Label {
-                        anchors { left: parent.left; leftMargin: Theme.paddingMedium
-                                  verticalCenter: parent.verticalCenter }
-                        text: qsTr("‹  Audio"); font.pixelSize: Theme.fontSizeSmall * app.textScale; color: root.mediaInk
-                    }
-                    BackgroundItem { id: aBackArea; anchors.fill: parent
-                        onClicked: { root.playbackSection = ""; root.interacted() } }
+                    anchors { left:parent.left; right:parent.right; top:parent.top }
+                    text: qsTr("Audio")
+                    ink: root.mediaInk
+                    onClicked: { root.playbackSection = ""; root.interacted() }
                 }
                 SilicaFlickable {
                     anchors { left: parent.left; right: parent.right
@@ -512,18 +510,12 @@ SilicaItem {
             Item {
                 visible: root.playbackSection === "speed"
                 anchors.fill: parent
-                Rectangle {
+                TubePlaybackBack {
                     id: sBack
-                    anchors { left: parent.left; right: parent.right; top: parent.top }
-                    height: Math.max(Theme.itemSizeSmall, Theme.fontSizeSmall * app.textScale + 2*Theme.paddingSmall)
-                    color: sBackArea.highlighted ? Theme.rgba(Theme.lightPrimaryColor,0.20) : "transparent"
-                    Label {
-                        anchors { left: parent.left; leftMargin: Theme.paddingMedium
-                                  verticalCenter: parent.verticalCenter }
-                        text: qsTr("‹  Speed"); font.pixelSize: Theme.fontSizeSmall * app.textScale; color: root.mediaInk
-                    }
-                    BackgroundItem { id: sBackArea; anchors.fill: parent
-                        onClicked: { root.playbackSection = ""; root.interacted() } }
+                    anchors { left:parent.left; right:parent.right; top:parent.top }
+                    text: qsTr("Speed")
+                    ink: root.mediaInk
+                    onClicked: { root.playbackSection = ""; root.interacted() }
                 }
                 SilicaFlickable {
                     anchors { left: parent.left; right: parent.right
@@ -561,18 +553,12 @@ SilicaItem {
             Item {
                 visible: root.playbackSection === "captions"
                 anchors.fill: parent
-                Rectangle {
+                TubePlaybackBack {
                     id: capBack
-                    anchors { left: parent.left; right: parent.right; top: parent.top }
-                    height: Math.max(Theme.itemSizeSmall, Theme.fontSizeSmall * app.textScale + 2*Theme.paddingSmall)
-                    color: capBackArea.highlighted ? Theme.rgba(Theme.lightPrimaryColor,0.20) : "transparent"
-                    Label {
-                        anchors { left: parent.left; leftMargin: Theme.paddingMedium
-                                  verticalCenter: parent.verticalCenter }
-                        text: qsTr("‹  Subtitles"); font.pixelSize: Theme.fontSizeSmall * app.textScale; color: root.mediaInk
-                    }
-                    BackgroundItem { id: capBackArea; anchors.fill: parent
-                        onClicked: { root.playbackSection = ""; root.interacted() } }
+                    anchors { left:parent.left; right:parent.right; top:parent.top }
+                    text: qsTr("Subtitles")
+                    ink: root.mediaInk
+                    onClicked: { root.playbackSection = ""; root.interacted() }
                 }
                 SilicaFlickable {
                     anchors { left: parent.left; right: parent.right
@@ -630,10 +616,10 @@ SilicaItem {
                                           verticalCenter: parent.verticalCenter }
                                 text: qsTr("Translate…"); font.pixelSize: Theme.fontSizeSmall * app.textScale; color: root.mediaInk
                             }
-                            Label {
+                            TubeNavIcon {
                                 anchors { right: parent.right; rightMargin: Theme.horizontalPageMargin
                                           verticalCenter: parent.verticalCenter }
-                                text: "›"; font.pixelSize: Theme.fontSizeLarge * app.textScale; color: root.mediaMuted }
+                                kind:"disclosure"; width:Theme.iconSizeSmall*0.65; ink:root.mediaMuted; highlightColor:root.mediaAccent }
                             BackgroundItem { id: capTrArea; anchors.fill: parent
                                 onClicked: { root.playbackSection = "translate"; root.interacted() } }
                         }
@@ -646,18 +632,12 @@ SilicaItem {
             Item {
                 visible: root.playbackSection === "translate"
                 anchors.fill: parent
-                Rectangle {
+                TubePlaybackBack {
                     id: trBack
-                    anchors { left: parent.left; right: parent.right; top: parent.top }
-                    height: Math.max(Theme.itemSizeSmall, Theme.fontSizeSmall * app.textScale + 2*Theme.paddingSmall)
-                    color: trBackArea.highlighted ? Theme.rgba(Theme.lightPrimaryColor,0.20) : "transparent"
-                    Label {
-                        anchors { left: parent.left; leftMargin: Theme.paddingMedium
-                                  verticalCenter: parent.verticalCenter }
-                        text: qsTr("‹  Translate to"); font.pixelSize: Theme.fontSizeSmall * app.textScale; color: root.mediaInk
-                    }
-                    BackgroundItem { id: trBackArea; anchors.fill: parent
-                        onClicked: { root.playbackSection = "captions"; root.interacted() } }
+                    anchors { left:parent.left; right:parent.right; top:parent.top }
+                    text: qsTr("Translate to")
+                    ink: root.mediaInk
+                    onClicked: { root.playbackSection = "captions"; root.interacted() }
                 }
                 SearchField {
                     id: captionSearch

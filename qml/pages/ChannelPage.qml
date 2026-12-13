@@ -274,7 +274,7 @@ TubePage {
                     enabled: !app.backend.privateSession
                     compact: true
                     emphasized: !page.subscribed
-                    glyph: page.subscribed ? "check" : "subscribe"
+                    glyph: page.subscribed ? "unfollow" : "follow"
                     text: page.subscribed ? qsTr("Following") : qsTr("Follow")
                     onClicked: app.backend.toggleSubscription(
                         page.channelId, page.channelName, page.channelUrl, page.channelThumb)
@@ -294,7 +294,7 @@ TubePage {
             TubeButton {
                 anchors.horizontalCenter: parent.horizontalCenter
                 visible: !page.loading && !page.errorText.length
-                compact: true; glyph: "queue"; text: qsTr("Playlists")
+                compact: true; glyph: "playlists"; text: qsTr("Playlists")
                 onClicked: pageStack.push(Qt.resolvedUrl("ChannelPlaylistsPage.qml"), {channelRef:page.channelRef,channelName:page.channelName})
             }
             // Breathing room between the header and the first video row.
@@ -316,7 +316,7 @@ TubePage {
             TubeIconAction {
                 id: overflow; visible:!bulkSelection.active; width:visible ? Theme.itemSizeSmall : 0; z: 2
                 anchors { right: parent.right; rightMargin: Theme.paddingSmall; verticalCenter: parent.verticalCenter }
-                glyph: bulkSelection.active ? (bulkSelection.contains(delegateItem.record) ? "check" : "plus") : "more"; label: bulkSelection.active ? qsTr("Toggle selection") : qsTr("Video actions"); showLabel: false
+                glyph: bulkSelection.active ? "selection" : "more"; label: bulkSelection.active ? qsTr("Toggle selection") : qsTr("Video actions"); showLabel: false
                 onClicked: { if (bulkSelection.active) bulkSelection.toggle(delegateItem.record); else app.videoActions(delegateItem.record) }
             }
 

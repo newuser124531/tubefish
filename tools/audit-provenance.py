@@ -54,6 +54,7 @@ def verify_references(args, pins):
 
 def inventory(upstream, pins):
     records = []
+    preserved = set(json.loads((ROOT/"tools/ui-icon-variants.json").read_text())["preserved"])
     icon_names = set(__import__('re').findall(r"^'([^']+)':", (ROOT/'tools/generate-ui-icons.py').read_text(), __import__('re').M))
     for name in files():
         data = (ROOT/name).read_bytes()
@@ -74,10 +75,12 @@ def inventory(upstream, pins):
                           generated_from=['icons/tubefish.svg', 'tools/render-app-icons.py'] if name.endswith('.png') else [])
         elif name.startswith('qml/pages/tube-icons/'):
             base=Path(name).stem.rsplit('-',1)[0]
-            if base in icon_names:
+            if base in icon_names and base not in preserved:
                 record.update(status='generated', generated_from=['tools/generate-ui-icons.py'])
             else:
-                record['origin']='TubeFish repository artwork; editable generator not recorded for this raster'
+                record['origin']='TubeFish repository artwork; exact editable master not recorded for this raster'
+                if base in preserved:
+                    record['geometry_reference']=['tools/generate-ui-icons.py','tools/ui-icon-variants.json']
             if base in ('youtube','peertube'):
                 record['rights_note']='Service identifier; trademark rights remain with the owner'
         if name.startswith('docs/screenshots/'):

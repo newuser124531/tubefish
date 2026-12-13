@@ -2,7 +2,7 @@
 Name:       harbour-tubefish
 Summary:    An account-free video client for Sailfish OS
 Version:    0.5.7
-Release:    0.1.test1
+Release:    1
 License:    GPLv3 and LGPLv2+ and CC-BY-3.0
 URL:        https://github.com/newuser124531/tubefish
 Source0:    %{name}-%{version}.tar.bz2
@@ -81,10 +81,11 @@ install -Dm644 licenses/CC-BY-3.0.txt %{buildroot}%{_datadir}/%{name}/licenses/C
 %{_datadir}/icons/hicolor/172x172/apps/%{name}.png
 
 %changelog
-* Sun Dec 13 2026 newuser124531 <362872423+newuser124531@users.noreply.github.com> - 0.5.7-0.1.test1
-- Restore the original video-action artwork and coloured source marks.
-- Distinguish action menus, creator actions and queue drag handles.
-- Add a floating queue drag preview, destination marker and edge scrolling.
+* Sun Dec 13 2026 newuser124531 <362872423+newuser124531@users.noreply.github.com> - 0.5.7-1
+- Offer consistent Sailfish and TubeFish original icon styles in Appearance.
+- Fix Following clipping, compact Search spacing and queue drag handle sizes.
+- Add floating queue dragging with a destination marker and edge scrolling.
+- Preserve player icon compatibility and correct legacy raster provenance.
 
 * Sun Dec 13 2026 newuser124531 <362872423+newuser124531@users.noreply.github.com> - 0.5.6-1
 - Fix shared-player ownership when returning from a second video.

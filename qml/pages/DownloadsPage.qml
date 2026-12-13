@@ -35,7 +35,7 @@ TubePage {
         header:Column {
             width:listView.width; spacing:Theme.paddingSmall
             TubeHeader { selection:bulkSelection; title:qsTr("Downloads"); filterAvailable:true; filterActive:!!app.backend.collectionView("downloads").query || !!app.backend.collectionView("downloads").filter; onFilterClicked:app.collectionFilter("downloads") }
-            TubeActionRow { x:Theme.horizontalPageMargin; width:parent.width-2*x; glyph:"download"; title:qsTr("Download queue"); subtitle:qsTr("%1 pending").arg(app.backend.downloadQueue.length); onClicked:pageStack.push(Qt.resolvedUrl("TubeDownloadQueuePage.qml")) }
+            TubeActionRow { x:Theme.horizontalPageMargin; width:parent.width-2*x; glyph:"download-queue"; title:qsTr("Download queue"); subtitle:qsTr("%1 pending").arg(app.backend.downloadQueue.length); onClicked:pageStack.push(Qt.resolvedUrl("TubeDownloadQueuePage.qml")) }
             TubeTabs {
                 x: Theme.horizontalPageMargin; width: parent.width - 2*x
                 visible: !bulkSelection.active
@@ -64,7 +64,7 @@ TubePage {
             TubeIconAction {
                 id:overflow; visible:!bulkSelection.active; width:visible ? Theme.itemSizeSmall : 0;
                 anchors { right:parent.right; rightMargin:Theme.horizontalPageMargin; verticalCenter:parent.verticalCenter }
-                glyph:bulkSelection.active ? (bulkSelection.contains(modelData) ? "check" : "plus") : "more"
+                glyph:bulkSelection.active ? "selection" : "more"
                 label:bulkSelection.active ? qsTr("Toggle selection") : qsTr("Download actions")
                 showLabel:false; enabled:!app.backend.privateSession
                 onClicked:{

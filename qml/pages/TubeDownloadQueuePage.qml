@@ -50,7 +50,7 @@ TubePage {
                 Label { width: parent.width; text: (modelData.kind === "audio" ? qsTr("Audio") : qsTr("Video")) + " · " + ({queued:qsTr("Queued"),running:qsTr("Downloading"),paused:qsTr("Paused"),failed:qsTr("Failed"),interrupted:qsTr("Interrupted")}[modelData.state] || modelData.state); font.pixelSize: Theme.fontSizeSmall * app.textScale; color: Theme.secondaryColor }
                 ProgressBar { width: parent.width; visible: modelData.state === "running"; minimumValue:0; maximumValue:100; value: app.backend.queueProgress[modelData.id+":"+modelData.kind] || 0; valueText: Math.round(value) + "%" }
                 Label { width: parent.width; visible: !!modelData.error; text: modelData.error || ""; color: Theme.errorColor; wrapMode: Text.Wrap; font.pixelSize: Theme.fontSizeSmall * app.textScale }
-                TubeButton { glyph:"play"; visible: modelData.state === "failed" || modelData.state === "paused" || modelData.state === "interrupted"; text: qsTr("Retry / resume"); onClicked: app.backend.queueAction(modelData.key,"retry") }
+                TubeButton { glyph:modelData.state === "paused" ? "resume" : "retry"; visible: modelData.state === "failed" || modelData.state === "paused" || modelData.state === "interrupted"; text: qsTr("Retry / resume"); onClicked: app.backend.queueAction(modelData.key,"retry") }
             }
         }
         VerticalScrollDecorator {}

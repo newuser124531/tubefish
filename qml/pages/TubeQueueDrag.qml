@@ -116,7 +116,6 @@ Item {
         TubeNavIcon {
             id: grip
             kind: "grip"
-            width: Theme.iconSizeSmall * app.iconScale
             anchors { left: parent.left; leftMargin: Theme.paddingSmall; verticalCenter: parent.verticalCenter }
             ink: Theme.highlightColor
         }

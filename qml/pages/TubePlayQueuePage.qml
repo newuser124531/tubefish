@@ -82,7 +82,7 @@ TubePage {
             TubeIconAction {
                 id:overflow; visible:!bulkSelection.active; width:visible ? Theme.itemSizeSmall : 0;
                 anchors { right:parent.right; rightMargin:Theme.paddingSmall; verticalCenter:parent.verticalCenter }
-                glyph:bulkSelection.active ? (bulkSelection.contains(modelData) ? "check" : "plus") : "more"; label:bulkSelection.active ? qsTr("Toggle selection") : qsTr("Video actions"); showLabel:false
+                glyph:bulkSelection.active ? "selection" : "more"; label:bulkSelection.active ? qsTr("Toggle selection") : qsTr("Video actions"); showLabel:false
                 onClicked:{if(bulkSelection.active)bulkSelection.toggle(modelData);else app.videoActions(modelData,index)}
             }
             Rectangle {

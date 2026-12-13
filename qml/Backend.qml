@@ -53,6 +53,7 @@ Item {
     property string uiDensity: "balanced"
     property string uiText: "medium"
     property string uiIcons: "medium"
+    property string uiIconStyle: "sailfish"
     property bool webBlockThirdParty: true
     property bool webTrackingProtection: true
     property bool webDoNotTrack: true
@@ -65,6 +66,7 @@ Item {
         uiDensity = ["compact","balanced","comfortable"].indexOf(s.ui_density)>=0 ? s.ui_density : "balanced"
         uiText = ["small","medium","large"].indexOf(s.ui_text)>=0 ? s.ui_text : "medium"
         uiIcons = ["small","medium","large"].indexOf(s.ui_icons)>=0 ? s.ui_icons : "medium"
+        uiIconStyle = s.ui_icon_style === "original" ? "original" : "sailfish"
         webBlockThirdParty = s.web_block_third_party !== false
         webTrackingProtection = s.web_tracking_protection !== false
         webDoNotTrack = s.web_do_not_track !== false

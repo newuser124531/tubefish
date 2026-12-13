@@ -195,23 +195,11 @@ TubePage {
                 text: app.backend.installing || app.backend.ffmpegInstalling ? qsTr("Preparing playback tools…") : qsTr("Set up playback")
                 onClicked: pageStack.push(Qt.resolvedUrl("ProvidersPage.qml"))
             }
-            Item {
+            TubeFeedHeading {
                 x: Theme.horizontalPageMargin; width: parent.width - 2*x
-                height: Math.max(Theme.itemSizeSmall, following.height)
-                Label {
-                    anchors { left: parent.left; right: following.left; rightMargin: Theme.paddingSmall; verticalCenter: parent.verticalCenter }
-                    text: qsTr("Latest from YouTube"); elide: Text.ElideRight
-                    font.pixelSize: Theme.fontSizeExtraSmall * app.textScale
-                    font.weight: Font.Medium; color: app.textMuted
-                }
-                TubeButton {
-                    id: following
-                    anchors { right: parent.right; verticalCenter: parent.verticalCenter }
-                    width: visible ? Math.min(implicitWidth, parent.width * 0.52) : 0
-                    visible: !bulkSelection.active
-                    compact: true; glyph: "channels"; text: qsTr("Following")
-                    onClicked: app.navigateTo("subscriptions")
-                }
+                caption: qsTr("Latest from YouTube")
+                showFollowing: !bulkSelection.active
+                onFollowingRequested: app.navigateTo("subscriptions")
             }
         }
 
@@ -261,7 +249,7 @@ TubePage {
                 id: overflow; visible:!bulkSelection.active; width:visible ? app.iconActionSize : 0;
                 anchors { right:parent.right; rightMargin:Theme.horizontalPageMargin }
                 y: cardMetadata.y
-                glyph: bulkSelection.active ? (bulkSelection.contains(item.record) ? "check" : "plus") : "more"; label:bulkSelection.active ? qsTr("Toggle selection") : qsTr("Video actions"); showLabel:false
+                glyph: bulkSelection.active ? "selection" : "more"; label:bulkSelection.active ? qsTr("Toggle selection") : qsTr("Video actions"); showLabel:false
                 onClicked: { if (bulkSelection.active) bulkSelection.toggle(item.record); else app.videoActions(item.record) }
             }
             TubeVideoMetadata {

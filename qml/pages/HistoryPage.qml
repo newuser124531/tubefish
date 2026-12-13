@@ -117,7 +117,7 @@ TubePage {
             contentHeight: thumbH + 2 * Theme.paddingSmall
             property var record:Logic.videoRecord(model.id,model.title,model.channel,model.dur,model.thumbnail,"","", "")
             Rectangle { anchors.fill:parent; radius:Theme.paddingMedium; color:Theme.rgba(Theme.highlightColor, bulkSelection.contains(item.record) ? 0.17 : 0); visible:bulkSelection.active }
-            TubeIconAction { id: overflow; visible:!bulkSelection.active; width:visible ? Theme.itemSizeSmall : 0; anchors { right:parent.right; rightMargin:Theme.paddingSmall; verticalCenter:parent.verticalCenter } glyph:bulkSelection.active ? (bulkSelection.contains(item.record) ? "check" : "plus") : "more"; label:bulkSelection.active ? qsTr("Toggle selection") : qsTr("Video actions"); showLabel:false; onClicked:{if(bulkSelection.active)bulkSelection.toggle(item.record);else app.videoActions(item.record)} }
+            TubeIconAction { id: overflow; visible:!bulkSelection.active; width:visible ? Theme.itemSizeSmall : 0; anchors { right:parent.right; rightMargin:Theme.paddingSmall; verticalCenter:parent.verticalCenter } glyph:bulkSelection.active ? "selection" : "more"; label:bulkSelection.active ? qsTr("Toggle selection") : qsTr("Video actions"); showLabel:false; onClicked:{if(bulkSelection.active)bulkSelection.toggle(item.record);else app.videoActions(item.record)} }
             onClicked: { if (bulkSelection.active) bulkSelection.toggle(item.record); else app.playItem(item.record,false,false) }
 
             // Long-press → toggle watched (these rows ARE the watch store).

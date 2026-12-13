@@ -1432,7 +1432,7 @@ TubePage {
                 TubeButton {
                     id: subscribeButton
                     compact: true
-                    glyph: page.localSubscription ? "check" : "subscribe"
+                    glyph: page.localSubscription ? "unfollow" : "follow"
                     anchors { right: parent.right; verticalCenter: parent.verticalCenter }
                     visible: page.creatorKey.length > 0 && page.creatorSource.length > 0
                     enabled: !page.privateViewing && !app.backend.privateSession
@@ -1466,9 +1466,9 @@ TubePage {
 
             Row {
                 x:Theme.horizontalPageMargin; width:parent.width-2*x
-                TubeIconAction { width:parent.width/5; glyph:app.backend.watchLaterIds.indexOf(page.videoId)>=0 ? "check" : "save"; label:qsTr("Save"); enabled:!page.privateViewing && !app.backend.privateSession && Logic.durableVideoId(page.videoId); onClicked:app.saveForLater(page.actionRecord) }
+                TubeIconAction { width:parent.width/5; glyph:"watch-later"; selected:app.backend.watchLaterIds.indexOf(page.videoId)>=0; label:qsTr("Save"); enabled:!page.privateViewing && !app.backend.privateSession && Logic.durableVideoId(page.videoId); onClicked:app.saveForLater(page.actionRecord) }
                 TubeIconAction { width:parent.width/5; glyph:"download"; label:qsTr("Download"); enabled:!page.privateViewing && !page.downloading && !app.backend.privateSession; onClicked:page.startDownload("video"); onPressAndHold:pageStack.push(downloadDialog) }
-                TubeIconAction { width:parent.width/5; glyph:"playlist"; label:qsTr("Playlist"); enabled:!page.privateViewing && !app.backend.privateSession; onClicked:app.pickPlaylist([page.actionRecord]) }
+                TubeIconAction { width:parent.width/5; glyph:"add-playlist"; label:qsTr("Playlist"); enabled:!page.privateViewing && !app.backend.privateSession; onClicked:app.pickPlaylist([page.actionRecord]) }
                 TubeIconAction { width:parent.width/5; glyph:"captions"; label:qsTr("Captions"); enabled:page.holdsPlayer && transport.captionAvailable; onClicked:{page.controlsShown=true;if(page.captionLang)page.selectCaption(null,true);else{transport.playbackMenuOpen=true;transport.playbackSection="captions"}} }
                 TubeIconAction { width:parent.width/5; glyph:"more"; label:qsTr("More"); onClicked:app.videoActions(page.actionRecord,-1,page.privateViewing) }
             }

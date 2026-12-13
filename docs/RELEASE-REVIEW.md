@@ -1,3 +1,32 @@
+# TubeFish 0.5.7 release review
+
+Reviewed on 13 December 2026. One package includes the selected Sailfish glyphs
+and the preserved TubeFish original set, switched in Appearance. Shared action
+mappings replace page-specific overrides. Following, source/tab layouts,
+compact Search and queue drag handles address the reported layout problems.
+
+The complete offline suite and coverage gate, 79 logic checks, 10 UI-state checks,
+icon-choice/resource checks, player-ownership regression and 34 Qt Quick fixture
+checks passed. Actual playback controls are instantiated and switched between
+both styles, including all five menu sections. Qt fixtures use mock Silica and
+cannot establish device decoder or complete native-theme behaviour.
+
+The release workflow compiles the aarch64 executable with the pinned Sailfish
+5.2 SDK, runs native URL-routing tests and verifies RPM contents. Its logs,
+SDK digest, source commit and exact package/source hashes accompany the release.
+Phone checks for this version remain listed in [TEST-BUILD.md](TEST-BUILD.md);
+the earlier device confirmation must not be read as 0.5.7 qualification.
+
+The pinned-source inventory is refreshed for all tracked files. The legacy
+raster classification now distinguishes exact reproducible outputs from
+preserved variants whose editable master is unrecorded. Existing raster bytes
+are unchanged; the filled bell and thin filter are new project artwork. Native
+Silica glyphs are referenced through the platform provider, not bundled.
+Required licence texts and notices remain installed. Existing limitations remain
+in STATUS.md and DEPENDENCY-REVIEW.md. Repository visibility is unchanged.
+
+---
+
 # TubeFish 0.5.6 release review
 
 Reviewed on 13 December 2026. This release promotes the device-tested

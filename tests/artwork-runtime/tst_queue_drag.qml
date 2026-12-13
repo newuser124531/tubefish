@@ -6,6 +6,7 @@ import "../../qml/logic.js" as Logic
 
 Item {
     id: app
+    property string iconStyle: "sailfish"
     width: 800; height: 640
     property real iconScale: 1
     property real textScale: 1

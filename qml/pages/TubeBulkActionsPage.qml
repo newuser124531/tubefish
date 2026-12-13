@@ -52,22 +52,22 @@ TubePage {
                 Grid {
                     width:parent.width; columns:2; spacing:Theme.paddingSmall
                     visible:page.videoActions
-                    TubeIconAction { width:(parent.width-parent.spacing)/2; height:Theme.itemSizeLarge; glyph:"playlist"; label:qsTr("Add to playlist"); enabled:page.videos.length>0; onClicked:pageStack.push(Qt.resolvedUrl("AddToPlaylistPage.qml"),{videos:page.videos,savedCallback:function(){if(page && page.selection)page.selection.clear()}}) }
-                    TubeIconAction { width:(parent.width-parent.spacing)/2; height:Theme.itemSizeLarge; glyph:"addqueue"; label:qsTr("Add to queue"); enabled:page.mode!=="queue" && page.videos.length>0 && app.queueLoaded; onClicked:if(app.addVideosToQueue(page.videos))page.finish({ok:true}) }
+                    TubeIconAction { width:(parent.width-parent.spacing)/2; height:Theme.itemSizeLarge; glyph:"add-playlist"; label:qsTr("Add to playlist"); enabled:page.videos.length>0; onClicked:pageStack.push(Qt.resolvedUrl("AddToPlaylistPage.qml"),{videos:page.videos,savedCallback:function(){if(page && page.selection)page.selection.clear()}}) }
+                    TubeIconAction { width:(parent.width-parent.spacing)/2; height:Theme.itemSizeLarge; glyph:"add-queue"; label:qsTr("Add to queue"); enabled:page.mode!=="queue" && page.videos.length>0 && app.queueLoaded; onClicked:if(app.addVideosToQueue(page.videos))page.finish({ok:true}) }
                     TubeIconAction { width:(parent.width-parent.spacing)/2; height:Theme.itemSizeLarge; glyph:"download"; label:qsTr("Download videos"); visible:page.canDownload; enabled:page.videos.length>0; onClicked:page.run("video",false) }
-                    TubeIconAction { width:(parent.width-parent.spacing)/2; height:Theme.itemSizeLarge; glyph:"audio"; label:qsTr("Download audio"); visible:page.canDownload; enabled:page.videos.length>0; onClicked:page.run("audio",false) }
-                    TubeIconAction { width:(parent.width-parent.spacing)/2; height:Theme.itemSizeLarge; glyph:"check"; label:qsTr("Mark watched"); onClicked:page.run("watched",false) }
-                    TubeIconAction { width:(parent.width-parent.spacing)/2; height:Theme.itemSizeLarge; glyph:"close"; label:qsTr("Mark unwatched"); onClicked:page.run("unwatched",false) }
+                    TubeIconAction { width:(parent.width-parent.spacing)/2; height:Theme.itemSizeLarge; glyph:"download-audio"; label:qsTr("Download audio"); visible:page.canDownload; enabled:page.videos.length>0; onClicked:page.run("audio",false) }
+                    TubeIconAction { width:(parent.width-parent.spacing)/2; height:Theme.itemSizeLarge; glyph:"watched"; label:qsTr("Mark watched"); onClicked:page.run("watched",false) }
+                    TubeIconAction { width:(parent.width-parent.spacing)/2; height:Theme.itemSizeLarge; glyph:"watched"; active:true; label:qsTr("Mark unwatched"); onClicked:page.run("unwatched",false) }
                 }
-                TubeActionRow { width:parent.width; glyph:"delete"; title:qsTr("Remove from playlist"); visible:page.mode==="playlist" && !!page.playlistId; onClicked:page.run("remove_playlist",true) }
+                TubeActionRow { width:parent.width; glyph:"remove"; title:qsTr("Remove from playlist"); visible:page.mode==="playlist" && !!page.playlistId; onClicked:page.run("remove_playlist",true) }
                 TubeActionRow { width:parent.width; glyph:"delete"; title:qsTr("Delete playlists"); subtitle:qsTr("Local library only"); visible:page.mode==="playlists"; onClicked:page.run("delete_playlists",true) }
-                TubeActionRow { width:parent.width; glyph:"delete"; title:qsTr("Unfollow"); subtitle:qsTr("On this device"); visible:page.mode==="following"; onClicked:page.run("unsubscribe",true) }
+                TubeActionRow { width:parent.width; glyph:"unfollow"; title:qsTr("Unfollow"); subtitle:qsTr("On this device"); visible:page.mode==="following"; onClicked:page.run("unsubscribe",true) }
                 TubeActionRow { width:parent.width; glyph:"delete"; title:qsTr("Delete downloads"); visible:page.mode==="downloads"; onClicked:page.run("delete_downloads",true) }
-                TubeActionRow { width:parent.width; glyph:"delete"; title:qsTr("Remove from queue"); visible:page.mode==="queue"; onClicked:page.run("remove_queue",true) }
-                TubeActionRow { width:parent.width; glyph:"delete"; title:qsTr("Remove from history"); visible:page.mode==="history"; onClicked:page.run("remove_history",true) }
-                TubeActionRow { width:parent.width; glyph:"play"; title:qsTr("Retry selected"); visible:page.mode==="jobs"; onClicked:page.run("retry_jobs",false) }
+                TubeActionRow { width:parent.width; glyph:"remove"; title:qsTr("Remove from queue"); visible:page.mode==="queue"; onClicked:page.run("remove_queue",true) }
+                TubeActionRow { width:parent.width; glyph:"remove"; title:qsTr("Remove from history"); visible:page.mode==="history"; onClicked:page.run("remove_history",true) }
+                TubeActionRow { width:parent.width; glyph:"retry"; title:qsTr("Retry selected"); visible:page.mode==="jobs"; onClicked:page.run("retry_jobs",false) }
                 TubeActionRow { width:parent.width; glyph:"pause"; title:qsTr("Pause selected"); visible:page.mode==="jobs"; onClicked:page.run("pause_jobs",false) }
-                TubeActionRow { width:parent.width; glyph:"delete"; title:qsTr("Remove selected"); visible:page.mode==="jobs"; onClicked:page.run("remove_jobs",true) }
+                TubeActionRow { width:parent.width; glyph:"remove"; title:qsTr("Remove selected"); visible:page.mode==="jobs"; onClicked:page.run("remove_jobs",true) }
             }
             BusyIndicator { anchors.horizontalCenter:parent.horizontalCenter; running:page.busy; visible:running }
         }

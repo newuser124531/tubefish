@@ -48,7 +48,7 @@ TubePage {
         header: Column { width:list.width
             TubeHeader { selection:bulkSelection; title:page.creator.title || qsTr("Creator") }
             Label { x:Theme.horizontalPageMargin; width:parent.width-2*x; text:Logic.providerName(page.creator.source); color:Theme.secondaryColor; font.pixelSize:Theme.fontSizeSmall * app.textScale }
-            TubeButton { x:Theme.horizontalPageMargin; compact:true; glyph:app.backend.isFollowing(page.creator.source,page.creator.creator,page.creator.instance) ? "check" : "subscribe"; text:app.backend.isFollowing(page.creator.source,page.creator.creator,page.creator.instance) ? qsTr("Following") : qsTr("Follow"); enabled:!app.backend.privateSession; onClicked:app.backend.toggleCreator(page.creator.source,page.creator.creator,page.creator.title,page.creator.instance,"","") }
+            TubeButton { x:Theme.horizontalPageMargin; compact:true; glyph:app.backend.isFollowing(page.creator.source,page.creator.creator,page.creator.instance) ? "unfollow" : "follow"; text:app.backend.isFollowing(page.creator.source,page.creator.creator,page.creator.instance) ? qsTr("Following") : qsTr("Follow"); enabled:!app.backend.privateSession; onClicked:app.backend.toggleCreator(page.creator.source,page.creator.creator,page.creator.title,page.creator.instance,"","") }
         }
         delegate: ListItem {
             id:item; width:list.width; contentHeight: Math.max(thumb.height, creatorMetadata.height, overflow.height) + 2*Theme.paddingSmall
@@ -59,7 +59,7 @@ TubePage {
             Rectangle { anchors.fill:parent; radius:Theme.paddingMedium; color:Theme.rgba(Theme.highlightColor, bulkSelection.contains(item.record) ? 0.17 : 0); visible:bulkSelection.active }
             property var record:Logic.videoRecord(model.id,model.title,model.uploader || page.creator.title,model.duration,model.thumbnail,page.creator.source,page.creator.creator,page.creator.instance)
             onClicked: { if (bulkSelection.active) bulkSelection.toggle(item.record); else app.playItem(record,false,false) }
-            TubeIconAction { id:overflow; visible:!bulkSelection.active; width:visible ? Theme.itemSizeSmall : 0; anchors { right:parent.right; rightMargin:Theme.paddingSmall; verticalCenter:parent.verticalCenter } glyph: bulkSelection.active ? (bulkSelection.contains(item.record) ? "check" : "plus") : "more"; label:bulkSelection.active ? qsTr("Toggle selection") : qsTr("Video actions"); showLabel:false; onClicked: { if (bulkSelection.active) bulkSelection.toggle(item.record); else app.videoActions(item.record) } }
+            TubeIconAction { id:overflow; visible:!bulkSelection.active; width:visible ? Theme.itemSizeSmall : 0; anchors { right:parent.right; rightMargin:Theme.paddingSmall; verticalCenter:parent.verticalCenter } glyph: bulkSelection.active ? "selection" : "more"; label:bulkSelection.active ? qsTr("Toggle selection") : qsTr("Video actions"); showLabel:false; onClicked: { if (bulkSelection.active) bulkSelection.toggle(item.record); else app.videoActions(item.record) } }
             Image {
                 id: thumb
                 anchors { left: parent.left; leftMargin: Theme.horizontalPageMargin+item.selectionInset; verticalCenter: parent.verticalCenter }

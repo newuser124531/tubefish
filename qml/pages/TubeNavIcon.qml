@@ -1,64 +1,78 @@
 import QtQuick 2.0
 import Sailfish.Silica 1.0
+import "../IconDefinitions.js" as Icons
 
-// Silica supplies native action icons and tints retained custom glyphs accurately.
 Item {
     id: icon
     property string kind: "home"
+    property string iconStyle: typeof app !== "undefined" && app.iconStyle ? app.iconStyle : "sailfish"
+    property bool active: false
+    property bool highlighted: false
     property color ink: Theme.primaryColor
-    property color color: ink
-    property bool originalArtwork: false
-    readonly property bool serviceMark: kind === "youtube" || kind === "peertube"
-    readonly property var nativeIcons: ({
-        home:"icon-m-home", search:"icon-m-search", library:"icon-m-media",
-        subscriptions:"icon-m-browser-notifications", channels:"icon-m-users", account:"icon-m-person",
-        settings:"icon-m-setting", download:"icon-m-device-download", queue:"icon-m-media-playlists",
-        playlist:"icon-m-media-playlists", history:"icon-m-history", refresh:"icon-m-refresh",
-        save:"icon-m-favorite", share:"icon-m-share", play:"icon-m-play", pause:"icon-m-pause",
-        close:"icon-m-close", check:"icon-m-accept", delete:"icon-m-delete",
-        chevron:"icon-m-right", back:"icon-m-back", plus:"icon-m-add",
-        link:"icon-m-link", external:"icon-m-link", copy:"icon-m-clipboard",
-        next:"icon-m-next", info:"icon-m-about", audio:"icon-m-speaker",
-        palette:"icon-m-ambience", shield:"icon-m-remote-security"
-    })
-    readonly property string nativeName: originalArtwork || serviceMark ? "" : (nativeIcons[kind] || "")
-    width: Theme.iconSizeMedium * app.iconScale
-    height: width
+    property color highlightColor: Theme.highlightColor
+    property color color: definition.foreground ? Theme.primaryColor : highlighted ? highlightColor : ink
+    readonly property var definition: Icons.definition(kind, iconStyle, active)
+    readonly property string nativeName: definition.native || ""
+    readonly property bool serviceMark: definition.brand === true
+    readonly property bool hasGlyph: !definition.hidden
     readonly property int status: serviceMark ? serviceImage.status : monochrome.status
-    property url source: serviceMark || kind === "grip" ? "" : nativeName ? "image://theme/" + nativeName : Qt.resolvedUrl("tube-icons/" + kind + "-light.png")
+    property url source: nativeName ? "image://theme/"+nativeName
+        : definition.artwork && !serviceMark ? Qt.resolvedUrl("tube-icons/"+definition.artwork+"-light.png") : ""
+    width: definition.bars ? Theme.iconSizeSmall*0.65 : Theme.iconSizeMedium*app.iconScale
+    height: width
 
     Icon {
         id: monochrome
-        anchors.fill: parent
-        visible: !icon.serviceMark && icon.kind !== "grip"
+        objectName: "monochromeGlyph"
+        anchors.centerIn: parent
+        width: parent.width*(icon.definition.scale || 1)
+        height: parent.height*(icon.definition.scale || 1)
+        visible: !icon.serviceMark && !!icon.source
         source: icon.source
+        sourceSize: Qt.size(Math.max(1,Math.ceil(width)),Math.max(1,Math.ceil(height)))
         color: icon.color
+        highlightColor: icon.highlightColor
+        highlighted: false
         fillMode: Image.PreserveAspectFit
         smooth: true
     }
-
-    // Service identity artwork has its own colours; monochrome tinting erases them.
+    // Provider identity marks retain their own colours in both icon styles.
     Image {
         id: serviceImage
         objectName: "serviceMark"
         anchors.fill: parent
         visible: icon.serviceMark
-        source: visible ? Qt.resolvedUrl("tube-icons/" + icon.kind + "-light.png") : ""
+        source: visible ? Qt.resolvedUrl("tube-icons/"+icon.definition.artwork+"-light.png") : ""
         fillMode: Image.PreserveAspectFit
         smooth: true
+    }
+    Text {
+        objectName: "textGlyph"
+        anchors.fill: parent
+        visible: !!icon.definition.text
+        text: icon.definition.text || ""
+        color: icon.color
+        font.family: Theme.fontFamily
+        font.weight: Font.Medium
+        font.pixelSize: Math.min(height*0.85,Theme.fontSizeSmall*app.textScale)
+        minimumPixelSize: Math.max(1,Math.floor(height * 0.35))
+        fontSizeMode: Text.Fit
+        horizontalAlignment: Text.AlignHCenter
+        verticalAlignment: Text.AlignVCenter
+        textFormat: Text.PlainText
     }
     Column {
         objectName: "dragBars"
         anchors.centerIn: parent
-        visible: icon.kind === "grip"
-        spacing: Math.max(2 * Theme.pixelRatio, icon.width * 0.13)
+        visible: icon.definition.bars === true
+        spacing: Math.max(2*Theme.pixelRatio, icon.width*0.18)
         Repeater {
             model: 3
             Rectangle {
-                width: icon.width * 0.67
-                height: Math.max(2 * Theme.pixelRatio, icon.width * 0.055)
-                radius: height / 2
-                color: icon.ink
+                width: icon.width * 0.90
+                height: Math.max(Theme.pixelRatio,icon.width*0.075)
+                radius: height/2
+                color: icon.color
             }
         }
     }

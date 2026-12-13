@@ -82,7 +82,7 @@ TubePage {
             }
 
             Rectangle { anchors.fill:parent; radius:Theme.paddingMedium; color:Theme.rgba(Theme.highlightColor,bulkSelection.contains(modelData) ? 0.17 : 0); visible:bulkSelection.active }
-            TubeIconAction { id: overflow; visible:!bulkSelection.active; width:visible ? Theme.itemSizeSmall : 0; anchors { right:parent.right; rightMargin:Theme.paddingSmall; verticalCenter:parent.verticalCenter } glyph:bulkSelection.active ? (bulkSelection.contains(modelData) ? "check" : "plus") : "more"; label:qsTr("Select playlist"); showLabel:false; enabled:!app.backend.privateSession; onClicked:{item.openMenu()} }
+            TubeIconAction { id: overflow; visible:!bulkSelection.active; width:visible ? Theme.itemSizeSmall : 0; anchors { right:parent.right; rightMargin:Theme.paddingSmall; verticalCenter:parent.verticalCenter } glyph:bulkSelection.active ? "selection" : "more"; label:qsTr("Select playlist"); showLabel:false; enabled:!app.backend.privateSession; onClicked:{item.openMenu()} }
             Rectangle {
                 id: cover
                 anchors { left: parent.left; leftMargin: Theme.horizontalPageMargin+item.selectionInset

@@ -5,7 +5,6 @@ import "../logic.js" as Logic
 
 TubeSheet {
     id: page
-    originalArtwork: true
     title: video.title || qsTr("Video actions")
     onDismissed:app.closeSheet()
     property var video: ({})
@@ -88,27 +87,27 @@ TubeSheet {
         }
         app.closeSheet()
     }
-    TubeActionRow { x:Theme.horizontalPageMargin; width:parent.width-2*x; flat:true; originalArtwork:page.originalArtwork; glyph:"save"; title:qsTr("Save to Watch later"); enabled:page.canSave; onClicked:page.finish("save") }
-    TubeActionRow { x:Theme.horizontalPageMargin; width:parent.width-2*x; flat:true; originalArtwork:page.originalArtwork; glyph:"playlist"; title:qsTr("Add to playlist"); enabled:page.canSave; onClicked:page.finish("playlistAdd") }
-    TubeActionRow { x:Theme.horizontalPageMargin; width:parent.width-2*x; flat:true; originalArtwork:page.originalArtwork; glyph:"download"; title:qsTr("Download"); enabled:page.canSave; onClicked:page.finish("download") }
-    TubeActionRow { x:Theme.horizontalPageMargin; width:parent.width-2*x; flat:true; originalArtwork:page.originalArtwork; glyph:"audio"; title:qsTr("Download audio"); enabled:page.canSave; onClicked:page.finish("audio") }
-    TubeActionRow { x:Theme.horizontalPageMargin; width:parent.width-2*x; flat:true; originalArtwork:page.originalArtwork; glyph:"share"; title:qsTr("Share"); enabled:true; onClicked:page.finish("share") }
-    TubeActionRow { x:Theme.horizontalPageMargin; width:parent.width-2*x; flat:true; originalArtwork:page.originalArtwork; glyph:"addqueue"; title:qsTr("Add to queue"); enabled:page.canSave && app.queueLoaded; onClicked:page.finish("append") }
-    TubeActionRow { x:Theme.horizontalPageMargin; width:parent.width-2*x; flat:true; originalArtwork:page.originalArtwork; glyph:"next"; title:qsTr("Play next"); enabled:page.canSave && app.queueLoaded && (!app.nowPlaying.active || app.nowPlaying.videoId!==page.video.id); onClicked:page.finish("next") }
-    TubeActionRow { x:Theme.horizontalPageMargin; width:parent.width-2*x; flat:true; originalArtwork:page.originalArtwork; glyph:"queue"; title:qsTr("Playback queue"); enabled:true; onClicked:page.finish("queue") }
-    TubeActionRow { x:Theme.horizontalPageMargin; width:parent.width-2*x; flat:true; originalArtwork:page.originalArtwork; glyph:"copy"; title:qsTr("Copy link"); enabled:true; onClicked:page.finish("copy") }
-    TubeActionRow { x:Theme.horizontalPageMargin; width:parent.width-2*x; flat:true; originalArtwork:page.originalArtwork; glyph:"external"; title:qsTr("Open link"); enabled:true; onClicked:page.finish("open") }
+    TubeActionRow { x:Theme.horizontalPageMargin; width:parent.width-2*x; flat:true; glyph:"watch-later"; active:app.backend.watchLaterIds.indexOf(video.id)>=0; title:active ? qsTr("Saved to Watch later") : qsTr("Save to Watch later"); enabled:page.canSave; onClicked:page.finish("save") }
+    TubeActionRow { x:Theme.horizontalPageMargin; width:parent.width-2*x; flat:true; glyph:"add-playlist"; title:qsTr("Add to playlist"); enabled:page.canSave; onClicked:page.finish("playlistAdd") }
+    TubeActionRow { x:Theme.horizontalPageMargin; width:parent.width-2*x; flat:true; glyph:"download"; title:qsTr("Download"); enabled:page.canSave; onClicked:page.finish("download") }
+    TubeActionRow { x:Theme.horizontalPageMargin; width:parent.width-2*x; flat:true; glyph:"download-audio"; title:qsTr("Download audio"); enabled:page.canSave; onClicked:page.finish("audio") }
+    TubeActionRow { x:Theme.horizontalPageMargin; width:parent.width-2*x; flat:true; glyph:"share"; title:qsTr("Share"); enabled:true; onClicked:page.finish("share") }
+    TubeActionRow { x:Theme.horizontalPageMargin; width:parent.width-2*x; flat:true; glyph:"add-queue"; title:qsTr("Add to queue"); enabled:page.canSave && app.queueLoaded; onClicked:page.finish("append") }
+    TubeActionRow { x:Theme.horizontalPageMargin; width:parent.width-2*x; flat:true; glyph:"play-next"; title:qsTr("Play next"); enabled:page.canSave && app.queueLoaded && (!app.nowPlaying.active || app.nowPlaying.videoId!==page.video.id); onClicked:page.finish("next") }
+    TubeActionRow { x:Theme.horizontalPageMargin; width:parent.width-2*x; flat:true; glyph:"queue"; title:qsTr("Playback queue"); enabled:true; onClicked:page.finish("queue") }
+    TubeActionRow { x:Theme.horizontalPageMargin; width:parent.width-2*x; flat:true; glyph:"copy"; title:qsTr("Copy link"); enabled:true; onClicked:page.finish("copy") }
+    TubeActionRow { x:Theme.horizontalPageMargin; width:parent.width-2*x; flat:true; glyph:"external"; title:qsTr("Open link"); enabled:true; onClicked:page.finish("open") }
     TubeActionRow {
                 x:Theme.horizontalPageMargin; width:parent.width-2*x
                 visible:page.canFollow
-                flat:true; originalArtwork:page.originalArtwork; glyph:page.subscribed ? "check" : "subscribe"; title:page.subscribed ? qsTr("Unfollow") : qsTr("Follow")
+                flat:true; glyph:page.subscribed ? "unfollow" : "follow"; title:page.subscribed ? qsTr("Unfollow") : qsTr("Follow")
                 subtitle:video.uploader || ""; onClicked:page.finish("subscribe")
             }
-    TubeActionRow { x:Theme.horizontalPageMargin; width:parent.width-2*x; visible:page.youtubeVideo || !!video.creator; enabled:page.hasCreator && !page.creatorLoading; flat:true; originalArtwork:page.originalArtwork; glyph:"channels"; title:qsTr("View channel"); subtitle:page.creatorLoading ? qsTr("Loading…") : ""; onClicked:page.finish("creator") }
-    TubeActionRow { x:Theme.horizontalPageMargin; width:parent.width-2*x; visible:page.hasCreator && page.youtubeVideo; flat:true; originalArtwork:page.originalArtwork; glyph:"queue"; title:qsTr("Channel playlists"); onClicked:page.finish("channelPlaylists") }
-    TubeActionRow { x:Theme.horizontalPageMargin; width:parent.width-2*x; visible:!!video.playlistRef || !!video.localPlaylist; flat:true; originalArtwork:page.originalArtwork; glyph:"queue"; title:video.returnToPlaylist ? qsTr("Back to playlist") : qsTr("View playlist"); subtitle:video.playlistTitle || ""; onClicked:page.finish("playlist") }
-    TubeActionRow { x:Theme.horizontalPageMargin; width:parent.width-2*x; visible:page.youtubeVideo; flat:true; originalArtwork:page.originalArtwork; glyph:"external"; title:qsTr("Video details"); onClicked:page.finish("details") }
-    TubeActionRow { x:Theme.horizontalPageMargin; width:parent.width-2*x; visible:page.canSave; flat:true; originalArtwork:page.originalArtwork; glyph:"check"; title:(app.backend.watchMap && app.backend.watchMap[video.id] && app.backend.watchMap[video.id].w) ? qsTr("Mark as unwatched") : qsTr("Mark as watched"); onClicked:page.finish("watched") }
-    TubeActionRow { x:Theme.horizontalPageMargin; width:parent.width-2*x; visible:!!video.localPlaylist && !!video.canRemoveFromPlaylist && page.canSave; flat:true; originalArtwork:page.originalArtwork; glyph:"delete"; title:qsTr("Remove from playlist"); onClicked:page.finish("removePlaylist") }
-    TubeActionRow { x:Theme.horizontalPageMargin; width:parent.width-2*x; visible:page.queueIndex>=0; enabled:!app.backend.privateSession; flat:true; originalArtwork:page.originalArtwork; glyph:"delete"; title:qsTr("Remove from queue"); onClicked:page.finish("remove") }
+    TubeActionRow { x:Theme.horizontalPageMargin; width:parent.width-2*x; visible:page.youtubeVideo || !!video.creator; enabled:page.hasCreator && !page.creatorLoading; flat:true; glyph:"channel"; title:qsTr("View channel"); subtitle:page.creatorLoading ? qsTr("Loading…") : ""; onClicked:page.finish("creator") }
+    TubeActionRow { x:Theme.horizontalPageMargin; width:parent.width-2*x; visible:page.hasCreator && page.youtubeVideo; flat:true; glyph:"playlists"; title:qsTr("Channel playlists"); onClicked:page.finish("channelPlaylists") }
+    TubeActionRow { x:Theme.horizontalPageMargin; width:parent.width-2*x; visible:!!video.playlistRef || !!video.localPlaylist; flat:true; glyph:"playlists"; title:video.returnToPlaylist ? qsTr("Back to playlist") : qsTr("View playlist"); subtitle:video.playlistTitle || ""; onClicked:page.finish("playlist") }
+    TubeActionRow { x:Theme.horizontalPageMargin; width:parent.width-2*x; visible:page.youtubeVideo; flat:true; glyph:"details"; title:qsTr("Video details"); onClicked:page.finish("details") }
+    TubeActionRow { x:Theme.horizontalPageMargin; width:parent.width-2*x; visible:page.canSave; flat:true; glyph:"watched"; active:!!(app.backend.watchMap && app.backend.watchMap[video.id] && app.backend.watchMap[video.id].w); title:(app.backend.watchMap && app.backend.watchMap[video.id] && app.backend.watchMap[video.id].w) ? qsTr("Mark as unwatched") : qsTr("Mark as watched"); onClicked:page.finish("watched") }
+    TubeActionRow { x:Theme.horizontalPageMargin; width:parent.width-2*x; visible:!!video.localPlaylist && !!video.canRemoveFromPlaylist && page.canSave; flat:true; glyph:"remove"; title:qsTr("Remove from playlist"); onClicked:page.finish("removePlaylist") }
+    TubeActionRow { x:Theme.horizontalPageMargin; width:parent.width-2*x; visible:page.queueIndex>=0; enabled:!app.backend.privateSession; flat:true; glyph:"remove"; title:qsTr("Remove from queue"); onClicked:page.finish("remove") }
 }

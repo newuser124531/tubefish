@@ -153,7 +153,7 @@ TubePage {
             Row {
                 x:Theme.horizontalPageMargin; width:parent.width-2*x; spacing:Theme.paddingSmall; visible:!bulkSelection.active
                 TubeButton { width:(parent.width-parent.spacing)/2; glyph:"play"; text:qsTr("Play all"); emphasized:true; enabled:itemsModel.count>0; onClicked:page.playAt(0) }
-                TubeButton { width:(parent.width-parent.spacing)/2; glyph:"queue"; text:qsTr("Shuffle"); enabled:itemsModel.count>0 && !app.backend.privateSession; onClicked:page.shufflePlaylist() }
+                TubeButton { width:(parent.width-parent.spacing)/2; glyph:"shuffle"; text:qsTr("Shuffle"); enabled:itemsModel.count>0 && !app.backend.privateSession; onClicked:page.shufflePlaylist() }
             }
         }
 
@@ -177,7 +177,7 @@ TubePage {
             TubeIconAction {
                 id: overflow; visible:!bulkSelection.active; width:visible ? Theme.itemSizeSmall : 0; z: 2
                 anchors { right: parent.right; rightMargin: Theme.paddingSmall; verticalCenter: parent.verticalCenter }
-                glyph: bulkSelection.active ? (bulkSelection.contains(item.record) ? "check" : "plus") : "more"; label: bulkSelection.active ? qsTr("Toggle selection") : qsTr("Video actions"); showLabel: false
+                glyph: bulkSelection.active ? "selection" : "more"; label: bulkSelection.active ? qsTr("Toggle selection") : qsTr("Video actions"); showLabel: false
                 onClicked: { if (bulkSelection.active) bulkSelection.toggle(item.record); else app.videoActions(item.record) }
             }
 

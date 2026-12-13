@@ -23,6 +23,7 @@ TubePage {
 
     readonly property bool tubeRoot: true
     readonly property string tubeSection: "search"
+    readonly property bool compactResults: app.backend.uiDensity === "compact"
     property string sourceKey: "youtube"
     property string requestedKind: ""
     Component.onCompleted: {
@@ -212,7 +213,7 @@ TubePage {
         Column {
             id: topArea
             width: controls.width
-            spacing: Theme.paddingSmall
+            spacing: app.uiPaddingSmall
 
             TubeHeader { title: qsTr("Search"); rootPage:true; settings:true; selection:bulkSelection
                 filterAvailable:page.sourceKey === "youtube" && page.searchKind === "video"
@@ -246,7 +247,7 @@ TubePage {
                 TubeButton {
                     id: submitSearch
                     anchors.verticalCenter: searchField.verticalCenter
-                    compact: true; emphasized: true; glyph:"search"; text:""; width:Theme.itemSizeMedium
+                    compact: true; emphasized: true; glyph:"search"; text:""; width:app.iconActionSize
                     Accessible.name:qsTr("Search")
                     enabled: searchField.text.trim().length > 0
                     onClicked: page.runSearch(searchField.text)
@@ -260,20 +261,20 @@ TubePage {
                 readonly property var kinds: page.sourceKey === "youtube"
                     ? [{key:"video",title:qsTr("Videos")},{key:"channel",title:qsTr("Channels")},{key:"playlist",title:qsTr("Playlists")}]
                     : page.sourceKey === "archive" ? [] : [{key:"video",title:qsTr("Videos")},{key:"channel",title:qsTr("Channels")}]
-                readonly property bool inlineTabs: width >= Theme.itemSizeSmall * 7.5
-                height: sourceButton.height + (typeTabs.visible && !inlineTabs ? typeTabs.height : 0) + Theme.paddingSmall
+                readonly property bool inlineTabs: sourceButton.implicitWidth + app.uiPaddingSmall + typeTabs.minimumWidth <= width
+                height: Math.max(sourceButton.height,inlineTabs && typeTabs.visible ? typeTabs.height : 0) + (typeTabs.visible && !inlineTabs ? typeTabs.height : 0) + app.uiPaddingSmall
                 TubeButton {
                     id: sourceButton
-                    width: scopeControls.inlineTabs && typeTabs.visible ? Math.min(implicitWidth, scopeControls.width * 0.35) : Math.min(implicitWidth, scopeControls.width)
-                    compact: true; trailingGlyph: "chevron"
-                    glyph: page.sourceKey === "youtube" || page.sourceKey === "peertube" ? page.sourceKey : "play"
+                    width: Math.min(implicitWidth,scopeControls.width)
+                    compact: true; wrapText: true; trailingGlyph: "chevron"
+                    glyph: page.sourceKey === "youtube" || page.sourceKey === "peertube" ? page.sourceKey : "source"
                     text: ({youtube:qsTr("YouTube"),peertube:qsTr("PeerTube"),dailymotion:qsTr("Dailymotion"),archive:qsTr("Internet Archive")})[page.sourceKey]
                     onClicked: { searchField.focus = false; Qt.inputMethod.hide(); pageStack.push(sourcePicker) }
                 }
                 TubeTabs {
                     id: typeTabs
                     visible: scopeControls.kinds.length > 0
-                    x: scopeControls.inlineTabs ? sourceButton.width + Theme.paddingSmall : 0
+                    x: scopeControls.inlineTabs ? sourceButton.width + app.uiPaddingSmall : 0
                     y: scopeControls.inlineTabs ? 0 : sourceButton.height
                     width: scopeControls.width - x
                     options: scopeControls.kinds; current: page.searchKind
@@ -308,13 +309,13 @@ TubePage {
         delegate: BackgroundItem {
             width: suggestList.width
             height: Math.max(Theme.itemSizeSmall, Theme.fontSizeSmall * app.textScale + 2*Theme.paddingSmall)
-            Image {
+            TubeNavIcon {
                 id: sIcon
                 anchors {
                     left: parent.left; leftMargin: Theme.horizontalPageMargin
                     verticalCenter: parent.verticalCenter
                 }
-                source: "image://theme/icon-m-search"
+                kind: "search"
                 width: Theme.iconSizeSmall; height: width
                 opacity: 0.5
             }
@@ -453,9 +454,9 @@ TubePage {
                 }
                 TubeVideoMetadata {
                     id: videoMetadata
+                    y: Math.max(app.uiPaddingSmall,(item.contentHeight-height-quick.height)/2)
                     x: vThumb.x + vThumb.width + Theme.paddingMedium
                     width: Math.max(1, parent.width - x - overflow.width - Theme.horizontalPageMargin - Theme.paddingSmall)
-                    y: Math.max(0,(parent.height-height-quick.height)/2)
                     headline: item.vidTitle
                     byline: item.vidUploader
                     emphasized: item.highlighted
@@ -474,7 +475,7 @@ TubePage {
                 id:quick; z:3; x:videoMetadata.x; width:videoMetadata.width
                 y:videoMetadata.y+videoMetadata.height
                 record:item.record; publishedPlaylist:item.isPlaylist
-                visible:!item.isChannel && !bulkSelection.active && allowed
+                visible:!page.compactResults && !item.isChannel && !bulkSelection.active && allowed
             }
             // ---- Channel result: avatar + name (+ subscriber count) ----
             Item {
@@ -510,7 +511,7 @@ TubePage {
                 anchors { right:parent.right; rightMargin:Theme.horizontalPageMargin; verticalCenter:parent.verticalCenter }
                 visible: !bulkSelection.active
                 width: visible ? Theme.itemSizeSmall : 0
-                glyph:bulkSelection.active ? (bulkSelection.contains(item.record) ? "check" : "plus") : item.isChannel ? (app.backend.isFollowing(page.sourceKey,item.creatorKey || item.vidId,item.record.instance) ? "check" : "subscribe") : "more"
+                glyph:bulkSelection.active ? "selection" : item.isChannel ? (app.backend.isFollowing(page.sourceKey,item.creatorKey || item.vidId,item.record.instance) ? "unfollow" : "follow") : "more"
                 label:bulkSelection.active ? qsTr("Toggle selection") : item.isChannel ? (app.backend.isFollowing(page.sourceKey,item.creatorKey || item.vidId,item.record.instance) ? qsTr("Unfollow") : qsTr("Follow")) : item.isPlaylist ? qsTr("Playlist actions") : qsTr("Video actions")
                 showLabel:false
                 selected: item.isChannel && app.backend.isFollowing(page.sourceKey,item.creatorKey || item.vidId,item.record.instance)

@@ -22,6 +22,7 @@ fi
 if command -v node >/dev/null 2>&1; then
     node tests/qml_logic_test.js || status=1
     node tests/ui_state_test.js || status=1
+    node tests/icon_choices_test.js || status=1
     node tests/playback_ownership_test.js || status=1
 else
     echo 'Node.js is required for QML logic checks.' >&2

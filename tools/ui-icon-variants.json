@@ -1,0 +1,22 @@
+{
+  "preserved": [
+    "channels",
+    "check",
+    "copy",
+    "delete",
+    "download",
+    "filter",
+    "home",
+    "library",
+    "link",
+    "more",
+    "queue",
+    "refresh",
+    "save",
+    "search",
+    "share",
+    "subscriptions"
+  ],
+  "checked_renderer": "CairoSVG 2.8.2",
+  "reason": "Committed legacy raster variants are retained. The current geometry reference does not reproduce their exact bytes."
+}

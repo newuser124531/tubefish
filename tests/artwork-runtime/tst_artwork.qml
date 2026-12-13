@@ -5,8 +5,10 @@ import "../../qml/pages" as Pages
 
 Item {
     id: app
+    property string iconStyle: "sailfish"
     width: 640
     height: 480
+    property real textScale: 1
     property real iconScale: 1
     function surface(selected) { return "#202124" }
     Rectangle { anchors.fill: parent; color: "#f4f5f6" }

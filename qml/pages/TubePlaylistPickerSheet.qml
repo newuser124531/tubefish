@@ -33,7 +33,7 @@ TubeSheet {
     } }
     Repeater {
         model:picker.matching
-        TubeActionRow { x:Theme.horizontalPageMargin; width:parent.width-2*x; glyph:"playlist"; title:modelData.title; subtitle:qsTr("%1 videos").arg(modelData.count || 0); flat:true; enabled:!picker.working && !app.backend.privateSession; onClicked:picker.addItems(modelData.id) }
+        TubeActionRow { x:Theme.horizontalPageMargin; width:parent.width-2*x; glyph:"playlists"; title:modelData.title; subtitle:qsTr("%1 videos").arg(modelData.count || 0); flat:true; enabled:!picker.working && !app.backend.privateSession; onClicked:picker.addItems(modelData.id) }
     }
     Label { x:Theme.horizontalPageMargin; width:parent.width-2*x; visible:picker.matching.length===0; text:search.text.trim().length ? qsTr("No matching playlists") : qsTr("Create a playlist to save these videos."); color:app.textMuted; wrapMode:Text.Wrap; font.pixelSize:Theme.fontSizeSmall*app.textScale }
     Label { x:Theme.horizontalPageMargin; width:parent.width-2*x; visible:picker.errorText.length>0; text:picker.errorText; color:Theme.errorColor; wrapMode:Text.Wrap; font.pixelSize:Theme.fontSizeSmall*app.textScale }
