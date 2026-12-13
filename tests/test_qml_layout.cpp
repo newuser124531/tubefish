@@ -9,10 +9,16 @@
 #include <QVariant>
 #include <QJSValue>
 #include <memory>
+#include <cstdio>
 
 int main(int argc, char **argv)
 {
+    qInstallMessageHandler([](QtMsgType, const QMessageLogContext &, const QString &message) {
+        std::fprintf(stderr, "%s\n", message.toLocal8Bit().constData());
+    });
+    std::fprintf(stderr, "Starting native Silica layout checks\n");
     QGuiApplication app(argc, argv);
+    std::fprintf(stderr, "Native GUI platform initialized\n");
     QQmlEngine engine;
     QQuickRenderControl control;
     QQuickWindow window(&control);
@@ -20,6 +26,7 @@ int main(int argc, char **argv)
     std::unique_ptr<QObject> object(component.create());
     if (!object) { qCritical() << component.errors(); return 1; }
     auto *root = qobject_cast<QQuickItem *>(object.get());
+    std::fprintf(stderr, "Theme: %s\n",root->property("themeMetrics").toString().toLocal8Bit().constData());
     root->setParentItem(window.contentItem());
     int configurations = 0;
     const QStringList scales = {QStringLiteral("small"), QStringLiteral("medium"), QStringLiteral("large")};

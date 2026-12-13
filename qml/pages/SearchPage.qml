@@ -228,7 +228,8 @@ TubePage {
             }
 
             Row {
-                width: parent.width
+                width: parent.width-Theme.horizontalPageMargin
+                spacing: Theme.paddingSmall
                 SearchField {
                     id: searchField
                     width: parent.width - submitSearch.width - Theme.paddingSmall

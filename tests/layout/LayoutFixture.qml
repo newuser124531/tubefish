@@ -20,6 +20,7 @@ Item {
     readonly property real minimumTouchSize: Theme.itemSizeSmall
     readonly property real smallRowHeight: Math.max(minimumTouchSize,Theme.itemSizeSmall*densityScale)
     readonly property real iconActionSize: Math.max(smallRowHeight,Theme.iconSizeSmall*iconScale+2*uiPaddingSmall)
+    readonly property string themeMetrics: Theme.fontFamily+" / "+Theme.fontSizeExtraSmall
     property color textInk: Theme.primaryColor
     property color textMuted: Theme.secondaryColor
     function surface(selected) { return Theme.rgba(Theme.primaryColor,selected ? 0.20 : 0.08) }
@@ -69,6 +70,7 @@ Item {
     }
     function checkLayout() {
         var failures=[], buttons=0
+        if(!(Theme.fontSizeExtraSmall>0) || !(Theme.iconSizeSmall>0) || !Theme.fontFamily.length)failures.push("Theme was not initialized")
         function visit(item) {
             if(item.groupControl === true) {
                 buttons++
