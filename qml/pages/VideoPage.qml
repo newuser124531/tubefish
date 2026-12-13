@@ -1090,18 +1090,27 @@ TubePage {
             source: page.infoOnly || page.detachedPlayback ? page.infoThumbnail : ""
         }
         BackgroundItem {
+            id: replayAction
             anchors.centerIn: parent
-            width: watchRow.width + 2 * Theme.paddingLarge
-            height: Theme.itemSizeMedium
+            width: Math.max(1, parent.width - 2 * Theme.paddingLarge)
+            height: Math.max(Theme.itemSizeMedium, watchRow.height + 2*Theme.paddingSmall)
             visible: (page.infoOnly || page.detachedPlayback) && !page.resolving && page.errorText.length === 0
-            Rectangle { anchors.fill: parent; color: Theme.rgba(Theme.darkPrimaryColor,0.88); radius: Theme.paddingSmall }
+            Rectangle {
+                anchors.fill: parent
+                color: Theme.rgba(Theme.darkPrimaryColor,replayAction.highlighted ? 0.98 : 0.88)
+                radius: Theme.paddingSmall
+            }
             Row {
                 id: watchRow
                 anchors.centerIn: parent
+                width: Math.max(1, parent.width - 2*Theme.paddingMedium)
                 spacing: Theme.paddingSmall
-                TubeNavIcon { kind: "play"; ink: Theme.lightPrimaryColor; highlightColor: Theme.lightPrimaryColor
+                TubeNavIcon { id: replayIcon; kind: "play"; ink: Theme.lightPrimaryColor; highlightColor: Theme.lightPrimaryColor
+                              width: Math.min(Theme.iconSizeMedium*app.iconScale, watchRow.width*0.25)
                               anchors.verticalCenter: parent.verticalCenter }
                 Label { text: page.infoOnly ? qsTr("Watch") : qsTr("Play this video"); color: Theme.lightPrimaryColor
+                        width: Math.max(1, watchRow.width-replayIcon.width-watchRow.spacing)
+                        wrapMode: Text.Wrap
                         font.pixelSize: Theme.fontSizeMedium * app.textScale
                         anchors.verticalCenter: parent.verticalCenter }
             }
