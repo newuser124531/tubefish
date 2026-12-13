@@ -1,0 +1,7 @@
+{
+  "project": "TubeFish",
+  "upstream": "https://github.com/sandstorm244/harbour-fintube",
+  "upstream_commit": "ee8e0da7fc68b147c878a72b053dbaf4cbf8b8e7",
+  "upstream_version": "1.5.3",
+  "license": "GPL-3.0-only"
+}

@@ -1,0 +1,121 @@
+name: Build Sailfish RPM
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: tubefish-rpm-${{ github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  aarch64:
+    runs-on: ubuntu-24.04-arm
+    timeout-minutes: 35
+    env:
+      SDK_IMAGE: ghcr.io/sailfishos-open/docker-sailfishos-builder-aarch64:5.2.0.15
+    steps:
+      - name: Check out source
+        uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
+        with:
+          persist-credentials: false
+
+      - name: Run offline tests and coverage
+        shell: bash
+        run: |
+          set -euo pipefail
+          mkdir -p release
+          sh test.sh 2>&1 | tee release/offline-tests.log
+
+      - name: Render artwork and adaptive controls with Qt Quick
+        shell: bash
+        run: |
+          set -euo pipefail
+          sudo apt-get update -qq
+          sudo apt-get install -y --no-install-recommends qtdeclarative5-dev-tools qml-module-qtquick2 qml-module-qttest xvfb xauth libgl1-mesa-dri
+          bash tests/run-qml-runtime.sh 2>&1 | tee release/artwork-runtime.log
+
+      - name: Compile the ARM64 RPM
+        shell: bash
+        run: |
+          set -euo pipefail
+          test "$(uname -m)" = aarch64
+          docker pull "$SDK_IMAGE"
+          docker image inspect "$SDK_IMAGE" --format '{{index .RepoDigests 0}}' > release/SDK-IMAGE
+          source_dir="$RUNNER_TEMP/tubefish-source"
+          mkdir "$source_dir"
+          git archive HEAD | tar -xf - -C "$source_dir"
+          docker run --rm --platform linux/arm64 \
+            -v "$source_dir:/source" "$SDK_IMAGE" bash -c '
+              set -euo pipefail
+              buildrpm -s harbour-tubefish.spec
+              c++ -fPIC -std=c++11 /source/tests/test_link_routing.cpp -I/source/src \
+                $(pkg-config --cflags --libs Qt5Core) -o /tmp/tubefish-link-tests
+              /tmp/tubefish-link-tests
+              version=$(awk "/^Version:/ {print \$2; exit}" /source/rpm/harbour-tubefish.spec)
+              set +e
+              QT_QPA_PLATFORM=tubefish-no-gui-test \
+                "/builder/rpmbuild/BUILD/harbour-tubefish-$version/harbour-tubefish" --route-web-link not-a-url
+              code=$?
+              set -e
+              test "$code" -eq 2
+              echo "Native link helper rejects invalid URLs without initializing a GUI: PASS"
+            ' 2>&1 | tee release/native-build.log
+          version=$(awk '/^Version:/ {print $2; exit}' rpm/harbour-tubefish.spec)
+          mapfile -t packages < <(find "$source_dir/RPMS" -type f -name "harbour-tubefish-$version-*.aarch64.rpm")
+          test "${#packages[@]}" -eq 1
+          cp "${packages[0]}" release/
+
+      - name: Verify package and record provenance
+        shell: bash
+        run: |
+          set -euo pipefail
+          mapfile -t packages < <(find release -maxdepth 1 -name '*.rpm')
+          test "${#packages[@]}" -eq 1
+          package=$(basename "${packages[0]}")
+          version=$(awk '/^Version:/ {print $2; exit}' rpm/harbour-tubefish.spec)
+          docker run --rm --platform linux/arm64 \
+            -v "$PWD/release:/release:ro" --entrypoint /usr/bin/rpm "$SDK_IMAGE" \
+            -qp --queryformat '%{NAME}|%{VERSION}|%{RELEASE}|%{ARCH}' "/release/$package" > release/RPM-METADATA
+          IFS='|' read -r name actual_version release arch < release/RPM-METADATA || true
+          test "$name" = harbour-tubefish
+          test "$actual_version" = "$version"
+          test "$arch" = aarch64
+          [[ "$release" =~ ^1(\.[0-9]{10})?$ ]]
+          test "$package" = "harbour-tubefish-$version-$release.aarch64.rpm"
+          docker run --rm --platform linux/arm64 \
+            -v "$PWD/release:/release:ro" --entrypoint /usr/bin/rpm "$SDK_IMAGE" \
+            -qpl "/release/$package" > release/RPM-FILES
+          while IFS= read -r path; do
+            grep -Fxq "/usr/share/harbour-tubefish/$path" release/RPM-FILES
+          done < <(git ls-files qml)
+          for module in youfish innertube ytm tubefish_sources tubefish_downloads tubefish_accounts youtube_web_login; do
+            grep -Fxq "/usr/share/harbour-tubefish/python/$module.py" release/RPM-FILES
+          done
+          grep -Fxq /usr/bin/harbour-tubefish release/RPM-FILES
+          for path in /usr/share/harbour-tubefish/LICENSE \
+            /usr/share/harbour-tubefish/NOTICE \
+            /usr/share/applications/harbour-tubefish-links.desktop \
+            /usr/share/harbour-tubefish/tools/android-links.py \
+            /etc/sailjail/permissions/harbour-tubefish.profile \
+            /etc/sailjail/permissions/harbour-tubefish-links.profile; do
+            grep -Fxq "$path" release/RPM-FILES
+          done
+          if grep -Eq '/(tests|fixtures)/|test_.*\.py$|/probe-device\.sh$' release/RPM-FILES; then
+            echo 'Developer test material found in the runtime package' >&2
+            exit 1
+          fi
+          git rev-parse HEAD > release/BUILD-COMMIT
+          git archive --format=tar.gz --prefix="tubefish-$version/" HEAD > "release/tubefish-$version-source.tar.gz"
+          (cd release && sha256sum "$package" "tubefish-$version-source.tar.gz" > SHA256SUMS)
+
+      - name: Retain package and validation records
+        if: always()
+        uses: actions/upload-artifact@b7c566a772e6b6bfb58ed0dc250532a479d7789f # v6
+        with:
+          name: tubefish-aarch64-${{ github.sha }}
+          path: release/
+          if-no-files-found: error
+          retention-days: 14

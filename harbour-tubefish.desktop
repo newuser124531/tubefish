@@ -1,0 +1,16 @@
+[Desktop Entry]
+Type=Application
+X-Nemo-Application-Type=silica-qt5
+Icon=harbour-tubefish
+Name=TubeFish
+Exec=harbour-tubefish %U
+MimeType=x-url-handler/youtube.com;x-url-handler/www.youtube.com;x-url-handler/m.youtube.com;x-url-handler/youtu.be;x-url-handler/music.youtube.com;x-url-handler/youtube-nocookie.com;x-url-handler/www.youtube-nocookie.com;x-url-handler/dailymotion.com;x-url-handler/www.dailymotion.com;x-url-handler/dai.ly;x-url-handler/vimeo.com;x-url-handler/www.vimeo.com;x-url-handler/player.vimeo.com;x-url-handler/archive.org;x-url-handler/www.archive.org;x-url-handler/peertube.tv;x-url-handler/framatube.org;x-url-handler/tilvids.com;
+X-Maemo-Service=org.tubefish.TubeFish
+X-Maemo-Object-Path=/
+X-Maemo-Method=org.tubefish.TubeFish.openUrl
+
+[X-Sailjail]
+Permissions=Internet;Audio;Downloads;Music;Videos;Secrets;WebView
+OrganizationName=org.tubefish
+ApplicationName=TubeFish
+ExecDBus=harbour-tubefish

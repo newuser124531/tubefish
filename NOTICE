@@ -1,0 +1,22 @@
+TubeFish
+
+TubeFish is derived from FinTube 1.5.3 by sandstorm244 and its contributors.
+Upstream: https://github.com/sandstorm244/harbour-fintube
+Base revision: ee8e0da7fc68b147c878a72b053dbaf4cbf8b8e7
+
+The application is distributed under the GNU General Public License, version 3.
+The full licence is provided in LICENSE. Existing third-party copyright and
+licence notices in individual source files continue to apply.
+
+TubeFish modifications include its application identity, interface, provider
+adapters, local library operations, isolated sign-in, native credential storage,
+URL delivery and release packaging. The upstream reference is recorded in
+UPSTREAM.json; it is not a statement that upstream endorses these changes.
+
+Sailfish OS, Qt, GStreamer and platform libraries are supplied by the operating
+system. Playback helpers such as yt-dlp, FFmpeg and optional Deno components are
+obtained separately from their upstream distributors; their own licences apply.
+TubeFish does not bundle those helper executables in its source or RPM.
+
+Service names and trademarks identify interoperable services and their owners.
+TubeFish is not affiliated with or endorsed by those services.

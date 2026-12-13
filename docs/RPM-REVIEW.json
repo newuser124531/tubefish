@@ -1,0 +1,8 @@
+{
+  "rpm": "harbour-tubefish-0.5.5-1.2612130221.aarch64.rpm",
+  "sha256": "5e0443ed5461f009347914035e01ca777f34253821bd0399957445d60def0a1d",
+  "payload_entries": 173,
+  "installed_sources_verified": 157,
+  "identity_scan_findings": {},
+  "scope": "RPM header string fields and complete decompressed payload; third-party licence notices retained"
+}

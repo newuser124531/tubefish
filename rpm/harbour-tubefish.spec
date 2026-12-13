@@ -1,0 +1,94 @@
+Name:       harbour-tubefish
+Summary:    An account-free video client for Sailfish OS
+Version:    0.5.5
+Release:    1
+License:    GPLv3
+URL:        https://github.com/newuser124531/tubefish
+Source0:    %{name}-%{version}.tar.bz2
+
+Requires:   sailfish-components-webview-qt5
+Requires:   sailfish-components-webview-qt5-popups
+Requires:   sailfishsilica-qt5 >= 0.10.9
+Requires:   pyotherside-qml-plugin-python3-qt5
+Requires:   qt5-qtdeclarative-import-multimedia
+Requires:	git
+Requires(post): desktop-file-utils
+Requires(postun): desktop-file-utils
+# Playback tools are provisioned in app-private storage at launch; see README.
+
+BuildRequires:  pkgconfig(sailfishsecrets)
+BuildRequires:  pkgconfig(sailfishwebengine)
+BuildRequires:  pkgconfig(qt5embedwidget)
+BuildRequires:  pkgconfig(sailfishapp) >= 1.0.2
+BuildRequires:  pkgconfig(Qt5Core)
+BuildRequires:  pkgconfig(Qt5DBus)
+BuildRequires:  pkgconfig(Qt5Qml)
+BuildRequires:  pkgconfig(Qt5Quick)
+BuildRequires:  pkgconfig(Qt5OpenGL)
+BuildRequires:  pkgconfig(gstreamer-1.0)
+BuildRequires:  pkgconfig(gstreamer-app-1.0)
+BuildRequires:  pkgconfig(gstreamer-video-1.0)
+# Hardware-decode path (droideglsink -> EGLImage -> external-OES texture); only used at
+# runtime when YOUFISH_HWDEC=1, but always compiled/linked in. GLESv2 comes via Qt5OpenGL.
+BuildRequires:  pkgconfig(egl)
+BuildRequires:  pkgconfig(nemo-gstreamer-interfaces-1.0)
+BuildRequires:  desktop-file-utils
+# lupdate/lrelease for the translations (CONFIG += sailfishapp_i18n).
+BuildRequires:  qt5-qttools-linguist
+
+%description
+TubeFish is a native Sailfish OS video client with YouTube and experimental
+public video sources. It uses an external yt-dlp binary, managed by the
+application, to resolve video streams and plays them with the device's
+native media stack.
+
+%prep
+%setup -q -n %{name}-%{version}
+
+%build
+%qmake5
+make %{?_smp_mflags}
+
+%install
+%qmake5_install
+install -Dm644 LICENSE %{buildroot}%{_datadir}/%{name}/LICENSE
+install -Dm644 NOTICE %{buildroot}%{_datadir}/%{name}/NOTICE
+
+# Refresh native URL-handler registration after an install, upgrade or removal.
+%post
+/usr/bin/update-desktop-database %{_datadir}/applications || :
+
+%postun
+/usr/bin/update-desktop-database %{_datadir}/applications || :
+
+%files
+%defattr(-,root,root,-)
+%{_bindir}/%{name}
+%{_datadir}/%{name}
+%{_datadir}/applications/%{name}.desktop
+%{_datadir}/applications/harbour-tubefish-links.desktop
+%config(noreplace) %{_sysconfdir}/sailjail/permissions/harbour-tubefish.profile
+%config(noreplace) %{_sysconfdir}/sailjail/permissions/harbour-tubefish-links.profile
+%{_datadir}/icons/hicolor/86x86/apps/%{name}.png
+%{_datadir}/icons/hicolor/108x108/apps/%{name}.png
+%{_datadir}/icons/hicolor/128x128/apps/%{name}.png
+%{_datadir}/icons/hicolor/172x172/apps/%{name}.png
+
+%changelog
+* Sun Dec 13 2026 newuser124531 <362872423+newuser124531@users.noreply.github.com> - 0.5.5-1
+- Remove embedded development probes and obsolete publishing utilities.
+- Consolidate maintained tests, build instructions and application documentation.
+- Keep playback errors out of system logs and ship licence and provenance notices.
+
+* Sun Dec 13 2026 newuser124531 <362872423+newuser124531@users.noreply.github.com> - 0.5.4-1
+- Respect portrait cutouts in custom headers and inverted-portrait navigation.
+- Widen appearance scales and resize controls, spacing and media rows.
+- Add reversible Jolla Browser link routing with explicit TubeFish confirmation.
+
+* Sun Dec 13 2026 newuser124531 <362872423+newuser124531@users.noreply.github.com> - 0.5.3-1
+- Remove thumbnail shader layers after a reported Sailfish interface restart.
+- Bound thumbnail decoding and exercise artwork rendering and lifecycle changes.
+
+* Sun Dec 13 2026 newuser124531 <362872423+newuser124531@users.noreply.github.com> - 0.5.2-1
+- Improve browsing, collection navigation and request recovery.
+- Retain account, privacy, playback and appearance updates.

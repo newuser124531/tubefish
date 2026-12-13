@@ -1,0 +1,200 @@
+import QtQuick 2.0
+import Sailfish.Silica 1.0
+import "../logic.js" as Logic
+
+// Recently-watched videos, newest first. Tap to reopen (resumes from the saved spot). The
+// thumbnail carries the same progress bar / WATCHED badge as everywhere else.
+TubePage {
+    id: page
+
+    TubeSelection {
+        id: bulkSelection
+        mode: "history"
+        available: histModel.count
+        getRows: function(){return Logic.modelRows(histModel,function(r){return Logic.videoRecord(r.id,r.title,r.channel,r.dur,r.thumbnail,"", "", "")})}
+        refresh: function(){page.reload()}
+    }
+    TubeSelectionBar {
+        id: selectionBar
+        selection: bulkSelection
+        z: 5
+        anchors { left:parent.left; right:parent.right; bottom:parent.bottom; bottomMargin:app.browseBottom }
+    }
+    Connections { target:app.backend; onPrivateSessionChanged: if (app.backend.privateSession) bulkSelection.clear() }
+    readonly property string tubeSection: "library"
+    allowedOrientations: Orientation.All
+
+    property int requestEpoch: 0
+    property bool loading: true
+    property bool loadingMore: false
+    property bool hasMore: true
+    property int nextStart: 1
+    readonly property int pageSize: 40      // must match the n passed by Backend.watchHistory
+
+    ListModel { id: histModel }
+
+    // Load the first page (newest). A large history is slow to append to a ListModel in one chunk,
+    // so the rest pages in as the list is scrolled (loadMore) instead of blocking on the whole lot.
+    function reload() {
+        var epoch=++page.requestEpoch
+        page.loadingMore=false
+        page.loading = true
+        page.hasMore = true
+        page.nextStart = 1
+        app.backend.watchHistory(1, function(list) {
+            if (!page || epoch!==page.requestEpoch) return
+            histModel.clear()
+            for (var i = 0; i < list.length; i++)
+                histModel.append(list[i])
+            page.loading = false
+            page.hasMore = Logic.fullPage(list.length, page.pageSize)
+            page.nextStart = 1 + page.pageSize
+        })
+    }
+
+    // Append the next page when the list is scrolled near the end.
+    function loadMore() {
+        if (page.loadingMore || page.loading || !page.hasMore)
+            return
+        var epoch=page.requestEpoch
+        page.loadingMore = true
+        app.backend.watchHistory(page.nextStart, function(list) {
+            if (!page || epoch!==page.requestEpoch) return
+            page.loadingMore = false
+            for (var i = 0; i < list.length; i++)
+                histModel.append(list[i])
+            page.hasMore = Logic.fullPage(list.length, page.pageSize)
+            page.nextStart += page.pageSize
+        })
+    }
+    Connections { target:app.backend; onCollectionViewsChanged:page.reload(); onPrivateCollectionViewsChanged:page.reload() }
+    Component.onCompleted: reload()
+
+    SilicaListView {
+        id: listView
+        anchors { fill: parent; bottomMargin: app.browseBottom + selectionBar.height }
+        model: histModel
+
+        // Page in more history when scrolled to the end.
+        onAtYEndChanged: {
+            if (atYEnd && page.hasMore && !page.loadingMore && !page.loading
+                    && histModel.count > 0)
+                page.loadMore()
+        }
+
+        footer: Item {
+            width: listView.width
+            height: (page.loadingMore || page.hasMore) ? Theme.itemSizeLarge : 0
+            BusyIndicator {
+                anchors.centerIn: parent
+                size: BusyIndicatorSize.Medium
+                running: page.loadingMore
+                visible: running
+            }
+        }
+
+        header: TubeHeader { selection:bulkSelection; title: qsTr("History"); filterAvailable:true; onFilterClicked:{bulkSelection.clear();app.collectionFilter("history")} }
+
+        PullDownMenu {
+            MenuItem {
+                text: qsTr("Clear history")
+                onClicked: Remorse.popupAction(page, qsTr("Clearing history"), function() {
+                    app.backend.clearWatchHistory(function() { page.reload() })
+                })
+            }
+        }
+
+        delegate: ListItem {
+            id: item
+            openMenuOnPressAndHold: false
+            readonly property real selectionInset: bulkSelection.active ? Theme.itemSizeSmall*0.65 : 0
+            onPressAndHold: if (!app.backend.privateSession) bulkSelection.begin(item.record)
+            TubeSelectionMark { z:3; visible:bulkSelection.active; checked:bulkSelection.contains(item.record); anchors { left:parent.left; verticalCenter:parent.verticalCenter } }
+            width: listView.width
+            property real thumbW: Math.round(width * 0.42)
+            property real thumbH: Math.round(thumbW * 9 / 16)
+            contentHeight: thumbH + 2 * Theme.paddingSmall
+            property var record:Logic.videoRecord(model.id,model.title,model.channel,model.dur,model.thumbnail,"","", "")
+            Rectangle { anchors.fill:parent; radius:Theme.paddingMedium; color:Theme.rgba(Theme.highlightColor, bulkSelection.contains(item.record) ? 0.17 : 0); visible:bulkSelection.active }
+            TubeIconAction { id: overflow; visible:!bulkSelection.active; width:visible ? Theme.itemSizeSmall : 0; anchors { right:parent.right; rightMargin:Theme.paddingSmall; verticalCenter:parent.verticalCenter } glyph:bulkSelection.active ? (bulkSelection.contains(item.record) ? "check" : "plus") : "more"; label:bulkSelection.active ? qsTr("Toggle selection") : qsTr("Video actions"); showLabel:false; onClicked:{if(bulkSelection.active)bulkSelection.toggle(item.record);else app.videoActions(item.record)} }
+            onClicked: { if (bulkSelection.active) bulkSelection.toggle(item.record); else app.playItem(item.record,false,false) }
+
+            // Long-press → toggle watched (these rows ARE the watch store).
+            menu: ContextMenu {
+                MenuItem {
+                    text: (app.backend.watchMap && app.backend.watchMap[model.id]
+                           && app.backend.watchMap[model.id].w) ? qsTr("Mark as unwatched") : qsTr("Mark as watched")
+                    onClicked: {
+                        var e = app.backend.watchMap ? app.backend.watchMap[model.id] : undefined
+                        app.backend.setWatched(model.id, !(e && e.w), model.title, model.channel || "")
+                    }
+                }
+                MenuItem {
+                    visible: model.id.indexOf("://") < 0
+                    text: qsTr("Video details")
+                    onClicked: pageStack.push(Qt.resolvedUrl("VideoPage.qml"),
+                        { videoId: model.id, title: model.title, infoOnly: true,
+                          infoThumbnail: model.thumbnail || "" })
+                }
+            }
+
+            Rectangle {
+                id: vThumb
+                anchors {
+                    left: parent.left; leftMargin: Theme.horizontalPageMargin+item.selectionInset
+                    verticalCenter: parent.verticalCenter
+                }
+                width: item.thumbW; height: item.thumbH
+                radius: Theme.paddingSmall / 2
+                color: Theme.rgba(Theme.secondaryColor, 0.2)
+                clip: true
+                Image {
+                    anchors.fill: parent
+                    fillMode: Image.PreserveAspectCrop
+                    asynchronous: true
+                    sourceSize: Qt.size(parent.width, parent.height)   // #9: decode to the display box, not full res
+                    source: model.thumbnail || ""
+                }
+                WatchOverlay { anchors.fill: parent; videoId: model.id || "" }
+            }
+            Column {
+                anchors {
+                    left: vThumb.right; leftMargin: Theme.paddingMedium
+                    right: overflow.left; rightMargin: Theme.paddingSmall
+                    verticalCenter: parent.verticalCenter
+                }
+                Label {
+                    width: parent.width
+                    text: model.title
+                    wrapMode: Text.Wrap
+                    maximumLineCount: 2
+                    elide: Text.ElideRight
+                    color: item.highlighted ? Theme.highlightColor : Theme.primaryColor
+                    font.pixelSize: Theme.fontSizeSmall * app.textScale
+                }
+                Label {
+                    width: parent.width
+                    visible: text.length > 0
+                    text: model.channel || ""
+                    truncationMode: TruncationMode.Fade
+                    color: Theme.secondaryColor
+                    font.pixelSize: Theme.fontSizeExtraSmall * app.textScale
+                }
+            }
+        }
+
+        ViewPlaceholder {
+            enabled: !page.loading && histModel.count === 0
+            text: qsTr("No history yet")
+            hintText: qsTr("Videos you watch show up here.")
+        }
+
+        VerticalScrollDecorator { }
+    }
+
+    BusyIndicator {
+        anchors.centerIn: parent
+        size: BusyIndicatorSize.Large
+        running: page.loading && histModel.count === 0
+    }
+}

@@ -1,0 +1,14 @@
+[Desktop Entry]
+Type=Application
+Name=TubeFish link chooser
+Comment=Ask for TubeFish on media links; open other links in Jolla Browser
+Icon=harbour-tubefish
+NoDisplay=true
+X-Nemo-Application-Type=no-invoker
+Exec=harbour-tubefish --route-web-link %U
+MimeType=x-scheme-handler/http;x-scheme-handler/https;
+
+[X-Sailjail]
+Permissions=
+OrganizationName=org.tubefish
+ApplicationName=Links
