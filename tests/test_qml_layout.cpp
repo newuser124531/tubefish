@@ -42,6 +42,8 @@ int main(int argc, char **argv)
         root->setWidth(width);
         QCoreApplication::processEvents();
         control.polishItems();
+        QCoreApplication::processEvents();
+        control.polishItems();
         QVariant result;
         if (!QMetaObject::invokeMethod(root, "checkLayout", Q_RETURN_ARG(QVariant, result))) return 2;
         if (result.userType() == qMetaTypeId<QJSValue>()) result = result.value<QJSValue>().toVariant();

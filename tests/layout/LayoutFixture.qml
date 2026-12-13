@@ -61,7 +61,7 @@ Item {
         }
         Pages.TubeButton { text:"YouTube"; glyph:"youtube"; trailingGlyph:"disclosure"; width:Math.min(implicitWidth,parent.width) }
         Pages.TubeButtonGroup {
-            width:parent.width; preferredColumns:5
+            width:parent.width; preferredColumns:5; spacing:0
             Repeater {
                 model:[{text:"Save",glyph:"watch-later"},{text:"Download",glyph:"download"},{text:"Playlist",glyph:"add-playlist"},{text:"Captions",glyph:"captions"},{text:"More",glyph:"more"}]
                 Pages.TubeIconAction { label:modelData.text; glyph:modelData.glyph }

@@ -14,8 +14,7 @@ Item {
             var sizes=["small","medium","large"],densities=["compact","balanced","comfortable"]
             for(var t=0;t<3;t++)for(var i=0;i<3;i++)for(var d=0;d<3;d++)for(var w=0;w<3;w++) {
                 fixture.textSetting=sizes[t];fixture.iconSetting=sizes[i];fixture.densitySetting=densities[d];fixture.width=[320,540,720][w]
-                wait(1)
-                compare(fixture.checkLayout().join("; "),"",sizes[t]+"/"+sizes[i]+"/"+densities[d]+"/"+fixture.width)
+                tryVerify(function(){return fixture.checkLayout().length===0},1000,sizes[t]+"/"+sizes[i]+"/"+densities[d]+"/"+fixture.width+": "+fixture.checkLayout().join("; "))
             }
         }
         function test_review_images() {

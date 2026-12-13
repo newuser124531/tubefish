@@ -1424,7 +1424,7 @@ TubePage {
             }
 
             TubeButtonGroup {
-                x:Theme.horizontalPageMargin; width:parent.width-2*x; preferredColumns:5
+                x:Theme.horizontalPageMargin; width:parent.width-2*x; preferredColumns:5; spacing:0
                 TubeIconAction { glyph:"watch-later"; selected:app.backend.watchLaterIds.indexOf(page.videoId)>=0; label:qsTr("Save"); enabled:!page.privateViewing && !app.backend.privateSession && Logic.durableVideoId(page.videoId); onClicked:app.saveForLater(page.actionRecord) }
                 TubeIconAction { glyph:"download"; label:qsTr("Download"); enabled:!page.privateViewing && !page.downloading && !app.backend.privateSession; onClicked:page.startDownload("video"); onPressAndHold:pageStack.push(downloadDialog) }
                 TubeIconAction { glyph:"add-playlist"; label:qsTr("Playlist"); enabled:!page.privateViewing && !app.backend.privateSession; onClicked:app.pickPlaylist([page.actionRecord]) }
