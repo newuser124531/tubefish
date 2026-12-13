@@ -312,7 +312,7 @@ SilicaItem {
                     width: playbackPanel.width
                 Rectangle {                              // Subtitles row
                     visible: root.captionAvailable
-                    width: mainCol.width; height: Theme.itemSizeExtraSmall
+                    width: mainCol.width; height: Math.max(Theme.itemSizeSmall, Theme.fontSizeSmall * app.textScale + 2*Theme.paddingSmall)
                     color: cRow.highlighted ? Theme.rgba(Theme.lightPrimaryColor,0.20) : "transparent"
                     Label {
                         anchors { left: parent.left; leftMargin: Theme.horizontalPageMargin
@@ -337,7 +337,7 @@ SilicaItem {
                 }
                 Rectangle {                              // Audio row (dubbed videos only)
                     visible: root.audioAvailable
-                    width: mainCol.width; height: Theme.itemSizeExtraSmall
+                    width: mainCol.width; height: Math.max(Theme.itemSizeSmall, Theme.fontSizeSmall * app.textScale + 2*Theme.paddingSmall)
                     color: aRow.highlighted ? Theme.rgba(Theme.lightPrimaryColor,0.20) : "transparent"
                     Label {
                         anchors { left: parent.left; leftMargin: Theme.horizontalPageMargin
@@ -361,7 +361,7 @@ SilicaItem {
                 }
                 Rectangle {                              // Quality row
                     visible: root.qualityEnabled && root.qualities.length > 0
-                    width: mainCol.width; height: Theme.itemSizeExtraSmall
+                    width: mainCol.width; height: Math.max(Theme.itemSizeSmall, Theme.fontSizeSmall * app.textScale + 2*Theme.paddingSmall)
                     color: qRow.highlighted ? Theme.rgba(Theme.lightPrimaryColor,0.20) : "transparent"
                     Label {
                         anchors { left: parent.left; leftMargin: Theme.horizontalPageMargin
@@ -383,7 +383,7 @@ SilicaItem {
                 }
                 Rectangle {                              // Speed row
                     visible: root.speedEnabled
-                    width: mainCol.width; height: Theme.itemSizeExtraSmall
+                    width: mainCol.width; height: Math.max(Theme.itemSizeSmall, Theme.fontSizeSmall * app.textScale + 2*Theme.paddingSmall)
                     color: sRow.highlighted ? Theme.rgba(Theme.lightPrimaryColor,0.20) : "transparent"
                     Label {
                         anchors { left: parent.left; leftMargin: Theme.horizontalPageMargin
@@ -414,7 +414,7 @@ SilicaItem {
                 Rectangle {
                     id: qBack
                     anchors { left: parent.left; right: parent.right; top: parent.top }
-                    height: Theme.itemSizeExtraSmall
+                    height: Math.max(Theme.itemSizeSmall, Theme.fontSizeSmall * app.textScale + 2*Theme.paddingSmall)
                     color: qBackArea.highlighted ? Theme.rgba(Theme.lightPrimaryColor,0.20) : "transparent"
                     Label {
                         anchors { left: parent.left; leftMargin: Theme.paddingMedium
@@ -435,7 +435,7 @@ SilicaItem {
                         Repeater {
                             model: root.qualities
                             delegate: Rectangle {
-                                width: qCol.width; height: Theme.itemSizeExtraSmall
+                                width: qCol.width; height: Math.max(Theme.itemSizeSmall, Theme.fontSizeSmall * app.textScale + 2*Theme.paddingSmall)
                                 color: qItemArea.highlighted ? Theme.rgba(Theme.lightPrimaryColor,0.20) : "transparent"
                                 Label {
                                     anchors { left: parent.left; leftMargin: Theme.horizontalPageMargin
@@ -463,7 +463,7 @@ SilicaItem {
                 Rectangle {
                     id: aBack
                     anchors { left: parent.left; right: parent.right; top: parent.top }
-                    height: Theme.itemSizeExtraSmall
+                    height: Math.max(Theme.itemSizeSmall, Theme.fontSizeSmall * app.textScale + 2*Theme.paddingSmall)
                     color: aBackArea.highlighted ? Theme.rgba(Theme.lightPrimaryColor,0.20) : "transparent"
                     Label {
                         anchors { left: parent.left; leftMargin: Theme.paddingMedium
@@ -484,7 +484,7 @@ SilicaItem {
                         Repeater {
                             model: root.audioTracks
                             delegate: Rectangle {
-                                width: aCol.width; height: Theme.itemSizeExtraSmall
+                                width: aCol.width; height: Math.max(Theme.itemSizeSmall, Theme.fontSizeSmall * app.textScale + 2*Theme.paddingSmall)
                                 color: aItemArea.highlighted ? Theme.rgba(Theme.lightPrimaryColor,0.20) : "transparent"
                                 Label {
                                     anchors { left: parent.left; leftMargin: Theme.horizontalPageMargin
@@ -514,7 +514,7 @@ SilicaItem {
                 Rectangle {
                     id: sBack
                     anchors { left: parent.left; right: parent.right; top: parent.top }
-                    height: Theme.itemSizeExtraSmall
+                    height: Math.max(Theme.itemSizeSmall, Theme.fontSizeSmall * app.textScale + 2*Theme.paddingSmall)
                     color: sBackArea.highlighted ? Theme.rgba(Theme.lightPrimaryColor,0.20) : "transparent"
                     Label {
                         anchors { left: parent.left; leftMargin: Theme.paddingMedium
@@ -535,7 +535,7 @@ SilicaItem {
                         Repeater {
                             model: root.speeds
                             delegate: Rectangle {
-                                width: sCol.width; height: Theme.itemSizeExtraSmall
+                                width: sCol.width; height: Math.max(Theme.itemSizeSmall, Theme.fontSizeSmall * app.textScale + 2*Theme.paddingSmall)
                                 color: sItemArea.highlighted ? Theme.rgba(Theme.lightPrimaryColor,0.20) : "transparent"
                                 Label {
                                     anchors { left: parent.left; leftMargin: Theme.horizontalPageMargin
@@ -563,7 +563,7 @@ SilicaItem {
                 Rectangle {
                     id: capBack
                     anchors { left: parent.left; right: parent.right; top: parent.top }
-                    height: Theme.itemSizeExtraSmall
+                    height: Math.max(Theme.itemSizeSmall, Theme.fontSizeSmall * app.textScale + 2*Theme.paddingSmall)
                     color: capBackArea.highlighted ? Theme.rgba(Theme.lightPrimaryColor,0.20) : "transparent"
                     Label {
                         anchors { left: parent.left; leftMargin: Theme.paddingMedium
@@ -582,7 +582,7 @@ SilicaItem {
                         id: capCol
                         width: parent.width
                         Rectangle {                          // Off
-                            width: capCol.width; height: Theme.itemSizeExtraSmall
+                            width: capCol.width; height: Math.max(Theme.itemSizeSmall, Theme.fontSizeSmall * app.textScale + 2*Theme.paddingSmall)
                             color: capOffArea.highlighted ? Theme.rgba(Theme.lightPrimaryColor,0.20) : "transparent"
                             Label {
                                 anchors { left: parent.left; leftMargin: Theme.horizontalPageMargin
@@ -598,7 +598,7 @@ SilicaItem {
                         Repeater {                           // manual + one ASR per language
                             model: root.captionTracks
                             delegate: Rectangle {
-                                width: capCol.width; height: Theme.itemSizeExtraSmall
+                                width: capCol.width; height: Math.max(Theme.itemSizeSmall, Theme.fontSizeSmall * app.textScale + 2*Theme.paddingSmall)
                                 color: capTrackArea.highlighted ? Theme.rgba(Theme.lightPrimaryColor,0.20) : "transparent"
                                 Label {
                                     anchors { left: parent.left; leftMargin: Theme.horizontalPageMargin
@@ -620,7 +620,7 @@ SilicaItem {
                         }
                         Rectangle {                          // Translate… drill-in
                             visible: root.captionTranslations.length > 0
-                            width: capCol.width; height: Theme.itemSizeExtraSmall
+                            width: capCol.width; height: Math.max(Theme.itemSizeSmall, Theme.fontSizeSmall * app.textScale + 2*Theme.paddingSmall)
                             color: capTrArea.highlighted ? Theme.rgba(Theme.lightPrimaryColor,0.20) : "transparent"
                             Rectangle { anchors { left: parent.left; right: parent.right; top: parent.top }
                                         height: 1; color: Theme.rgba(Theme.lightPrimaryColor,0.13) }
@@ -648,7 +648,7 @@ SilicaItem {
                 Rectangle {
                     id: trBack
                     anchors { left: parent.left; right: parent.right; top: parent.top }
-                    height: Theme.itemSizeExtraSmall
+                    height: Math.max(Theme.itemSizeSmall, Theme.fontSizeSmall * app.textScale + 2*Theme.paddingSmall)
                     color: trBackArea.highlighted ? Theme.rgba(Theme.lightPrimaryColor,0.20) : "transparent"
                     Label {
                         anchors { left: parent.left; leftMargin: Theme.paddingMedium
@@ -675,7 +675,7 @@ SilicaItem {
                         Repeater {
                             model: root.filteredTranslations()
                             delegate: Rectangle {
-                                width: trCol.width; height: Theme.itemSizeExtraSmall
+                                width: trCol.width; height: Math.max(Theme.itemSizeSmall, Theme.fontSizeSmall * app.textScale + 2*Theme.paddingSmall)
                                 color: trItemArea.highlighted ? Theme.rgba(Theme.lightPrimaryColor,0.20) : "transparent"
                                 Label {
                                     anchors { left: parent.left; leftMargin: Theme.horizontalPageMargin

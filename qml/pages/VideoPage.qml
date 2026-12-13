@@ -1481,7 +1481,7 @@ TubePage {
             BackgroundItem {
                 x: Theme.horizontalPageMargin
                 width: parent.width - 2 * Theme.horizontalPageMargin
-                height: Theme.itemSizeExtraSmall
+                height: Math.max(Theme.itemSizeSmall, Theme.fontSizeSmall * app.textScale + 2*Theme.paddingSmall)
                 // Only when there's actually more to show (or we're already expanded).
                 visible: page.description.length > 0 && (descLabel.truncated || page.descExpanded)
                 Label {
@@ -1606,7 +1606,7 @@ TubePage {
                             BackgroundItem {
                                 visible: hasReplies
                                 width: parent.width
-                                height: Theme.itemSizeExtraSmall
+                                height: Math.max(Theme.itemSizeSmall, Theme.fontSizeSmall * app.textScale + 2*Theme.paddingSmall)
                                 Label {
                                     anchors { left: parent.left; verticalCenter: parent.verticalCenter }
                                     text: {
