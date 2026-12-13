@@ -76,12 +76,21 @@ ApplicationWindow {
     readonly property bool playbackPlaying: usingGst ? gplayer.playing : sharedMedia.playbackState === MediaPlayer.PlayingState
     readonly property int playbackPosition: usingGst ? gplayer.position : sharedMedia.position
     readonly property int playbackDuration: usingGst ? gplayer.duration : sharedMedia.duration
-    function moveMedia(surface, show) {
-        sharedOutput.anchors.fill = undefined
-        sharedOutput.parent = surface
-        sharedOutput.anchors.fill = surface
-        sharedOutput.visible = show
+    property Item videoOwner:playerHolder
+    property bool videoAvailable:false
+    property Item coverSurface:null
+    property bool coverShowing:false
+    readonly property bool coverVideoActive:!!playbackPresentation && playbackPresentation.coverActive
+    function setPlaybackSurface(surface,hasVideo) {
+        videoOwner=surface
+        videoAvailable=hasVideo
+        if(playbackPresentation)playbackPresentation.refresh()
     }
+    function setCoverPresentation(surface,showing) {
+        coverSurface=surface
+        coverShowing=showing
+    }
+
     function togglePlayback() {
         if (bgEnded) { resumeMiniPlayer(); return }
         if (usingGst) { if (gplayer.playing) gplayer.pause(); else gplayer.play() }
@@ -101,21 +110,10 @@ ApplicationWindow {
     property bool bgFromQueue: false
     property bool bgEnded: false
     function parkMiniPlayer() {
-        gplayer.anchors.fill = undefined
-        gplayer.parent = miniSurface
-        gplayer.anchors.fill = miniSurface
-        gplayer.visible = app.usingGst
-        moveMedia(miniSurface, !app.usingGst && (playbackKind !== "local" || (lastVideo && lastVideo.kind !== "audio")))
-        app.bgAudioActive = true
-        updateMiniVideo()
+        app.bgAudioActive=true
+        app.setPlaybackSurface(miniSurface,playbackKind!=="local" || (lastVideo && lastVideo.kind!=="audio"))
     }
-    function updateMiniVideo() {
-        if (!bgAudioActive) return
-        if (usingGst) gplayer.setVideoActive(resumeBar.visible && Qt.application.active)
-        if (resumeBar.visible && Qt.application.active) miniRepaint.restart()
-    }
-    Timer { id: miniRepaint; interval: 250; onTriggered: if (app.bgAudioActive && app.usingGst) gplayer.requestRepaint() }
-    Connections { target: Qt.application; onActiveChanged: app.updateMiniVideo() }
+    function updateMiniVideo() { if(playbackPresentation)playbackPresentation.refresh() }
     function resumeMiniPlayer() {
         if (!bgAudioActive || !lastVideo || pageStack.busy) return
         var record = lastVideo
@@ -270,13 +268,7 @@ ApplicationWindow {
     // Hand the singleton player back to its off-screen home (VideoPage calls this on close, since
     // playerHolder is a private id of this component). Does NOT stop playback — the caller decides
     // whether audio keeps going in the background or is stopped.
-    function parkPlayer() {
-        gplayer.anchors.fill = undefined
-        gplayer.visible = false
-        gplayer.parent = playerHolder
-        gplayer.anchors.fill = playerHolder
-        moveMedia(playerHolder, false)
-    }
+    function parkPlayer() { app.setPlaybackSurface(playerHolder,false) }
 
     // Fully tear down background audio: stop the pipeline and drop the now-playing claim (cover /
     // MPRIS clear). Used by the lockscreen/cover Stop AND the resume-bar ✕, so dismissing the bar
@@ -411,7 +403,10 @@ ApplicationWindow {
             title: nowPlaying.title
             channel: nowPlaying.channel
             playing: nowPlaying.playing
+            hasVideo:app.videoAvailable
+            onPresentationChanged:app.setCoverPresentation(surface,showing)
             onToggle: nowPlaying.toggleRequested()
+            onStop:nowPlaying.stopRequested()
         }
     }
 
@@ -584,6 +579,19 @@ ApplicationWindow {
         visible: false
         // Set before playback so the player picks its FBO render target + pipeline branch.
         hwDecode: backend.hwDecode
+    }
+
+    PlaybackPresentation {
+        id:playbackPresentation
+        gstItem:gplayer
+        mediaItem:sharedOutput
+        ownerSurface:app.videoOwner
+        coverSurface:app.coverSurface
+        foreground:Qt.application.active
+        coverVisible:app.coverShowing
+        hasPlayback:nowPlaying.active
+        hasVideo:app.videoAvailable
+        usingGst:app.usingGst
     }
 
     // Background controller: while gplayer plays with no VideoPage attached (bgAudioActive), the

@@ -8,6 +8,12 @@ Item {
     property int preferredColumns: 2
     property real spacing: app.uiPaddingSmall
     property int revision: 0
+    property bool balanceRows: false
+    readonly property int controlCount: {
+        var changed=revision, count=0
+        for(var i=0;i<grid.children.length;i++)if(grid.children[i].groupControl === true)count++
+        return count
+    }
     readonly property real minimumCellWidth: {
         var changed=revision, result=app.minimumTouchSize
         for(var i=0;i<grid.children.length;i++) {
@@ -16,7 +22,10 @@ Item {
         }
         return result
     }
-    readonly property int columns: Math.max(1,Math.min(preferredColumns,Math.floor((width+spacing)/(minimumCellWidth+spacing))))
+    readonly property int columns: {
+        var fit=Math.max(1,Math.min(preferredColumns,Math.floor((width+spacing)/(minimumCellWidth+spacing))))
+        return balanceRows && controlCount>fit ? Math.ceil(controlCount/Math.ceil(controlCount/fit)) : fit
+    }
     readonly property real cellWidth: Math.max(1,(width-(columns-1)*spacing)/columns)
     readonly property real cellHeight: {
         var changed=revision, result=app.minimumTouchSize

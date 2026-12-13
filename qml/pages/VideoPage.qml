@@ -48,11 +48,9 @@ TubePage {
     readonly property var gplayer: app.gplayer
     readonly property var mediaPlayer: app.mediaPlayer
     property bool reattaching: false  // reopened onto the still-playing video → adopt, don't restart
-    // Does THIS page currently hold the shared player? True only while gplayer is reparented into
-    // our videoSurface. The single ownership signal: an info-only page never attaches it, and a
-    // page displaced by a newer video (its player reparented away) reads false — so signal handlers
-    // and teardown below act ONLY for the page whose video is actually on the shared player.
-    readonly property bool holdsPlayer: gplayer.parent === videoSurface
+    // Logical ownership survives presentation on the app cover. A newer page or
+    // the mini-player changes videoOwner; moving the render item alone does not.
+    readonly property bool holdsPlayer: app.videoOwner === videoSurface
     property bool _played: false      // completed an initial load+claim once (foreground-reclaim guard)
     readonly property bool detachedPlayback: !page.infoOnly && page._played && !page.holdsPlayer
     onHoldsPlayerChanged: if (!page.holdsPlayer) {
@@ -552,14 +550,11 @@ TubePage {
     // its video branch. Called on open (fresh or reattach). bgAudioActive clears — a page is now
     // in charge of the cover, not the app-level background controller.
     function attachPlayer() {
-        gplayer.anchors.fill = undefined     // drop the old-parent anchor before reparenting
-        gplayer.parent = videoSurface
-        gplayer.anchors.fill = videoSurface
-        gplayer.visible = Qt.binding(function() { return page.useGst })
+        app.playbackKind=page.useGst ? "gst" : "hls"
+        app.setPlaybackSurface(videoSurface,true)
         gplayer.setVideoActive(true)
-        app.moveMedia(videoSurface, !page.useGst)
-        app.bgAudioActive = false
-        app.bgEnded = false
+        app.bgAudioActive=false
+        app.bgEnded=false
     }
 
     // Populate the info column + the player's menus from a resolve() result. Shared by the fresh
@@ -745,7 +740,7 @@ TubePage {
             if (plan.mode === "hls") {
                 page.useGst = false
                 app.playbackKind = "hls"
-                app.moveMedia(videoSurface, true)
+                app.setPlaybackSurface(videoSurface, true)
                 mediaPlayer.source = plan.url
                 mediaPlayer.play()
             } else if (plan.mode === "dual" || plan.mode === "muxed") {
@@ -753,7 +748,7 @@ TubePage {
                 app.playbackKind = "gst"
                 mediaPlayer.stop()
                 mediaPlayer.source = ""
-                app.moveMedia(videoSurface, false)
+                app.setPlaybackSurface(videoSurface, true)
                 gplayer.userAgent = info.http_ua
                 // Containers before URLs: buildPipeline reads them to decide per-branch
                 // seekability (mp4/qtdemux branches need a downloadbuffer to seek at all).
@@ -936,7 +931,7 @@ TubePage {
     Timer {
         id: videoFreezeTimer
         interval: 800
-        onTriggered: if (page.holdsPlayer && page.useGst && !Qt.application.active) gplayer.setVideoActive(false)
+        onTriggered: if (page.holdsPlayer && page.useGst && !Qt.application.active && !app.coverVideoActive) gplayer.setVideoActive(false)
     }
     Timer {
         id: resumeRepaintTimer
@@ -1383,14 +1378,11 @@ TubePage {
                 }
             }
 
-            Label {
-                x: Theme.horizontalPageMargin
-                width: parent.width - 2 * Theme.horizontalPageMargin
-                visible: page.title.length > 0
-                text: page.title
-                wrapMode: Text.Wrap
-                font.pixelSize: Theme.fontSizeMedium * app.textScale
-                color: Theme.highlightColor
+            TubeVideoHeading {
+                x:Theme.horizontalPageMargin; width:parent.width-2*x
+                visible:page.title.length>0
+                title:page.title
+                onActionsRequested:app.videoActions(page.actionRecord,-1,page.privateViewing)
             }
 
             // Stats line (details view only — resolve() doesn't carry these): views · likes · date.
@@ -1424,12 +1416,11 @@ TubePage {
             }
 
             TubeButtonGroup {
-                x:Theme.horizontalPageMargin; width:parent.width-2*x; preferredColumns:5; spacing:0
+                x:Theme.horizontalPageMargin; width:parent.width-2*x; preferredColumns:4; balanceRows:true; spacing:0
                 TubeIconAction { glyph:"watch-later"; selected:app.backend.watchLaterIds.indexOf(page.videoId)>=0; label:qsTr("Save"); enabled:!page.privateViewing && !app.backend.privateSession && Logic.durableVideoId(page.videoId); onClicked:app.saveForLater(page.actionRecord) }
                 TubeIconAction { glyph:"download"; label:qsTr("Download"); enabled:!page.privateViewing && !page.downloading && !app.backend.privateSession; onClicked:page.startDownload("video"); onPressAndHold:pageStack.push(downloadDialog) }
                 TubeIconAction { glyph:"add-playlist"; label:qsTr("Playlist"); enabled:!page.privateViewing && !app.backend.privateSession; onClicked:app.pickPlaylist([page.actionRecord]) }
                 TubeIconAction { glyph:"captions"; label:qsTr("Captions"); enabled:page.holdsPlayer && transport.captionAvailable; onClicked:{page.controlsShown=true;if(page.captionLang)page.selectCaption(null,true);else{transport.playbackMenuOpen=true;transport.playbackSection="captions"}} }
-                TubeIconAction { glyph:"more"; label:qsTr("More"); onClicked:app.videoActions(page.actionRecord,-1,page.privateViewing) }
             }
             // (Resolution picker moved into the video overlay — the quality pill, left of
             //  the speed pill; tapping it opens a menu of resolutions. See TransportControls.)
@@ -1470,28 +1461,12 @@ TubePage {
                 width: parent.width
                 spacing: Theme.paddingMedium
 
-                BackgroundItem {
-                    x: Theme.horizontalPageMargin
-                    width: parent.width - 2 * Theme.horizontalPageMargin
-                    height: Theme.itemSizeSmall
-                    // After load this is just a header; loadComments() no-ops on re-tap.
-                    Label {
-                        anchors { left: parent.left; verticalCenter: parent.verticalCenter }
-                        text: page.commentsLoaded
-                                ? (page.commentsTotal > 0
-                                    ? qsTr("Comments  ·  %1").arg(page.fmtCount(page.commentsTotal))
-                                    : qsTr("Comments"))
-                                : (page.commentsLoading ? qsTr("Loading comments…") : qsTr("Comments"))
-                        font.pixelSize: Theme.fontSizeMedium * app.textScale
-                        color: (page.commentsLoaded || page.commentsLoading)
-                                 ? Theme.highlightColor : Theme.primaryColor
-                    }
-                    BusyIndicator {
-                        anchors { right: parent.right; verticalCenter: parent.verticalCenter }
-                        size: BusyIndicatorSize.Small
-                        running: page.commentsLoading
-                    }
-                    onClicked: { page.commentsExpanded=!page.commentsExpanded; if(page.commentsExpanded)page.loadComments() }
+                TubeSectionToggle {
+                    x:Theme.horizontalPageMargin; width:parent.width-2*x
+                    title:page.commentsTotal>0 ? qsTr("Comments · %1").arg(page.fmtCount(page.commentsTotal)) : qsTr("Comments")
+                    expanded:page.commentsExpanded
+                    busy:page.commentsLoading
+                    onClicked:{page.commentsExpanded=!page.commentsExpanded; if(page.commentsExpanded)page.loadComments()}
                 }
 
                 Label {

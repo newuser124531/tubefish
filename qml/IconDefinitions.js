@@ -18,8 +18,8 @@ var sailfish = {
     "playback-queue":{native:"icon-m-media-playlists"},
     "download-queue":{native:"icon-m-transfer"},
     following:{native:"icon-m-users"},
-    follow:{artwork:"follow-filled"},
-    unfollow:{native:"icon-m-browser-notifications", foreground:true},
+    follow:{native:"icon-m-browser-notifications", foreground:true},
+    unfollow:{artwork:"follow-filled", foreground:true},
     channel:{native:"icon-m-users"},
     share:{native:"icon-m-share"}, copy:{native:"icon-m-clipboard"},
     external:{native:"icon-m-link"}, details:{native:"icon-m-about"},
@@ -73,5 +73,5 @@ function definition(kind, style, active) {
     return result
 }
 function coverDefinition(kind, style) {
-    return style === "original" ? {artwork:kind} : {native:"icon-cover-"+kind}
+    return style === "original" ? {artwork:kind === "stop" ? "close" : kind} : {native:kind === "stop" ? "icon-m-stop" : "icon-cover-"+kind}
 }

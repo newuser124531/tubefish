@@ -1,3 +1,26 @@
+# TubeFish 0.5.8-rc2 candidate review
+
+This candidate corrects the inverted bell-state mapping, moves More beside the
+video title, measures Related rows independently of an undefined selection inset,
+and gives Comments an explicit Show/Hide control. Related rows and balanced
+primary actions are included in the native layout fixture.
+
+A shared presentation controller moves the existing GStreamer and QtMultimedia
+render items to the visible cover and restores their logical owner afterward.
+It neither opens a second player nor changes media URLs. Ownership continues to
+belong to the current page/mini-player while the visual parent changes. The video
+decoder-freeze mechanism now follows cover visibility; muxed and QtMultimedia
+paths retain their existing background behaviour.
+
+52 desktop Qt Quick checks pass, including real item-parent transitions, source
+preservation, cover commands, hidden-cover freezing and comments state. The
+player-ownership checks include Pause while rendered on the cover. Native SDK
+layout/component results and exact source/package hashes accompany the candidate.
+Phone checks remain necessary for cross-window video rendering, local/HLS paths,
+lock/unlock and the A/B playback regression. No successful phone result is claimed.
+
+---
+
 # TubeFish 0.5.8 candidate review
 
 This candidate corrects the button geometry failures reported on device in

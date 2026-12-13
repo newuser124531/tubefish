@@ -12,3 +12,7 @@ Slider 1.0 Slider.qml
 SearchField 1.0 SearchField.qml
 singleton TruncationMode 1.0 TruncationMode.qml
 FixturePalette 1.0 FixturePalette.qml
+singleton Cover 1.0 Cover.qml
+CoverBackground 1.0 CoverBackground.qml
+CoverActionList 1.0 CoverActionList.qml
+CoverAction 1.0 CoverAction.qml

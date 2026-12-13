@@ -106,3 +106,7 @@ The playlist picker has a search field and inline New playlist control. Errors l
 Description web links are underlined. Tap one to open it in Jolla Browser,
 including when TubeFish is configured as a system link handler. Other
 description text remains non-interactive.
+
+The playing video is shown on the app-switcher cover with play/pause and Stop
+actions. Comments use an explicit Show/Hide control. A filled bell means the
+creator is followed; a hollow bell means they are not followed.

@@ -1,5 +1,12 @@
 # Device validation record
 
+## TubeFish 0.5.8-rc1 feedback
+
+The user reported inverted bell states, a lone More action, collapsed/overlapping
+Related rows, an unclear comments expander and a missing video cover. The next
+candidate addresses these specific reports. No successful cover/decoder test on
+this phone is inferred from native layout checks.
+
 ## TubeFish 0.5.7 regression report
 
 On 13 December 2026 the user supplied screenshots showing clipped or split

@@ -1,15 +1,16 @@
-# TubeFish 0.5.8 device checks
+# TubeFish 0.5.8-rc2 device checks
 
 Install the candidate RPM over the existing app after closing TubeFish. This keeps
-settings and collections. The 0.5.8 candidate addresses the layout regressions reported in 0.5.7.
+settings and collections. This candidate also addresses the playback/Related feedback on 0.5.8-rc1.
 
 1. Open Settings → Appearance → Icon style. Select Silica, visit Search,
    Library, Settings, a video action menu and the player, then repeat with
    TubeFish original. The style should change immediately and survive a restart.
    Download, Watch later and playlist actions must use the same glyph wherever
    they appear. A saved item must retain its symbol rather than become a tick.
-2. With light and dark ambiences, check the filled Follow bell, foreground
-   Unfollow bell, plain CC, audio-track icon and readable action states.
+2. With light and dark ambiences, check that a hollow bell means not following and a solid bell means following.
+   Follow and unfollow from Search, Channel, the video page and the action sheet.
+   Also check plain CC, the audio-track icon and readable action states.
    YouTube and PeerTube marks must retain their colours, including when pressed.
 3. Repeat Compact/Balanced/Comfortable with all text/icon sizes. Check Home's
    Following, the video Follow button, both Channel buttons, Following's Find
@@ -39,3 +40,17 @@ or decoder behaviour. The earlier positive phone confirmation covers 0.5.6, not 
 
 To roll back, close TubeFish and install the published 0.5.6 RPM using
 `devel-su rpm -Uvh --oldpackage <rpm-path>`.
+
+8. Open Related videos with enough results to scroll. Rows must have normal
+   spacing and no overlapping titles/metadata. Play a result and use its three
+   dots to open the shared action sheet. Repeat with large text and compact density.
+9. More must sit beside the video title. The four primary actions must stay in
+   one row or balanced pairs, without a single action stranded below them.
+   Comments must explicitly show Show/Hide; expanding/collapsing and loading
+   comments must keep working.
+10. Minimise a playing video. The cover must show the live video and play/pause
+    and Stop actions. Pause, resume and return to the app: position and playback
+    must be preserved. Repeat while browsing with the mini-player, with a local
+    video and HLS where available. Start B then return to A: cover controls must
+    still operate B until A is explicitly reclaimed. Lock/unlock the phone too;
+    hidden covers must not keep unnecessary video decoding active.

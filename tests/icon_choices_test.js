@@ -7,7 +7,7 @@ var expected={
  "watch-later":"icon-m-favorite",download:"icon-m-cloud-download","download-audio":"icon-m-file-audio",
  "add-playlist":"icon-m-media-playlists","add-queue":"icon-m-add","play-next":"icon-m-next",
  "playback-queue":"icon-m-media-playlists","download-queue":"icon-m-transfer",following:"icon-m-users",
- unfollow:"icon-m-browser-notifications",channel:"icon-m-users",share:"icon-m-share",copy:"icon-m-clipboard",
+ follow:"icon-m-browser-notifications",channel:"icon-m-users",share:"icon-m-share",copy:"icon-m-clipboard",
  external:"icon-m-link",details:"icon-m-about",watched:"icon-m-accept",remove:"icon-m-remove",delete:"icon-m-delete",
  home:"icon-m-home",search:"icon-m-search",library:"icon-m-media",playlists:"icon-m-media-playlists",
  history:"icon-m-history",sources:"icon-m-website",account:"icon-m-person",links:"icon-m-link",
@@ -18,7 +18,7 @@ var expected={
  "secure-session":"icon-m-keys",import:"icon-m-downloads",gestures:"icon-m-gesture"
 };
 Object.keys(expected).forEach(function(kind){assert.strictEqual(context.definition(kind,"sailfish",false).native,expected[kind],kind);});
-var custom={follow:"follow-filled",filter:"filter-silica",more:"more",fullscreen:"fullscreen",minimise:"minimise",sponsorblock:"shield",source:"play"};
+var custom={unfollow:"follow-filled",filter:"filter-silica",more:"more",fullscreen:"fullscreen",minimise:"minimise",sponsorblock:"shield",source:"play"};
 Object.keys(custom).forEach(function(kind){assert.strictEqual(context.definition(kind,"sailfish",false).artwork,custom[kind],kind);});
 assert.strictEqual(context.definition("watch-later","sailfish",true).native,"icon-m-favorite-selected");
 assert.strictEqual(context.definition("download","sailfish",true).native,"icon-m-cloud-download");
@@ -26,6 +26,7 @@ assert.strictEqual(context.definition("captions","sailfish",false).text,"CC");
 assert.strictEqual(context.definition("quality","sailfish",false).hidden,true);
 assert.strictEqual(context.definition("drag","sailfish",false).bars,true);
 assert.strictEqual(context.definition("unfollow","sailfish",true).foreground,true);
+assert.strictEqual(context.definition("follow","sailfish",false).foreground,true);
 assert.strictEqual(context.definition("watch-later","original",true).artwork,"save");
 assert.strictEqual(context.definition("captions","original",true).artwork,"captions");
 assert.strictEqual(context.coverDefinition("play","sailfish").native,"icon-cover-play");

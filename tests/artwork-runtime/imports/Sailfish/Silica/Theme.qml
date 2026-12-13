@@ -6,6 +6,7 @@ QtObject {
     enum ColorScheme { LightOnDark, DarkOnLight }
     readonly property real paddingSmall: 10
     readonly property real iconSizeSmall: 32
+    readonly property real iconSizeLarge: 64
     readonly property real iconSizeMedium: 48
     readonly property real itemSizeSmall: 64
     readonly property real itemSizeMedium: 88

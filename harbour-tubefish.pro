@@ -49,6 +49,7 @@ DISTFILES += \
     qml/Backend.qml \
     qml/logic.js \
     qml/IconDefinitions.js \
+    qml/PlaybackPresentation.qml \
     qml/MprisControls.qml \
     qml/pages/HomePage.qml \
     qml/pages/TubeNavigation.qml \
@@ -79,6 +80,9 @@ DISTFILES += \
     qml/pages/TubeButtonGroup.qml \
     qml/pages/TubeDescription.qml \
     qml/pages/TubeCreatorHeading.qml \
+    qml/pages/TubeVideoHeading.qml \
+    qml/pages/TubeSectionToggle.qml \
+    qml/pages/TubeRelatedRow.qml \
     qml/pages/TubeNavIcon.qml \
     qml/pages/TubeActionRow.qml \
     qml/pages/TubeLibraryPage.qml \

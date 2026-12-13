@@ -60,12 +60,17 @@ int main(int argc, char **argv)
     for (const QString &page : {QStringLiteral("TubeBulkActionsPage"), QStringLiteral("ChannelPage"),
             QStringLiteral("SubscriptionsPage"), QStringLiteral("TubeLibraryPage"), QStringLiteral("SettingsPage"),
             QStringLiteral("PlaylistsPage"), QStringLiteral("PlaylistPage"), QStringLiteral("HistoryPage"),
-            QStringLiteral("SearchPage"), QStringLiteral("TubeVideoActionsPage"), QStringLiteral("TubeDescription")}) {
+            QStringLiteral("SearchPage"), QStringLiteral("TubeVideoActionsPage"), QStringLiteral("TubeDescription"), QStringLiteral("RelatedPage"), QStringLiteral("TubeRelatedRow"),
+            QStringLiteral("TubeVideoHeading"), QStringLiteral("TubeSectionToggle")}) {
         QQmlComponent check(&engine, QUrl::fromLocalFile(QStringLiteral("/source/qml/pages/")+page+QStringLiteral(".qml")));
         if (check.isError()) { qCritical() << page << check.errors(); return 5; }
         if (!check.isReady()) { qCritical() << "Page did not compile" << page; return 6; }
     }
-    qInfo() << "11 native page/component compilation checks passed";
+    for (const QString &path : {QStringLiteral("/source/qml/PlaybackPresentation.qml"), QStringLiteral("/source/qml/cover/CoverPage.qml")}) {
+        QQmlComponent check(&engine,QUrl::fromLocalFile(path));
+        if (!check.isReady()) { qCritical() << path << check.errors(); return 7; }
+    }
+    qInfo() << "17 native page/component compilation checks passed";
     root->setParentItem(nullptr);
     qInfo() << configurations << "native Qt/Silica layout configurations passed";
     return 0;

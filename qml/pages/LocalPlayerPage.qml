@@ -14,7 +14,7 @@ TubePage {
     readonly property bool localPlayback: true
     property bool _played: false
     readonly property var mediaPlayer: app.mediaPlayer
-    readonly property bool ownsPlayer: app.mediaSurface.parent === videoSurface
+    readonly property bool ownsPlayer: app.videoOwner === videoSurface
     property string title: ""
     property string videoId: ""
     property bool fromQueue: false
@@ -88,7 +88,7 @@ TubePage {
             mediaPlayer.source = ""
         }
         app.playbackKind = "local"
-        app.moveMedia(videoSurface, page.kind === "video")
+        app.setPlaybackSurface(videoSurface, page.kind === "video")
         app.lastVideo = null
         page.claimNowPlaying()
         page._played = true

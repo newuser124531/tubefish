@@ -86,6 +86,8 @@ install -Dm644 licenses/CC-BY-3.0.txt %{buildroot}%{_datadir}/%{name}/licenses/C
 - Align collection thumbnails and compact Search spacing.
 - Add underlined description links with explicit external browser handoff.
 - Keep Silica icons as the default and check layouts with the native SDK.
+- Correct bell states, Related rows, video actions and comments expansion.
+- Present the existing video on the cover with playback controls.
 
 * Sun Dec 13 2026 newuser124531 <362872423+newuser124531@users.noreply.github.com> - 0.5.7-1
 - Offer consistent Sailfish and TubeFish original icon styles in Appearance.

@@ -59,3 +59,16 @@ assert.strictEqual(vm.runInNewContext(detached,context),false,"Details-only view
     vm.runInNewContext(statement,ctx);
 });
 console.log("Playback ownership: stale parent controls, HLS/GStreamer seeking, replay state and delayed timers PASS");
+
+// Visual cover handoff must not transfer ownership or make Pause reclaim the page.
+var pageSurface={},coverSurface={};
+var ownerExpression=source.match(/readonly property bool holdsPlayer:([^\n]+)/)[1];
+context.app.videoOwner=pageSurface;context.videoSurface=pageSurface;player.parent=coverSurface;
+page.holdsPlayer=vm.runInNewContext(ownerExpression,context);page.infoOnly=false;page.useGst=true;
+assert.strictEqual(page.holdsPlayer,true);
+player.pause=function(){calls.push(["pause"])};calls=[];
+handler("togglePlay",context)();
+assert.deepStrictEqual(calls,[["pause"]],"Cover pause must act on the current owner without reclaiming");
+context.app.videoOwner={};
+assert.strictEqual(vm.runInNewContext(ownerExpression,context),false,"A displaced page must still lose ownership");
+console.log("Cover ownership: live presentation preserves owner and Pause dispatch PASS");
