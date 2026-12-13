@@ -14,6 +14,8 @@ Read the [architecture](docs/ARCHITECTURE.md) before changing a component. Keep 
 
 Use synthetic fixtures and sanitised diagnostics; never commit account data, private URLs, credentials or local build output.
 
+For documentation images, follow the [screenshot preparation guide](docs/SCREENSHOTS.md#preparing-screenshots-for-publication). Publish inspected, flattened exports with personal values covered and metadata removed. Keep original captures out of Git and contribution archives. Screenshots illustrate the interface; record behavioural validation separately.
+
 Run `sh test.sh` and `git diff --check`. The ARM64 workflow also checks rendered shared controls, native compilation and package contents. Behaviour changes need relevant regression coverage and the applicable [device acceptance checks](docs/DEVICE-TESTS.md). Do not lower coverage or remove useful regressions to make a build pass.
 
 All regression harnesses and fixtures live in `tests/` and are excluded from the RPM. Temporary experiments and phone probes must not be embedded in runtime modules. Keep maintained developer utilities in `tools/` only when the build or documentation explains their purpose.

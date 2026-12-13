@@ -16,6 +16,14 @@ TubeFish is a native Sailfish OS video client. Discover videos, follow creators,
 
 Provider capabilities differ. Accounts, secure session persistence and web protection have specific limitations described in [current support](docs/STATUS.md) and [privacy](docs/PRIVACY.md).
 
+## Screenshots
+
+| Search | Library | Appearance | Privacy |
+| --- | --- | --- | --- |
+| <img src="docs/screenshots/search-videos.png" width="200" alt="Search results with video actions and source selection"> | <img src="docs/screenshots/library.png" width="200" alt="Library with downloads, Watch later, Following, playlists, history and queues"> | <img src="docs/screenshots/appearance.png" width="200" alt="Appearance preferences for surface, density, text and icons"> | <img src="docs/screenshots/privacy.png" width="200" alt="Privacy preferences for private viewing, suggestions and content filtering"> |
+
+See the [illustrated walkthrough and full gallery](docs/SCREENSHOTS.md). Account names are covered in the published images. Visible settings are examples, not a statement of defaults or proof that every feature has passed device testing.
+
 ## Install
 
 Install the `harbour-tubefish` aarch64 RPM from [GitHub releases](https://github.com/newuser124531/tubefish/releases), directly or through Harpoon. Upgrade over the existing package to preserve the library and settings.
@@ -31,6 +39,7 @@ A [release review](docs/RELEASE-REVIEW.md) records the exact package, device fee
 | Guide | Contents |
 | --- | --- |
 | [User guide](docs/USER-GUIDE.md) | Search, playback, library, accounts and preferences |
+| [Screenshots and walkthrough](docs/SCREENSHOTS.md) | Illustrated tasks, settings and safe screenshot preparation |
 | [Installation](docs/INSTALLATION.md) | Requirements, upgrades and troubleshooting |
 | [Current support](docs/STATUS.md) | Device evidence and known limitations |
 | [Privacy](docs/PRIVACY.md) | Storage, network requests, sessions and permissions |

@@ -2,7 +2,7 @@
 
 ## Account-free use and private viewing
 
-TubeFish does not require an account for public search and playback. Connecting YouTube does not automatically enable authenticated media requests; the account-use switch controls this. Private viewing suspends the optional account and suppresses new automatic history and resume writes. It is not network anonymity and does not erase existing collections, downloads or history, or guarantee cancellation of operations already running.
+TubeFish does not require an account for public search and playback. Connecting YouTube does not automatically enable authenticated media requests; the account-use switch controls this. Private viewing suspends the optional account and suppresses new automatic history and resume writes and new search-suggestion requests. It is not network anonymity and does not erase existing collections, downloads or history, or guarantee cancellation of operations already running. The Online search suggestions preference controls suggestions during ordinary viewing.
 
 ## Local data
 
@@ -43,3 +43,9 @@ The shared media permissions provide directory-level access, not just access to 
 Normal playback errors are shown in the player without copying raw GStreamer messages or signed media URLs into the system journal. Optional developer diagnostics are disabled by default. `TUBEFISH_DEBUG=1` enables them; the historical `YOUFISH_DEBUG` flag is also accepted. Proxy diagnostics are written to `proxy-debug.log` inside application-owned storage with owner-only permissions. Optional helper services may maintain their own logs.
 
 Diagnostic output can include media identifiers or request details. Enable it only for a specific investigation, remove the local logs afterwards, and redact private data before sharing. Runtime imports do not create synthetic sandbox reports or launch extractor benchmarks.
+
+## Screenshots and documentation
+
+Settings can show the connected account's name directly beneath Accounts; the Accounts page can show it again beside the YouTube session state. Review both before publishing. PeerTube origins, searches, local paths, history and collection names may also identify a user. Private viewing does not remove these details from an existing screen.
+
+Use signed-out or demonstration content where possible. Cover personal values with opaque rectangles, flatten the export, remove embedded metadata and inspect the final file. Do not publish original captures, session files, login callbacks, tokens or signed media URLs. The [screenshot guide](SCREENSHOTS.md#preparing-screenshots-for-publication) provides a repeatable preparation checklist and the inspected documentation gallery.

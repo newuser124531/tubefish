@@ -1,5 +1,14 @@
 # User guide
 
+## Start here
+
+1. Open **Search**, choose the source button below the search field, enter a term and press the magnifying glass.
+2. Select **Videos**, **Channels** or **Playlists** where the source supports them. Tap a video to play it; use its three-dot menu for more actions.
+3. Save something with **Save to Watch later**, or choose **Download** for an offline copy. Watch later stores a library entry; it does not download the media.
+4. Open **Library** to find saved items, downloads, Following, history and queues. Use the gear for **Settings**.
+
+Public viewing needs no account. Follow the [illustrated walkthrough](SCREENSHOTS.md) for the screens used below. The screenshots show example preferences and content, not default values or a completed device test.
+
 ## Navigation
 
 The main tabs are Home, Search and Library. Home provides recent media and shortcuts; Following is available from Home and Library. The gear opens Settings, including Accounts. The mini-player remains above the navigation area when supported playback is minimised.
@@ -9,6 +18,30 @@ The main tabs are Home, Search and Library. Home provides recent media and short
 Enter a search term or paste a media link in Search and press the search button. Choose the provider explicitly. YouTube offers Videos, Channels and Playlists; the other providers expose the search types implemented for that service. YouTube video search provides sorting, date and duration filters. Apply the filter sheet to submit the updated search. The default provider can be changed in Sources.
 
 Follow a supported channel directly from its result or creator page. Following is a local creator directory; follow/unfollow does not change the remote account. PeerTube follows retain the originating server. Use channel pages to browse the available uploads and published playlists.
+
+The source chooser lists YouTube, PeerTube, Dailymotion and Internet Archive. Vimeo is listed under Accounts as public access with no account integration; that does not make it a selectable search source. Extraction of other supported links depends on the installed playback helper.
+
+| Search controls | Example results |
+| --- | --- |
+| <img src="screenshots/video-source.png" width="220" alt="Video source chooser listing four discovery providers"> | <img src="screenshots/search-videos.png" width="220" alt="YouTube video search with source button, type tabs and three-dot menus"> |
+
+## Video actions
+
+Tap a video's **three-dot menu** to open its action sheet. Available actions depend on the provider, item information, queue state and private-viewing mode.
+
+| Action | Result |
+| --- | --- |
+| Save to Watch later | Save a local reference for later viewing; media remains online. |
+| Add to playlist | Choose or create a local collection. |
+| Download / Download audio | Request an offline video or audio file. |
+| Add to queue / Play next | Append to the playback queue or place the item next. |
+| Playback queue | Open the current playback order. |
+| Share / Copy link / Open link | Use the system sharing interface, copy the URL or hand it to the system URL handler. |
+| Follow / View channel / Channel playlists | Keep a local creator entry or browse supported channel content. |
+| Video details | Open the video information page where supported. |
+| Mark as watched | Update the local watched state; the label changes to Mark as unwatched when appropriate. |
+
+Saving to Watch later, adding to a playlist, downloading and queueing are separate operations. Following does not subscribe the remote account. See the [action-sheet screenshots](SCREENSHOTS.md#video-actions) for examples.
 
 ## Playback
 
@@ -26,6 +59,12 @@ Native playback uses GStreamer for the primary online path and QtMultimedia for 
 
 On supported media lists, long-press an item to enter multi-selection. Tap additional rows, then use the contextual action bar. Select-all applies to loaded items. Destructive operations require confirmation. Search multi-selection currently covers video results; not every channel or playlist result type supports bulk actions. Downloads, Following and Playlists provide date/name sorting in either direction and relevant filters. Older items without recorded dates retain their relative order.
 
+| Library overview | Downloaded media |
+| --- | --- |
+| <img src="screenshots/library.png" width="220" alt="Library cards and links to collections and queues"> | <img src="screenshots/downloads.png" width="220" alt="Downloads with All, Video and Audio tabs and a separate transfer queue"> |
+
+The **Download queue** shows transfers; **Downloads** lists offline items. Use **All**, **Video** or **Audio** to narrow that list, or the filter icon for name filtering and ordering. Change the storage folder under **Settings → Downloads → Folder**. The default is the app folder; a selected shared folder or SD card must be writable. **Reset to app folder** returns to the default location for subsequent downloads.
+
 ## Accounts
 
 Public viewing is the default. Under Settings → Accounts, choose YouTube or PeerTube.
@@ -34,9 +73,27 @@ Public viewing is the default. Under Settings → Accounts, choose YouTube or Pe
 
 **PeerTube:** enter the public HTTPS origin of the server where the account exists, then sign in with supported credentials. Follow import is available on compatible instances. External identity providers and two-factor sign-in are not supported by this flow; sessions are held in memory.
 
+A **Saved** label reports the current session state shown by the app. It does not establish that restoration after restarting, unlocking or provider expiry has been qualified on the device. See [current support](STATUS.md) and the [account screenshot](SCREENSHOTS.md#settings-and-accounts).
+
 ## Preferences
 
-Appearance provides editorial or wallpaper surfaces, density, text size and icon size. Changes apply to the redesigned shared controls; some inherited controls retain their system sizing. Playback settings include preferred quality, captions, double-tap seeking, queue autoplay and audio controls. Sources, download location, history, private viewing, web protection and tools are configured separately. See [privacy](PRIVACY.md) for protection coverage and limitations.
+Open the gear, then select the relevant Settings section.
+
+| Section | Controls and scope |
+| --- | --- |
+| Appearance | Editorial or Wallpaper surface; Compact, Balanced or Comfortable density; independent Small, Medium or Large text and icon sizes. The preview reflects these choices. Some inherited controls retain system sizing. |
+| Playback | Preferred quality, caption language, double-tap seeking, queue autoplay, hardware decoding, portrait fullscreen, equalizer and volume boost. Available streams and captions depend on the source. Hardware decoding is experimental and applies to the next video. |
+| Downloads | Choose a writable media folder or reset to the app folder. |
+| Sources | Choose the default discovery provider and configure PeerTube discovery. |
+| Privacy | Private viewing, online search suggestions, SponsorBlock, sign-in web protection, Hide Shorts, Hide watched videos and the watch-history limit. |
+| Link handling | Open a copied link and view native routing setup and restoration commands. Android direct browser handoffs remain limited; see [installation](INSTALLATION.md). |
+| About and tools | App version and playback-tool management. |
+
+| Playback preferences | Appearance preferences |
+| --- | --- |
+| <img src="screenshots/playback.png" width="220" alt="Playback controls for quality, captions, gestures, autoplay, decoding and audio"> | <img src="screenshots/appearance.png" width="220" alt="Independent surface, density, text-size and icon-size choices"> |
+
+To reduce automatic local viewing records, enable **Settings → Privacy → Private viewing session**. This also suppresses new search-suggestion requests. To disable suggestions during ordinary viewing, turn off **Online search suggestions**. Private viewing suspends optional account use and new automatic history/resume writes; it does not make network requests anonymous or delete existing data. Web protection covers the isolated sign-in browser. SponsorBlock skips marked segments rather than filtering all network advertising. See [privacy](PRIVACY.md) for the full scope and [the privacy screenshot](SCREENSHOTS.md#privacy-controls) for the layout.
 
 ## Browsing and recovery
 
