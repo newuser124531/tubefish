@@ -2,7 +2,7 @@ Name:       harbour-tubefish
 Summary:    An account-free video client for Sailfish OS
 Version:    0.5.5
 Release:    1
-License:    GPLv3
+License:    GPLv3 and CC-BY-3.0
 URL:        https://github.com/newuser124531/tubefish
 Source0:    %{name}-%{version}.tar.bz2
 

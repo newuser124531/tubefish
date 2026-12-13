@@ -20,3 +20,9 @@ TubeFish does not bundle those helper executables in its source or RPM.
 
 Service names and trademarks identify interoperable services and their owners.
 TubeFish is not affiliated with or endorsed by those services.
+
+Launcher background geometry: Jolla, Sailfish Apps icon library, CC BY 3.0
+(https://creativecommons.org/licenses/by/3.0/), from
+https://sailfishos.org/design/icons/ . Adapted with an orange palette and the
+TubeFish play/fish foreground. Template geometry retains its CC BY 3.0 terms;
+the foreground uses the project's GPLv3 terms. See docs/BRANDING.md.

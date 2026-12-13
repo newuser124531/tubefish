@@ -45,6 +45,7 @@ A [release review](docs/RELEASE-REVIEW.md) records the exact package, device fee
 | [Privacy](docs/PRIVACY.md) | Storage, network requests, sessions and permissions |
 | [Architecture](docs/ARCHITECTURE.md) | Runtime components and integration boundaries |
 | [Build and release](docs/BUILD.md) | SDK, package verification and source provenance |
+| [App icon](docs/BRANDING.md) | Sailfish template, editable master, exports and attribution |
 | [Testing](TESTING.md) | Maintained regression suite and device acceptance |
 | [Contributing](CONTRIBUTING.md) | Code, documentation and translation changes |
 | [Security](SECURITY.md) | Vulnerability reporting |

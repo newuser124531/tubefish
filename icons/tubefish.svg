@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="86" height="86" viewBox="0 0 86 86">
+  <title>TubeFish</title>
+  <desc>A white play button with an orange fish on a Sailfish circular base with a square upper-right corner.</desc>
+  <!-- Background geometry: Jolla Sailfish media-player icon template, CC BY 3.0.
+       Modified colours and foreground; see docs/BRANDING.md for attribution. -->
+  <path id="background" fill="#E95F36" d="M85.699,1.723c0-.786-.637-1.423-1.423-1.423H43C19.417,.3,.3,19.417,.3,43c0,23.582,19.117,42.7,42.7,42.7S85.7,66.582,85.7,43C85.7,42.364,85.699,1.723,85.699,1.723Z"/>
+  <g id="symbol">
+    <path fill="#FFFFFF" d="M28,17.8C26.2,16.8,24,18.1,24,20.2V65.8C24,67.9,26.2,69.2,28,68.2L68,45.3C69.8,44.2,69.8,41.8,68,40.7Z"/>
+    <path fill="#E95F36" d="M59,43C53,35,44,33,36,40C34,36,31,34,29,33C32,39,32,47,29,53C32,52,34,50,36,46C44,53,53,51,59,43Z"/>
+    <circle fill="#FFFFFF" cx="52" cy="41.5" r="1.7"/>
+  </g>
+  <g id="guides" display="none" fill="none" stroke="#00FFFF" stroke-width=".4">
+    <circle cx="43" cy="43" r="32.025"/>
+  </g>
+</svg>

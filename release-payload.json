@@ -1,6 +1,6 @@
 {
   "application_version": "0.5.5",
-  "binary_source": "Corresponding build-source archive supplied separately; runtime files match the initial tree; review documentation was added after compilation.",
+  "binary_source": "Corresponding build-source archive supplied separately. The hashes below describe the initial public 0.5.5 tree and its released assets. Later source changes, including the revised launcher artwork, require a new RPM build; these historical hashes are retained.",
   "release_assets": [
     {
       "name": "harbour-tubefish-0.5.5-1.2612130221.aarch64.rpm",
