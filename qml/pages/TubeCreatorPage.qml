@@ -59,7 +59,7 @@ TubePage {
             Rectangle { anchors.fill:parent; radius:Theme.paddingMedium; color:Theme.rgba(Theme.highlightColor, bulkSelection.contains(item.record) ? 0.17 : 0); visible:bulkSelection.active }
             property var record:Logic.videoRecord(model.id,model.title,model.uploader || page.creator.title,model.duration,model.thumbnail,page.creator.source,page.creator.creator,page.creator.instance)
             onClicked: { if (bulkSelection.active) bulkSelection.toggle(item.record); else app.playItem(record,false,false) }
-            TubeIconAction { id:overflow; visible:!bulkSelection.active; width:visible ? app.iconActionSize : 0; anchors { right:parent.right; rightMargin:Theme.paddingSmall; verticalCenter:parent.verticalCenter } glyph: bulkSelection.active ? "selection" : "more"; label:bulkSelection.active ? qsTr("Toggle selection") : qsTr("Video actions"); showLabel:false; onClicked: { if (bulkSelection.active) bulkSelection.toggle(item.record); else app.videoActions(item.record) } }
+            TubeIconAction { id:overflow; visible:!bulkSelection.active; width:visible ? app.iconActionSize : 0; anchors { right:parent.right; rightMargin:Theme.horizontalPageMargin; verticalCenter:parent.verticalCenter } glyph: bulkSelection.active ? "selection" : "more"; label:bulkSelection.active ? qsTr("Toggle selection") : qsTr("Video actions"); showLabel:false; onClicked: { if (bulkSelection.active) bulkSelection.toggle(item.record); else app.videoActions(item.record) } }
             Image {
                 id: thumb
                 anchors { left: parent.left; leftMargin: Theme.horizontalPageMargin+item.selectionInset; verticalCenter: parent.verticalCenter }
@@ -72,7 +72,7 @@ TubePage {
             TubeVideoMetadata {
                 id: creatorMetadata
                 x: thumb.x + thumb.width + Theme.paddingMedium
-                width: Math.max(1, parent.width - x - overflow.width - 2*Theme.paddingSmall)
+                width: Math.max(1, parent.width - x - overflow.width - Theme.horizontalPageMargin - Theme.paddingSmall)
                 anchors.verticalCenter: parent.verticalCenter
                 headline: model.title || ""
                 byline: model.uploader || ""

@@ -6,6 +6,7 @@ import "../../qml/logic.js" as Logic
 Item {
     id: app
     width: 720; height: 1600
+    property string activatedDescriptionUrl: ""
     property string iconStyle: "sailfish"
     property string densitySetting: "compact"
     property string textSetting: "medium"
@@ -84,6 +85,14 @@ Item {
             Pages.TubeCollectionCard { id:saved; width:(collections.width-(collections.columns-1)*collections.spacing)/collections.columns; title:"Watch later"; subtitle:"3 saved videos" }
         }
 
+        Pages.TubeDescription {
+            id: description
+            width:parent.width
+            expanded:true
+            description:"Read https://example.org/page?one=1&two=2 for more."
+            onExternalLinkRequested:app.activatedDescriptionUrl=url
+        }
+
     }
     function checkLayout() {
         var failures=[], buttons=0
@@ -110,6 +119,8 @@ Item {
             for(var c=0;c<item.children.length;c++)visit(item.children[c])
         }
         visit(content)
+        description.linkActivated("tubefish-description:"+encodeURIComponent("https://example.org/page?one=1&two=2"))
+        if(activatedDescriptionUrl!=="https://example.org/page?one=1&two=2")failures.push("Description link activation failed")
         if(buttons<30)failures.push("Missing fixture controls: "+buttons)
         return failures
     }

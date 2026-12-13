@@ -177,7 +177,7 @@ TubePage {
             }
             TubeIconAction {
                 id: overflow; visible:!bulkSelection.active; width:visible ? app.iconActionSize : 0; z: 2
-                anchors { right: parent.right; rightMargin: Theme.paddingSmall; verticalCenter: parent.verticalCenter }
+                anchors { right: parent.right; rightMargin: Theme.horizontalPageMargin; verticalCenter: parent.verticalCenter }
                 glyph: bulkSelection.active ? "selection" : "more"; label: bulkSelection.active ? qsTr("Toggle selection") : qsTr("Video actions"); showLabel: false
                 onClicked: { if (bulkSelection.active) bulkSelection.toggle(item.record); else app.videoActions(item.record) }
             }
@@ -212,7 +212,7 @@ TubePage {
             TubeVideoMetadata {
                 id: videoMetadata
                 x: vThumb.x + vThumb.width + Theme.paddingMedium
-                width: Math.max(1,parent.width-x-overflow.width-2*Theme.paddingSmall)
+                width: Math.max(1,parent.width-x-overflow.width-Theme.horizontalPageMargin-Theme.paddingSmall)
                 anchors.verticalCenter: parent.verticalCenter
                 headline: model.title; byline: model.uploader || ""; emphasized: item.highlighted
             }

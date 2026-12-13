@@ -10,9 +10,11 @@
 #include <QJSValue>
 #include <memory>
 #include <cstdio>
+#include <unistd.h>
 
 int main(int argc, char **argv)
 {
+    alarm(90);
     qInstallMessageHandler([](QtMsgType, const QMessageLogContext &, const QString &message) {
         std::fprintf(stderr, "%s\n", message.toLocal8Bit().constData());
     });
@@ -58,12 +60,12 @@ int main(int argc, char **argv)
     for (const QString &page : {QStringLiteral("TubeBulkActionsPage"), QStringLiteral("ChannelPage"),
             QStringLiteral("SubscriptionsPage"), QStringLiteral("TubeLibraryPage"), QStringLiteral("SettingsPage"),
             QStringLiteral("PlaylistsPage"), QStringLiteral("PlaylistPage"), QStringLiteral("HistoryPage"),
-            QStringLiteral("SearchPage"), QStringLiteral("TubeVideoActionsPage")}) {
+            QStringLiteral("SearchPage"), QStringLiteral("TubeVideoActionsPage"), QStringLiteral("TubeDescription")}) {
         QQmlComponent check(&engine, QUrl::fromLocalFile(QStringLiteral("/source/qml/pages/")+page+QStringLiteral(".qml")));
         if (check.isError()) { qCritical() << page << check.errors(); return 5; }
         if (!check.isReady()) { qCritical() << "Page did not compile" << page; return 6; }
     }
-    qInfo() << "10 native page/component compilation checks passed";
+    qInfo() << "11 native page/component compilation checks passed";
     root->setParentItem(nullptr);
     qInfo() << configurations << "native Qt/Silica layout configurations passed";
     return 0;

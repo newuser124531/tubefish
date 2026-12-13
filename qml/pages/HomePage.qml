@@ -248,7 +248,7 @@ TubePage {
             TubeIconAction {
                 id: overflow; visible:!bulkSelection.active; width:visible ? app.iconActionSize : 0;
                 anchors { right:parent.right; rightMargin:Theme.horizontalPageMargin }
-                y: cardMetadata.y
+                anchors.verticalCenter:parent.verticalCenter
                 glyph: bulkSelection.active ? "selection" : "more"; label:bulkSelection.active ? qsTr("Toggle selection") : qsTr("Video actions"); showLabel:false
                 onClicked: { if (bulkSelection.active) bulkSelection.toggle(item.record); else app.videoActions(item.record) }
             }

@@ -58,7 +58,7 @@ jobs:
               c++ -fPIC -std=c++11 /source/tests/test_qml_layout.cpp \
                 $(pkg-config --cflags --libs Qt5Quick Qt5Qml) -o /tmp/tubefish-layout-tests
               zypper --non-interactive install --no-recommends qt5-plugin-platform-offscreen
-              dbus-run-session -- env QT_QPA_PLATFORM=offscreen timeout 90 /tmp/tubefish-layout-tests
+              dbus-run-session -- env QT_QPA_PLATFORM=offscreen /tmp/tubefish-layout-tests
               version=$(awk "/^Version:/ {print \$2; exit}" /source/rpm/harbour-tubefish.spec)
               set +e
               QT_QPA_PLATFORM=tubefish-no-gui-test \
