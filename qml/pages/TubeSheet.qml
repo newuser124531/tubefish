@@ -4,6 +4,7 @@ FocusScope {
     id: sheet
     default property alias sheetContent: content.data
     property string title: ""
+    property bool originalArtwork: false
     readonly property real keyboardInset: Qt.inputMethod.visible && Qt.inputMethod.keyboardRectangle.height > 0
         ? Math.max(0, height - mapFromItem(null, 0, Qt.inputMethod.keyboardRectangle.y).y) : 0
     signal dismissed()
@@ -28,7 +29,7 @@ FocusScope {
             Label { anchors { left:parent.left; leftMargin:Theme.horizontalPageMargin; right:close.left; verticalCenter:parent.verticalCenter }
  text:sheet.title; elide:Text.ElideRight; font.pixelSize:Theme.fontSizeMedium*app.textScale; font.weight:Font.DemiBold; color:app.textInk; textFormat:Text.PlainText }
             TubeIconAction { id:close; anchors { right:parent.right; rightMargin:app.uiPaddingSmall; verticalCenter:parent.verticalCenter }
- glyph:"close"; label:qsTr("Close"); showLabel:false; onClicked:sheet.dismissed() }
+ glyph:"close"; originalArtwork:sheet.originalArtwork; label:qsTr("Close"); showLabel:false; onClicked:sheet.dismissed() }
         }
         SilicaFlickable {
             anchors { top:header.bottom; bottom:parent.bottom; left:parent.left; right:parent.right }

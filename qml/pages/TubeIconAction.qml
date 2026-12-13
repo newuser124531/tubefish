@@ -8,6 +8,7 @@ BackgroundItem {
     property string label: ""
     property bool showLabel: true
     property bool selected: false
+    property bool originalArtwork: false
     width: app.iconActionSize
     height: showLabel ? Math.max(app.smallRowHeight, body.height + 2*app.uiPaddingSmall) : app.iconActionSize
     opacity: enabled ? 1 : 0.4
@@ -28,6 +29,7 @@ BackgroundItem {
             objectName: "actionGlyph"
             anchors.horizontalCenter: parent.horizontalCenter
             kind: control.glyph
+            originalArtwork: control.originalArtwork
             width: Math.max(1, Math.min(control.width - 2*app.uiPaddingSmall, Theme.iconSizeSmall * app.iconScale))
             ink: control.highlighted || control.selected ? Theme.highlightColor : app.textInk
         }

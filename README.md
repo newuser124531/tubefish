@@ -9,6 +9,9 @@ TubeFish is a native Sailfish OS video client. Discover videos, follow creators,
 Version 0.5.6 includes the tested playback-ownership fix, Silica theme updates
 and revised Sailfish icon. See the [release notes](RELEASE-NOTES.md).
 
+This branch contains the 0.5.7-0.1.test1 icon and queue-drag candidate. See the
+[test instructions](docs/TEST-BUILD.md); the public release remains 0.5.6.
+
 ## Features
 
 - YouTube video, channel and playlist discovery; public search on PeerTube, Dailymotion and Internet Archive.

@@ -36,6 +36,8 @@ Item {
     Component { id:iconComponent; Pages.TubeIconAction { glyph:"settings"; showLabel:false } }
     Component { id:headerComponent; Pages.TubeHeader { title:"A longer screen title"; rootPage:true; settings:true; brand:true; filterAvailable:true; refreshAvailable:true } }
     Component { id:navComponent; Pages.TubeNavigation { width:640 } }
+    Component { id:glyphComponent; Pages.TubeNavIcon { width:96 } }
+    Component { id:rowComponent; Pages.TubeActionRow { width:360; title:"Add to playlist"; glyph:"playlist"; originalArtwork:true } }
 
     TestCase {
         name: "AdaptiveLayout"
@@ -105,6 +107,67 @@ Item {
             var content=findChild(nav,"navigationContent")
             wait(1)
             verify(content.y+content.height<=nav.height-52)
+        }
+
+        function test_action_dots_drag_bars_and_distinct_creator_icons() {
+            var glyph=createTemporaryObject(glyphComponent,app,{kind:"more"})
+            compare(glyph.nativeName,"")
+            verify(glyph.source.toString().indexOf("more-light.png")>=0)
+            glyph.kind="channels"
+            compare(glyph.nativeName,"icon-m-users")
+            glyph.kind="subscriptions"
+            compare(glyph.nativeName,"icon-m-browser-notifications")
+            glyph.kind="grip"
+            var bars=findChild(glyph,"dragBars")
+            verify(bars.visible)
+            compare(glyph.source.toString(),"")
+            app.Window.window.update();verify(waitForRendering(glyph))
+            var shot=grabImage(glyph)
+            verify(shot.red(48,30)>200)
+            verify(shot.red(48,48)>200)
+            verify(shot.red(48,66)>200)
+            verify(shot.red(48,39)<100)
+            verify(shot.red(48,57)<100)
+        }
+
+        function test_original_action_row_artwork_and_chevron() {
+            var row=createTemporaryObject(rowComponent,app)
+            var leading=findChild(row,"actionRowGlyph"), trailing=findChild(row,"actionRowChevron")
+            verify(leading.originalArtwork)
+            verify(trailing.originalArtwork)
+            verify(leading.source.toString().indexOf("playlist-light.png")>=0)
+            verify(trailing.source.toString().indexOf("chevron-light.png")>=0)
+            var kinds=["save","playlist","download","audio","share","addqueue","next","queue","copy","external","subscribe","check","channels","delete","close"]
+            var glyph=createTemporaryObject(glyphComponent,app,{originalArtwork:true})
+            for(var i=0;i<kinds.length;i++) {
+                glyph.kind=kinds[i]
+                compare(glyph.nativeName,"")
+                tryCompare(glyph,"status",Image.Ready)
+                verify(glyph.source.toString().indexOf(kinds[i]+"-light.png")>=0)
+            }
+        }
+
+        function test_source_marks_keep_colour_with_both_ink_colours() {
+            var glyph=createTemporaryObject(glyphComponent,app,{kind:"youtube"})
+            var mark=findChild(glyph,"serviceMark")
+            verify(mark.visible)
+            compare(glyph.source.toString(),"")
+            tryCompare(mark,"status",Image.Ready)
+            for(var i=0;i<2;i++) {
+                glyph.ink=i?"#151515":"white"
+                app.Window.window.update();verify(waitForRendering(glyph))
+                var shot=grabImage(glyph)
+                verify(shot.red(20,48)>150)
+                verify(shot.red(20,48)>shot.green(20,48)*2)
+            }
+            glyph.kind="peertube"
+            tryCompare(mark,"status",Image.Ready)
+            app.Window.window.update();verify(waitForRendering(glyph))
+            var peer=grabImage(glyph), coloured=0
+            for(var y=4;y<92;y+=4)for(var x=4;x<92;x+=4)
+                if(peer.red(x,y)>170 && peer.red(x,y)>peer.blue(x,y)*1.5)coloured++
+            verify(coloured>10)
+            grabImage(glyph).save("release/source-icon-colour.png")
         }
     }
 }

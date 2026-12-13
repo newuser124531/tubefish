@@ -83,6 +83,7 @@ DISTFILES += \
     qml/pages/TubeAccountsPage.qml \
     qml/pages/TubeDownloadQueuePage.qml \
     qml/pages/TubePlayQueuePage.qml \
+    qml/pages/TubeQueueDrag.qml \
     qml/pages/SearchPage.qml \
     qml/pages/VideoPage.qml \
     qml/pages/TransportControls.qml \

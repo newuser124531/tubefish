@@ -20,12 +20,15 @@ TubePage {
     Connections { target:app.backend; onPrivateSessionChanged: if (app.backend.privateSession) bulkSelection.clear() }
     readonly property string tubeSection: "library"
     allowedOrientations: Orientation.All
+    onStatusChanged: if (queueDrag && status !== PageStatus.Active) queueDrag.cancel()
     SilicaListView {
-        id: view
+        id: queueView
         anchors { fill:parent; bottomMargin:app.browseBottom + selectionBar.height }
         model:app.playQueue
+        interactive: !queueDrag.active
+        clip: true
         header:Column {
-            width:view.width; spacing:Theme.paddingSmall
+            width:queueView.width; spacing:Theme.paddingSmall
             TubeHeader { selection:bulkSelection; title:qsTr("Playback queue") }
             TubeToggle { text:qsTr("Autoplay next"); checked:app.backend.queueAutoplay; enabled:app.backend.settingsLoaded && !app.backend.interfaceSaving; onClicked:app.backend.interfacePreference("queue_autoplay",!checked) }
             Row {
@@ -36,11 +39,13 @@ TubePage {
         }
         delegate:ListItem {
             id:entry
+            enabled: !queueDrag.active
+            opacity: queueDrag.active && index === queueDrag.sourceIndex ? 0.22 : 1
             openMenuOnPressAndHold: false
             readonly property real selectionInset: bulkSelection.active ? Theme.itemSizeSmall*0.65 : 0
             onPressAndHold: if (!app.backend.privateSession) bulkSelection.begin(modelData)
             TubeSelectionMark { z:3; visible:bulkSelection.active; checked:bulkSelection.contains(modelData); anchors { left:parent.left; verticalCenter:parent.verticalCenter } }
-            width:view.width; contentHeight:Math.max(Theme.itemSizeLarge, queueMetadata.height+2*Theme.paddingSmall, thumb.height+2*Theme.paddingSmall)
+            width:queueView.width; contentHeight:Math.max(Theme.itemSizeLarge, queueMetadata.height+2*Theme.paddingSmall, thumb.height+2*Theme.paddingSmall)
             property bool selected:index===app.playQueueIndex && app.nowPlaying.active && app.nowPlaying.videoId===modelData.id
             menu:ContextMenu {
                 MenuItem { text:qsTr("Move up"); enabled:index>0 && !app.backend.privateSession; onClicked:app.editQueue(index,index-1) }
@@ -62,13 +67,7 @@ TubePage {
                 id:grip
                 anchors { left:parent.left; leftMargin:entry.selectionInset; verticalCenter:parent.verticalCenter }
                 width:bulkSelection.active ? 0 : Theme.itemSizeSmall*0.75; height:entry.contentHeight
-                TubeNavIcon { anchors.centerIn:parent; kind:"grip"; opacity:0.7; visible:!bulkSelection.active }
-                MouseArea {
-                    anchors.fill:parent; preventStealing:true; enabled:!app.backend.privateSession && !bulkSelection.active
-                    property int original:-1
-                    onPressed:original=index
-                    onReleased:{var point=mapToItem(view.contentItem,0,mouse.y);var to=view.indexAt(view.width/2,point.y);if(to>=0 && to!==original)app.editQueue(original,to)}
-                }
+                TubeNavIcon { anchors.centerIn:parent; kind:"grip"; opacity:queueDrag.available && app.playQueue.length > 1 ? 0.7 : 0.3; visible:!bulkSelection.active }
             }
             Rectangle {
                 id:thumb
@@ -86,6 +85,16 @@ TubePage {
                 glyph:bulkSelection.active ? (bulkSelection.contains(modelData) ? "check" : "plus") : "more"; label:bulkSelection.active ? qsTr("Toggle selection") : qsTr("Video actions"); showLabel:false
                 onClicked:{if(bulkSelection.active)bulkSelection.toggle(modelData);else app.videoActions(modelData,index)}
             }
+            Rectangle {
+                objectName: "queueDropMarker"
+                visible: queueDrag.active && index === queueDrag.destinationIndex && index !== queueDrag.sourceIndex
+                x: Theme.horizontalPageMargin
+                width: parent.width - 2*x
+                height: Math.max(3 * Theme.pixelRatio, Theme.paddingSmall / 3)
+                y: queueDrag.destinationIndex > queueDrag.sourceIndex ? entry.contentHeight - height : 0
+                color: Theme.highlightColor
+                z: 4
+            }
             TubeVideoMetadata {
                 id: queueMetadata
                 x: thumb.x + thumb.width + Theme.paddingMedium
@@ -99,4 +108,20 @@ TubePage {
         ViewPlaceholder { enabled:app.playQueue.length===0; text:qsTr("Nothing queued"); hintText:qsTr("Use the video actions menu to add videos.") }
         VerticalScrollDecorator {}
     }
+    TubeQueueDrag {
+        id: queueDrag
+        anchors.fill: queueView
+        z: 6
+        view: queueView
+        items: app.playQueue
+        available: !app.backend.privateSession && !bulkSelection.active && app.queueLoaded
+        onMoved: {
+            var scroll = queueView.contentY
+            if (app.editQueue(from, to, expectedId)) {
+                queueView.forceLayout()
+                queueView.contentY = Math.max(queueView.originY, Math.min(queueView.originY + queueView.contentHeight - queueView.height, scroll))
+            }
+        }
+    }
+
 }

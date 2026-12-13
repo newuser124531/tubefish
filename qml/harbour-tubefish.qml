@@ -239,9 +239,10 @@ ApplicationWindow {
         if (replace) pageStack.replace(dest, props)
         else pageStack.push(dest, props)
     }
-    function editQueue(from, to) {
+    function editQueue(from, to, expectedId) {
+        if (typeof expectedId === "string" && (!playQueue[from] || playQueue[from].id !== expectedId)) return false
         var state = Logic.editQueue(playQueue, playQueueIndex, from, to)
-        updateQueue(state.items, state.index)
+        return updateQueue(state.items, state.index)
     }
     function isQueued(id) {
         return !backend.privateSession && playQueueIndex >= 0 && playQueue[playQueueIndex] && playQueue[playQueueIndex].id === id

@@ -8,6 +8,7 @@ QtObject {
     readonly property real iconSizeMedium: 48
     readonly property real itemSizeSmall: 64
     readonly property real itemSizeMedium: 88
+    readonly property real itemSizeLarge: 112
     readonly property real paddingMedium: 16
     readonly property real paddingLarge: 24
     readonly property real horizontalPageMargin: 24
