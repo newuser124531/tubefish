@@ -53,6 +53,17 @@ TubePage {
     // and teardown below act ONLY for the page whose video is actually on the shared player.
     readonly property bool holdsPlayer: gplayer.parent === videoSurface
     property bool _played: false      // completed an initial load+claim once (foreground-reclaim guard)
+    readonly property bool detachedPlayback: !page.infoOnly && page._played && !page.holdsPlayer
+    onHoldsPlayerChanged: if (!page.holdsPlayer) {
+        // A delayed gesture or background timer must never act on the next video's player.
+        tapTimer.stop()
+        seekApplyTimer.stop()
+        seekHideTimer.stop()
+        videoFreezeTimer.stop()
+        resumeRepaintTimer.stop()
+        page.seekActive = false
+        transport.playbackMenuOpen = false
+    }
 
     property string channel: ""
     property string channelId: ""
@@ -153,13 +164,13 @@ TubePage {
                                : 0
 
     // One view over whichever backend is actually playing.
-    property int positionMs: page.useGst ? gplayer.position : mediaPlayer.position
-    property int durationMs: page.useGst
+    property int positionMs: !page.holdsPlayer ? 0 : page.useGst ? gplayer.position : mediaPlayer.position
+    property int durationMs: !page.holdsPlayer ? Math.round(page.videoDuration * 1000) : page.useGst
         ? (gplayer.duration > 0 ? gplayer.duration : Math.round(page.videoDuration * 1000))
         : (mediaPlayer.duration > 0 ? mediaPlayer.duration : Math.round(page.videoDuration * 1000))
-    property bool isPlaying: page.useGst
+    property bool isPlaying: page.holdsPlayer && (page.useGst
                              ? gplayer.playing
-                             : (mediaPlayer.playbackState === MediaPlayer.PlayingState)
+                             : (mediaPlayer.playbackState === MediaPlayer.PlayingState))
 
     function togglePlay() {
         if (!page.holdsPlayer) { page.reclaimPlayer(true); return }
@@ -170,6 +181,7 @@ TubePage {
                 ? mediaPlayer.pause() : mediaPlayer.play()
     }
     function seekTo(ms) {
+        if (!page.holdsPlayer) return
         if (page.useGst)
             gplayer.seek(ms)
         else if (mediaPlayer.seekable)
@@ -177,6 +189,7 @@ TubePage {
     }
     // One 10s step of a double-tap seek in the given zone; stacks while the gesture is live.
     function applySeekStep(zone) {
+        if (!page.holdsPlayer) return
         var st = Logic.seekStep({ active: page.seekActive, zone: page.seekZone,
                                   amount: page.seekAmount, targetMs: page.seekTargetMs },
                                 zone, page.positionMs, page.durationMs)
@@ -190,7 +203,7 @@ TubePage {
     // Switch video quality: swap the video track (audio unchanged), rebuild, and restore
     // the current position once playback resumes. GStreamer/DASH path only.
     function switchQuality(q) {
-        if (!page.useGst || !q || !q.video_url || gplayer.videoUrl === q.video_url)
+        if (!page.holdsPlayer || !page.useGst || !q || !q.video_url || gplayer.videoUrl === q.video_url)
             return
         page.currentQuality = q.label
         var at = page.positionMs          // capture before stop() zeroes the position
@@ -215,7 +228,7 @@ TubePage {
     function switchAudio(a) {
         // Dual-source only: bail on the muxed/HLS fallback path (audioUrl empty), where swapping in
         // a separate audio source would wire the muxed URL as the video branch and stall the pipeline.
-        if (!page.useGst || gplayer.audioUrl.length === 0
+        if (!page.holdsPlayer || !page.useGst || gplayer.audioUrl.length === 0
                 || !a || !a.audio_url || gplayer.audioUrl === a.audio_url)
             return
         transport.currentAudioItag = a.itag || ""
@@ -237,6 +250,7 @@ TubePage {
     // Pick a caption track (or null = Off). `persist` records it as the cross-video preference;
     // the auto-select on load passes false so it doesn't re-write the same value every video.
     function selectCaption(track, persist) {
+        if (persist && !page.holdsPlayer) return
         page.captionCues = []
         page.currentCaption = ""
         page.captionIndex = 0
@@ -452,7 +466,7 @@ TubePage {
 
     // Set playback speed from the gear menu (GStreamer path only); remembered for the next video.
     function setSpeed(rate) {
-        if (!page.useGst)
+        if (!page.holdsPlayer || !page.useGst)
             return
         page.playbackRate = rate
         gplayer.rate = rate
@@ -551,6 +565,7 @@ TubePage {
     // resolve (onResolved) and the reattach path (from the stashed app.lastResolvedInfo). Touches
     // TransportControls, so it's for the PLAYING page only — the info-only view uses loadInfoOnly().
     function populateMetadata(info) {
+        page.infoThumbnail = info.thumbnail || page.infoThumbnail
         page.isLive = !!info.is_live
         // A deep-linked video (opened from a browser link) arrives with an empty title; fill it from
         // the resolve payload so the title label, cover + MPRIS metadata aren't blank and the first
@@ -793,10 +808,8 @@ TubePage {
         transport.playbackMenuOpen = false
     }
 
-    // Foreground sync for a STACKED page: while this page sat in the back stack, a newer video page
-    // could have taken the shared player. When we return to the top and the player has moved on to
-    // another video, reclaim it for this page — reload our video onto it (stopping the other one).
-    // Skipped on first show (still resolving) and while our own video is the one playing.
+    // Back navigation preserves the newer video in the mini-player. An older page
+    // shows a thumbnail and explicit Play action until it takes ownership again.
     function keepInMini() {
         if (!page.holdsPlayer || !page._played || !Logic.keepPlayerOnLeave(true, true, page.isPlaying, page.positionMs)) return false
         page.persistPosition()
@@ -922,13 +935,13 @@ TubePage {
     Timer {
         id: videoFreezeTimer
         interval: 800
-        onTriggered: if (page.useGst && !Qt.application.active) gplayer.setVideoActive(false)
+        onTriggered: if (page.holdsPlayer && page.useGst && !Qt.application.active) gplayer.setVideoActive(false)
     }
     Timer {
         id: resumeRepaintTimer
         interval: 250
         repeat: false
-        onTriggered: if (page.useGst) gplayer.requestRepaint()
+        onTriggered: if (page.holdsPlayer && page.useGst) gplayer.requestRepaint()
     }
 
     // Persist the resume point periodically while actually playing. Every other save happens only at
@@ -966,7 +979,7 @@ TubePage {
         interval: 250
         // Don't let a single-tap toggle (from a fall-through tap on empty video) hide the
         // controls while the quality menu is open — that would strand the menu invisible.
-        onTriggered: if (!transport.playbackMenuOpen)
+        onTriggered: if (page.holdsPlayer && !transport.playbackMenuOpen)
                          page.controlsShown = !page.controlsShown
     }
     // Fire the accumulated seek once the taps settle (avoids a burst of flush-seeks).
@@ -1067,34 +1080,36 @@ TubePage {
         Item { id: videoSurface; anchors.fill: parent }
 
 
-        // Details-only view: a still thumbnail stands in for the (absent) player, with a Watch
-        // button to switch to real playback.
+        // Details-only and displaced pages show a thumbnail and an explicit Play action.
         Image {
             anchors.fill: parent
-            visible: page.infoOnly && page.infoThumbnail.length > 0
+            visible: (page.infoOnly || page.detachedPlayback) && page.infoThumbnail.length > 0
             fillMode: Image.PreserveAspectFit
             asynchronous: true
             sourceSize: Qt.size(parent.width, parent.height)   // #9: decode to the display box, not full res
-            source: page.infoOnly ? page.infoThumbnail : ""
+            source: page.infoOnly || page.detachedPlayback ? page.infoThumbnail : ""
         }
         BackgroundItem {
             anchors.centerIn: parent
             width: watchRow.width + 2 * Theme.paddingLarge
             height: Theme.itemSizeMedium
-            visible: page.infoOnly && !page.resolving && page.errorText.length === 0
+            visible: (page.infoOnly || page.detachedPlayback) && !page.resolving && page.errorText.length === 0
+            Rectangle { anchors.fill: parent; color: Theme.rgba(Theme.darkPrimaryColor,0.88); radius: Theme.paddingSmall }
             Row {
                 id: watchRow
                 anchors.centerIn: parent
                 spacing: Theme.paddingSmall
-                Label { text: "▶"; color: Theme.highlightColor
-                        font.pixelSize: Theme.fontSizeLarge * app.textScale
-                        anchors.verticalCenter: parent.verticalCenter }
-                Label { text: qsTr("Watch"); color: Theme.highlightColor
+                TubeNavIcon { kind: "play"; ink: Theme.lightPrimaryColor; highlightColor: Theme.lightPrimaryColor
+                              anchors.verticalCenter: parent.verticalCenter }
+                Label { text: page.infoOnly ? qsTr("Watch") : qsTr("Play this video"); color: Theme.lightPrimaryColor
                         font.pixelSize: Theme.fontSizeMedium * app.textScale
                         anchors.verticalCenter: parent.verticalCenter }
             }
-            onClicked: pageStack.replace(Qt.resolvedUrl("VideoPage.qml"),
-                { videoId: page.videoId, title: page.title })
+            onClicked: {
+                if (page.infoOnly) pageStack.replace(Qt.resolvedUrl("VideoPage.qml"),
+                    { videoId: page.videoId, title: page.title })
+                else page.reclaimPlayer(true)
+            }
         }
 
         BusyIndicator {
@@ -1115,7 +1130,7 @@ TubePage {
 
         MouseArea {
             anchors.fill: parent
-            enabled: !page.resolving && page.errorText.length === 0 && !page.infoOnly
+            enabled: page.holdsPlayer && !page.resolving && page.errorText.length === 0 && !page.infoOnly
             onClicked: {
                 if (!app.backend.doubleTapSeek) { tapTimer.stop(); if (!transport.playbackMenuOpen) page.controlsShown=!page.controlsShown; return }
                 var zone = mouse.x < width / 2 ? "left" : "right"
@@ -1139,21 +1154,21 @@ TubePage {
                 top: parent.top; topMargin: Theme.paddingLarge
             }
             radius: Theme.paddingSmall
-            color: "#C8000000"
+            color: Theme.rgba(Theme.darkPrimaryColor,0.84)
             width: skipHintLabel.width + 2 * Theme.paddingMedium
             height: skipHintLabel.height + Theme.paddingSmall
             Label {
                 id: skipHintLabel
                 anchors.centerIn: parent
                 text: page.skipHint
-                color: "white"
+                color: Theme.lightPrimaryColor
                 font.pixelSize: Theme.fontSizeExtraSmall * app.textScale
             }
         }
 
         // Manual SponsorBlock skip button — shown while the position is inside a segment whose
         // action is "Show skip button". Bottom-right, lifted above the scrubber when controls are up.
-        // Its own MouseArea consumes the tap so it doesn't toggle the controls underneath.
+        // Its own button consumes the tap so it does not toggle the controls underneath.
         Rectangle {
             id: manualSkipBtn
             visible: page.manualSeg !== null && page.holdsPlayer && page.errorText.length === 0
@@ -1164,17 +1179,17 @@ TubePage {
                                                  : Theme.paddingLarge
             }
             radius: Theme.paddingSmall
-            color: "#C8000000"
+            color: Theme.rgba(Theme.darkPrimaryColor,0.84)
             width: manualSkipLabel.width + 2 * Theme.paddingMedium
             height: manualSkipLabel.height + Theme.paddingMedium
             Label {
                 id: manualSkipLabel
                 anchors.centerIn: parent
                 text: page.manualSeg ? qsTr("Skip %1  »").arg(page.sbLabel(page.manualSeg.category)) : ""
-                color: Theme.highlightColor
+                color: transport.mediaAccent
                 font.pixelSize: Theme.fontSizeSmall * app.textScale
             }
-            MouseArea {
+            BackgroundItem {
                 anchors.fill: parent
                 onClicked: page.skipManualSeg()
             }
@@ -1185,7 +1200,7 @@ TubePage {
             visible: page.downloading || page.downloadHint.length > 0
             anchors { left: parent.left; top: parent.top; margins: Theme.paddingMedium }
             radius: Theme.paddingSmall
-            color: "#C8000000"
+            color: Theme.rgba(Theme.darkPrimaryColor,0.84)
             width: dlLabel.width + 2 * Theme.paddingMedium
             height: dlLabel.height + Theme.paddingSmall
             Label {
@@ -1196,7 +1211,7 @@ TubePage {
                          ? qsTr("Downloading audio %1%").arg(Math.round(page.downloadPct))
                          : qsTr("Downloading video %1%").arg(Math.round(page.downloadPct)))
                       : page.downloadHint
-                color: "white"
+                color: Theme.lightPrimaryColor
                 font.pixelSize: Theme.fontSizeExtraSmall * app.textScale
             }
         }
@@ -1218,7 +1233,7 @@ TubePage {
                                 parent.width - 2 * Theme.paddingLarge)
                 height: captionText.height + Theme.paddingSmall
                 radius: Theme.paddingSmall
-                color: "#B0000000"
+                color: Theme.rgba(Theme.darkPrimaryColor,0.75)
                 Label {
                     id: captionText
                     anchors.centerIn: parent
@@ -1226,9 +1241,9 @@ TubePage {
                     text: page.currentCaption
                     wrapMode: Text.Wrap
                     horizontalAlignment: Text.AlignHCenter
-                    color: "white"
-                    font.pixelSize: (page.landscape || page.portraitFull)
-                                    ? Theme.fontSizeMedium : Theme.fontSizeSmall
+                    color: Theme.lightPrimaryColor
+                    font.pixelSize: ((page.landscape || page.portraitFull)
+                                    ? Theme.fontSizeMedium : Theme.fontSizeSmall) * app.textScale
                 }
             }
         }
@@ -1238,7 +1253,7 @@ TubePage {
         TransportControls {
             id: transport
             anchors.fill: parent
-            visible: !page.resolving && page.errorText.length === 0 && !page.infoOnly
+            visible: page.holdsPlayer && !page.resolving && page.errorText.length === 0 && !page.infoOnly
             enabled: page.controlsShown
             opacity: page.controlsShown ? 1 : 0
             Behavior on opacity { FadeAnimation {} }
@@ -1271,7 +1286,7 @@ TubePage {
                 left: page.seekZone === "left" ? parent.left : parent.horizontalCenter
                 right: page.seekZone === "left" ? parent.horizontalCenter : parent.right
             }
-            color: "#22FFFFFF"
+            color: Theme.rgba(Theme.lightPrimaryColor,0.13)
             opacity: page.seekActive ? 1 : 0
             visible: opacity > 0
             Behavior on opacity { FadeAnimation { duration: 150 } }
@@ -1282,13 +1297,13 @@ TubePage {
                 Label {
                     anchors.horizontalCenter: parent.horizontalCenter
                     text: page.seekZone === "left" ? "« «" : "» »"
-                    color: "white"
+                    color: Theme.lightPrimaryColor
                     font.pixelSize: Theme.fontSizeExtraLarge * app.textScale
                 }
                 Label {
                     anchors.horizontalCenter: parent.horizontalCenter
                     text: (page.seekAmount > 0 ? "+" : "") + page.seekAmount + " s"
-                    color: "white"
+                    color: Theme.lightPrimaryColor
                     font.pixelSize: Theme.fontSizeMedium * app.textScale
                 }
             }
@@ -1311,6 +1326,7 @@ TubePage {
         anchors {
             top: videoBox.bottom; bottom: parent.bottom
             left: parent.left; right: parent.right
+            bottomMargin: page.detachedPlayback ? app.miniPlayerInset : 0
         }
         contentHeight: infoColumn.height + 2 * Theme.paddingMedium
         clip: true
@@ -1351,7 +1367,7 @@ TubePage {
                     anchors.centerIn: parent
                     //: Badge shown on a currently live stream
         text: qsTr("● LIVE")
-                    color: "white"
+                    color: Theme.lightPrimaryColor
                     font.bold: true
                     font.pixelSize: Theme.fontSizeExtraSmall * app.textScale
                 }
@@ -1443,7 +1459,7 @@ TubePage {
                 TubeIconAction { width:parent.width/5; glyph:app.backend.watchLaterIds.indexOf(page.videoId)>=0 ? "check" : "save"; label:qsTr("Save"); enabled:!page.privateViewing && !app.backend.privateSession && Logic.durableVideoId(page.videoId); onClicked:app.saveForLater(page.actionRecord) }
                 TubeIconAction { width:parent.width/5; glyph:"download"; label:qsTr("Download"); enabled:!page.privateViewing && !page.downloading && !app.backend.privateSession; onClicked:page.startDownload("video"); onPressAndHold:pageStack.push(downloadDialog) }
                 TubeIconAction { width:parent.width/5; glyph:"playlist"; label:qsTr("Playlist"); enabled:!page.privateViewing && !app.backend.privateSession; onClicked:app.pickPlaylist([page.actionRecord]) }
-                TubeIconAction { width:parent.width/5; glyph:"captions"; label:qsTr("Captions"); enabled:transport.captionAvailable; onClicked:{page.controlsShown=true;if(page.captionLang)page.selectCaption(null,true);else{transport.playbackMenuOpen=true;transport.playbackSection="captions"}} }
+                TubeIconAction { width:parent.width/5; glyph:"captions"; label:qsTr("Captions"); enabled:page.holdsPlayer && transport.captionAvailable; onClicked:{page.controlsShown=true;if(page.captionLang)page.selectCaption(null,true);else{transport.playbackMenuOpen=true;transport.playbackSection="captions"}} }
                 TubeIconAction { width:parent.width/5; glyph:"more"; label:qsTr("More"); onClicked:app.videoActions(page.actionRecord,-1,page.privateViewing) }
             }
             // (Resolution picker moved into the video overlay — the quality pill, left of

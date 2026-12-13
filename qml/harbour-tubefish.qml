@@ -10,19 +10,19 @@ import "logic.js" as Logic
 ApplicationWindow {
     id: app
 
-    // Keep the system's light/dark contrast and accent, without inheriting its wallpaper texture.
+    // Ordinary pages inherit the system ambience; a plain surface remains optional.
     function blend(a,b,f) { return Qt.rgba(a.r*(1-f)+b.r*f,a.g*(1-f)+b.g*f,a.b*(1-f)+b.b*f,1) }
-    readonly property bool uiDark: Theme.primaryColor.r*0.299+Theme.primaryColor.g*0.587+Theme.primaryColor.b*0.114>0.5
-    readonly property color uiInk: uiDark ? "#f3f4f6" : "#1b1d20"
-    readonly property color uiCanvas: blend(uiDark ? Qt.rgba(0.10,0.10,0.10,1) : Qt.rgba(0.96,0.96,0.96,1),Theme.highlightColor,uiDark ? 0.075 : 0.035)
+    readonly property bool uiDark: Theme.colorScheme === Theme.LightOnDark
+    readonly property color uiInk: Theme.primaryColor
+    readonly property color uiCanvas: blend(uiDark ? Theme.darkPrimaryColor : Theme.lightPrimaryColor,Theme.highlightColor,0.06)
     readonly property color uiSurface: blend(uiCanvas,uiInk,uiDark ? 0.055 : 0.045)
     readonly property color uiSurfaceRaised: blend(uiCanvas,uiInk,0.10)
     readonly property color uiMuted: blend(uiCanvas,uiInk,0.74)
     readonly property color uiLine: blend(uiCanvas,uiInk,0.13)
     readonly property color uiAccent: Theme.highlightColor
     readonly property bool editorial: backend.uiCanvas === "editorial"
-    readonly property color textInk: editorial ? uiInk : Theme.primaryColor
-    readonly property color textMuted: editorial ? uiMuted : Theme.secondaryColor
+    readonly property color textInk: Theme.primaryColor
+    readonly property color textMuted: Theme.secondaryColor
     readonly property var appearance: Logic.appearanceScales(backend.uiDensity, backend.uiText, backend.uiIcons)
     readonly property real textScale: appearance.text
     readonly property real iconScale: appearance.icons
@@ -30,7 +30,7 @@ ApplicationWindow {
     readonly property real uiPaddingSmall: Theme.paddingSmall * densityScale
     readonly property real uiPaddingMedium: Theme.paddingMedium * densityScale
     readonly property real uiPaddingLarge: Theme.paddingLarge * densityScale
-    readonly property real minimumTouchSize: Theme.itemSizeSmall * 0.78
+    readonly property real minimumTouchSize: Theme.itemSizeSmall
     readonly property real smallRowHeight: Math.max(minimumTouchSize, Theme.itemSizeSmall * densityScale)
     readonly property real iconActionSize: Math.max(smallRowHeight, Theme.iconSizeSmall * iconScale + 2 * uiPaddingSmall)
     readonly property var safeInsets: Logic.portraitSafeInsets(
@@ -366,6 +366,7 @@ ApplicationWindow {
 
     readonly property string activeSection: pageStack.currentPage && pageStack.currentPage.tubeSection ? pageStack.currentPage.tubeSection : ""
     readonly property real browseBottom: (navigation.visible ? navigation.height : 0) + (resumeBar.visible ? resumeBar.height : 0)
+    readonly property real miniPlayerInset: resumeBar.visible ? resumeBar.height + app.bottomSafeInset : 0
     function navigateTo(target, searchKind) {
         if (pageStack.busy) return
         var home = pageStack.find(function(p) { return p && p.tubeHome === true })
@@ -741,10 +742,12 @@ ApplicationWindow {
     Item {
         id: resumeBar
         z: 1000
-        anchors { left: parent.left; right: parent.right; bottom: parent.bottom; bottomMargin: navigation.visible ? navigation.height : 0 }
+        anchors { left: parent.left; right: parent.right; bottom: parent.bottom; bottomMargin: navigation.visible ? navigation.height : app.bottomSafeInset }
         height: Math.max(Theme.itemSizeMedium + Theme.paddingSmall, Theme.fontSizeExtraSmall * app.textScale * 2.5 + 2 * Theme.paddingSmall)
         visible: app.bgAudioActive && app.lastVideo && !Qt.inputMethod.visible
-                 && app.activeSection.length > 0 && !(pageStack.currentPage && pageStack.currentPage.hideDock === true)
+                 && Logic.playbackDockAllowed(app.activeSection,
+                    pageStack.currentPage && pageStack.currentPage.detachedPlayback === true,
+                    pageStack.currentPage && pageStack.currentPage.hideDock === true)
         onVisibleChanged: app.updateMiniVideo()
         Rectangle { anchors.fill: parent; color: app.editorial ? app.uiSurface : Theme.overlayBackgroundColor }
         Rectangle {
@@ -752,7 +755,7 @@ ApplicationWindow {
             height: Math.max(1, Theme.pixelRatio)
             color: app.editorial ? app.uiLine : Theme.rgba(Theme.primaryColor, 0.15)
         }
-        MouseArea {
+        BackgroundItem {
             anchors.fill: parent
             onClicked: app.resumeMiniPlayer()
         }
@@ -762,7 +765,7 @@ ApplicationWindow {
             height: parent.height - 2*Theme.paddingSmall; width: Math.round(height*16/9)
             color: "black"; radius: Theme.paddingSmall; clip: true
             Item { id: miniSurface; anchors.fill: parent }
-            MouseArea { anchors.fill: parent; onClicked: app.resumeMiniPlayer() }
+            BackgroundItem { anchors.fill: parent; onClicked: app.resumeMiniPlayer() }
         }
         Label {
             anchors { left: miniFrame.right; leftMargin: Theme.paddingMedium; right: miniControls.left; rightMargin: Theme.paddingSmall; verticalCenter: parent.verticalCenter }
@@ -806,7 +809,7 @@ ApplicationWindow {
                         toastLabel.implicitWidth + 2 * Theme.paddingLarge)
         height: toastLabel.paintedHeight + 2 * Theme.paddingMedium
         radius: Theme.paddingMedium
-        color: "#E6000000"
+        color: Theme.rgba(Theme.overlayBackgroundColor, 0.94)
         Label {
             id: toastLabel
             anchors.centerIn: parent
@@ -814,7 +817,7 @@ ApplicationWindow {
             text: app.toastText
             wrapMode: Text.Wrap
             horizontalAlignment: Text.AlignHCenter
-            color: "white"
+            color: Theme.primaryColor
             font.pixelSize: Theme.fontSizeSmall
         }
     }

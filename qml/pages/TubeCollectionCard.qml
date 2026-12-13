@@ -23,7 +23,7 @@ BackgroundItem {
         x: app.uiPaddingMedium; y: cover.y + cover.height + app.uiPaddingMedium
         width: parent.width - 2 * x
         spacing: app.uiPaddingSmall / 2
-        Label { width: parent.width; text: card.title; color: app.textInk; textFormat: Text.PlainText; wrapMode: Text.Wrap; font.pixelSize: Theme.fontSizeSmall * app.textScale; font.weight: Font.DemiBold }
-        Label { width: parent.width; text: card.subtitle; color: app.textMuted; textFormat: Text.PlainText; wrapMode: Text.Wrap; font.pixelSize: Theme.fontSizeExtraSmall * app.textScale }
+        Label { width: parent.width; text: card.title; color: card.highlighted ? Theme.highlightColor : app.textInk; textFormat: Text.PlainText; wrapMode: Text.Wrap; font.pixelSize: Theme.fontSizeSmall * app.textScale; font.weight: Font.DemiBold }
+        Label { width: parent.width; text: card.subtitle; color: card.highlighted ? Theme.secondaryHighlightColor : app.textMuted; textFormat: Text.PlainText; wrapMode: Text.Wrap; font.pixelSize: Theme.fontSizeExtraSmall * app.textScale }
     }
 }

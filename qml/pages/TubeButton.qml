@@ -28,7 +28,7 @@ BackgroundItem {
         id: body
         anchors.centerIn: parent
         spacing: app.uiPaddingSmall
-        TubeNavIcon { visible: control.glyph.length > 0; kind: control.glyph || "more"; width: control.iconWidth; anchors.verticalCenter: parent.verticalCenter }
+        TubeNavIcon { visible: control.glyph.length > 0; kind: control.glyph || "more"; ink: control.highlighted || control.emphasized ? Theme.highlightColor : app.textInk; width: control.iconWidth; anchors.verticalCenter: parent.verticalCenter }
         Label {
             id: buttonLabel
             objectName: "buttonLabel"
@@ -42,6 +42,6 @@ BackgroundItem {
             color: control.highlighted || control.emphasized ? Theme.highlightColor : app.textInk
             elide: Text.ElideRight
         }
-        TubeNavIcon { visible: control.trailingGlyph.length > 0; kind: control.trailingGlyph || "chevron"; width: control.iconWidth * 0.7; anchors.verticalCenter: parent.verticalCenter }
+        TubeNavIcon { visible: control.trailingGlyph.length > 0; kind: control.trailingGlyph || "chevron"; ink: control.highlighted || control.emphasized ? Theme.highlightColor : app.textInk; width: control.iconWidth * 0.7; anchors.verticalCenter: parent.verticalCenter }
     }
 }

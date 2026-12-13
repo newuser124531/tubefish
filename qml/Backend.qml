@@ -48,7 +48,7 @@ Item {
     property bool youtubeAccountMedia: false
     property bool rememberedSession: false
     property bool settingsLoaded: false
-    property string uiCanvas: "editorial"
+    property string uiCanvas: "ambience"
     property string uiDensity: "balanced"
     property string uiText: "medium"
     property string uiIcons: "medium"
@@ -60,7 +60,7 @@ Item {
     property bool queueAutoplay: true
     property bool interfaceSaving: false
     function readInterface(s) {
-        uiCanvas = s.ui_canvas === "ambience" ? "ambience" : "editorial"
+        uiCanvas = s.ui_canvas === "editorial" ? "editorial" : "ambience"
         uiDensity = ["compact","balanced","comfortable"].indexOf(s.ui_density)>=0 ? s.ui_density : "balanced"
         uiText = ["small","medium","large"].indexOf(s.ui_text)>=0 ? s.ui_text : "medium"
         uiIcons = ["small","medium","large"].indexOf(s.ui_icons)>=0 ? s.ui_icons : "medium"

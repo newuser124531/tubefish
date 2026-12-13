@@ -288,6 +288,11 @@ function needsReclaim(pageActive, infoOnly, resolving, played, nowPlayingId, vid
     return !!(pageActive && !infoOnly && !resolving && played && nowPlayingId !== videoId)
 }
 
+// Older watch pages also need the current video's dock; an owning watch page does not.
+function playbackDockAllowed(section, detachedPlayback, hideDock) {
+    return !hideDock && (!!section || detachedPlayback === true)
+}
+
 // Whole seconds for the watch history. A finished video is saved with its full length; the
 // player's duration can be missing at the end, so the metadata length stands in for it.
 function wholeSeconds(ms) {

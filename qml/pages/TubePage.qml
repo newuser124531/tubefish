@@ -1,7 +1,7 @@
 import QtQuick 2.0
 import Sailfish.Silica 1.0
 
-// All ordinary pages use the same ambience-derived, opaque editorial canvas.
+// The system ambience shows through by default. Honour a saved plain-surface choice.
 Page {
     Rectangle {
         anchors.fill: parent

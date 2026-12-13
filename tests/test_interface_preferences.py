@@ -15,7 +15,7 @@ class InterfacePreferences(unittest.TestCase):
 
     def test_defaults_and_persistence(self):
         defaults=youfish.get_settings()
-        self.assertEqual(defaults['ui_canvas'],'editorial')
+        self.assertEqual(defaults['ui_canvas'],'ambience')
         self.assertTrue(defaults['web_block_third_party'])
         self.assertTrue(defaults['web_tracking_protection'])
         values={'ui_canvas':'ambience','ui_density':'comfortable','ui_text':'large','ui_icons':'small','web_block_third_party':False,'web_tracking_protection':False,'web_do_not_track':False,'default_search_source':'peertube','double_tap_seek':False,'queue_autoplay':False}
@@ -24,6 +24,12 @@ class InterfacePreferences(unittest.TestCase):
             self.assertTrue(r['ok']);self.assertEqual(r['settings'][key],value)
         for key,value in values.items(): self.assertEqual(youfish.get_settings()[key],value)
         self.assertEqual(Path(youfish._settings_path()).stat().st_mode & 0o777,0o600)
+
+    def test_saved_plain_surface_survives_new_default(self):
+        self.assertTrue(youfish.set_interface_preference('ui_canvas','editorial')['ok'])
+        self.assertEqual(youfish.get_settings()['ui_canvas'],'editorial')
+        self.assertTrue(youfish.set_interface_preference('ui_text','large')['ok'])
+        self.assertEqual(youfish.get_settings()['ui_canvas'],'editorial')
 
     def test_invalid_settings_do_not_change_disk(self):
         for key,value in [('ui_canvas','red'),('ui_density',None),('web_do_not_track',1),('unrelated','value')]:

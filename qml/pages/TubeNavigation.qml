@@ -5,7 +5,7 @@ Item {
     id: nav
     property string section: "home"
     height: Math.max(Theme.itemSizeMedium * app.densityScale, Theme.iconSizeSmall * app.iconScale + Theme.fontSizeExtraSmall * app.textScale + 3 * app.uiPaddingSmall) + app.bottomSafeInset
-    Rectangle { anchors.fill: parent; color: app.editorial ? app.uiSurface : Theme.rgba(Theme.overlayBackgroundColor, 0.97) }
+    Rectangle { anchors.fill: parent; color: app.editorial ? app.uiSurface : Theme.rgba(Theme.overlayBackgroundColor, 0.78) }
     Rectangle { anchors.top: parent.top; width: parent.width; height: Math.max(1, Theme.pixelRatio); color: app.editorial ? app.uiLine : Theme.rgba(Theme.primaryColor, 0.12) }
     Row {
         objectName: "navigationContent"
@@ -24,10 +24,10 @@ Item {
                     Item {
                         anchors.horizontalCenter: parent.horizontalCenter
                         width: Math.max(Theme.iconSizeMedium*1.40, Theme.iconSizeSmall*app.iconScale); height: Theme.iconSizeSmall*app.iconScale
-                        TubeNavIcon { anchors.centerIn: parent; kind: modelData.key; width: Theme.iconSizeSmall*app.iconScale; ink: tab.selected ? Theme.highlightColor : app.textMuted }
+                        TubeNavIcon { anchors.centerIn: parent; kind: modelData.key; width: Theme.iconSizeSmall*app.iconScale; ink: tab.selected || tab.highlighted ? Theme.highlightColor : app.textMuted }
                     }
                     Label { width: tab.width; horizontalAlignment: Text.AlignHCenter; elide: Text.ElideRight
-                            text: modelData.label; font.pixelSize: Theme.fontSizeExtraSmall * app.textScale; font.weight: tab.selected ? Font.DemiBold : Font.Normal; color: tab.selected ? Theme.highlightColor : app.textMuted }
+                            text: modelData.label; font.pixelSize: Theme.fontSizeExtraSmall * app.textScale; font.weight: tab.selected ? Font.DemiBold : Font.Normal; color: tab.selected || tab.highlighted ? Theme.highlightColor : app.textMuted }
                 }
             }
         }

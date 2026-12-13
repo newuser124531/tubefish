@@ -6,7 +6,7 @@ BackgroundItem {
     property string description: ""
     property bool checked: false
     width: parent ? parent.width : 0
-    height: Math.max(Theme.itemSizeMedium*app.densityScale, words.height + 2*app.uiPaddingMedium, track.height + 2*app.uiPaddingSmall)
+    height: Math.max(app.minimumTouchSize, Theme.itemSizeMedium*app.densityScale, words.height + 2*app.uiPaddingMedium, track.height + 2*app.uiPaddingSmall)
     Accessible.name: text
     Accessible.role: Accessible.CheckBox
     Accessible.checked: checked
@@ -24,7 +24,7 @@ BackgroundItem {
         Rectangle {
             width:parent.height-2*Math.max(2,Theme.pixelRatio*2); height:width; radius:width/2
             y:(parent.height-height)/2; x:control.checked ? parent.width-width-y : y
-            color:control.checked ? (app.uiDark ? "#26211e" : "#ffffff") : app.textMuted
+            color:control.checked ? (app.uiDark ? Theme.darkPrimaryColor : Theme.lightPrimaryColor) : app.textMuted
             Behavior on x { NumberAnimation { duration:120 } }
         }
     }
@@ -32,7 +32,7 @@ BackgroundItem {
         id:words
         anchors { left:parent.left; leftMargin:Theme.horizontalPageMargin+app.uiPaddingMedium; right:track.left; rightMargin:app.uiPaddingMedium; verticalCenter:parent.verticalCenter }
         spacing:app.uiPaddingSmall/2
-        Label { width:parent.width; text:control.text; wrapMode:Text.Wrap; color:app.textInk; font.pixelSize:Theme.fontSizeSmall*app.textScale; font.weight:Font.Medium }
-        Label { width:parent.width; text:control.description; visible:text.length>0; wrapMode:Text.Wrap; color:app.textMuted; font.pixelSize:Theme.fontSizeExtraSmall*app.textScale }
+        Label { width:parent.width; text:control.text; wrapMode:Text.Wrap; color:control.highlighted ? Theme.highlightColor : app.textInk; font.pixelSize:Theme.fontSizeSmall*app.textScale; font.weight:Font.Medium }
+        Label { width:parent.width; text:control.description; visible:text.length>0; wrapMode:Text.Wrap; color:control.highlighted ? Theme.secondaryHighlightColor : app.textMuted; font.pixelSize:Theme.fontSizeExtraSmall*app.textScale }
     }
 }

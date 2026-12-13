@@ -6,14 +6,21 @@ import "../logic.js" as Logic
 // thin scrubber pinned to the bottom edge, so the video stays visible instead of being
 // covered by a tall bar. Fills the video surface; the page owns playback state and reacts
 // to the signals. Shown/hidden (and faded) by the parent.
-Item {
+SilicaItem {
     id: root
+    palette.colorScheme: Theme.LightOnDark
+    palette.highlightColor: root.mediaAccent
 
     // One knob over the three overlay buttons (play/pause, gear, fullscreen). 1.5 after user
     // feedback that the drawn glyphs — especially fullscreen — were too small to hit reliably
     // (issue #4); everything else (bar height, label centering, menu placement) anchors to the
     // buttons and follows automatically.
     property real controlScale: 1.5
+    // Video controls always sit on a dark scrim, independently of the ambience.
+    readonly property color mediaInk: Theme.lightPrimaryColor
+    readonly property color mediaMuted: Theme.lightSecondaryColor
+    readonly property color mediaAccent: Theme.highlightColor.r*0.299 + Theme.highlightColor.g*0.587 + Theme.highlightColor.b*0.114 > 0.6
+        ? Theme.highlightColor : Theme.lightPrimaryColor
 
     property int positionMs: 0
     property int durationMs: 0
@@ -87,16 +94,17 @@ Item {
         width: Math.round(Theme.itemSizeMedium * root.controlScale)
         height: width
         radius: width / 2
-        color: "#66000000"
+        color: Theme.rgba(Theme.darkPrimaryColor,0.65)
 
         TubeNavIcon {
+            highlightColor: root.mediaAccent
             anchors.centerIn: parent
             width: parent.width * 0.40
-            ink: "white"
+            ink: root.mediaInk
             kind: root.isPlaying ? "pause" : "play"
         }
     }
-    MouseArea {
+    BackgroundItem {
         anchors.fill: playDisc
         onClicked: {
             root.togglePlay()
@@ -116,18 +124,19 @@ Item {
             rightMargin: Theme.horizontalPageMargin; topMargin: Theme.paddingMedium
         }
         radius: Theme.paddingSmall
-        color: root.playbackMenuOpen ? "#B0000000" : "#80000000"
-        width: gearGlyph.width + 2 * Theme.paddingMedium
-        height: gearGlyph.width + 2 * Theme.paddingMedium
+        color: root.playbackMenuOpen ? Theme.rgba(Theme.darkPrimaryColor,0.88) : Theme.rgba(Theme.darkPrimaryColor,0.78)
+        width: Math.max(Theme.itemSizeSmall, gearGlyph.width + 2 * Theme.paddingMedium)
+        height: Math.max(Theme.itemSizeSmall, gearGlyph.width + 2 * Theme.paddingMedium)
         // Bundled gear, independent of the installed ambience icon pack.
         TubeNavIcon {
+            highlightColor: root.mediaAccent
             id: gearGlyph
             anchors.centerIn: parent
             width: Theme.iconSizeSmall * 0.85 * root.controlScale
-            ink: "white"
+            ink: root.mediaInk
             kind: "settings"
         }
-        MouseArea {
+        BackgroundItem {
             anchors.fill: parent
             anchors.topMargin: -Theme.paddingSmall
             anchors.bottomMargin: -Theme.paddingSmall
@@ -143,10 +152,10 @@ Item {
         id:ccButton
         anchors { right:gearButton.left; rightMargin:Theme.paddingSmall; verticalCenter:gearButton.verticalCenter }
         width:gearButton.width; height:gearButton.height; radius:Theme.paddingSmall
-        color:root.currentCaptionLang ? "#BBFFFFFF" : "#80000000"
+        color:root.currentCaptionLang ? Theme.rgba(Theme.lightPrimaryColor,0.86) : Theme.rgba(Theme.darkPrimaryColor,0.78)
         opacity:root.captionAvailable ? 1 : 0.45
-        Label { anchors.centerIn:parent; text:"CC"; font.pixelSize:Theme.fontSizeSmall * app.textScale; font.weight:Font.DemiBold; color:root.currentCaptionLang ? "black" : "white" }
-        MouseArea { anchors.fill:parent; enabled:root.captionAvailable; Accessible.name:qsTr("Captions"); onClicked:{
+        Label { anchors.centerIn:parent; text:"CC"; font.pixelSize:Theme.fontSizeSmall * app.textScale; font.weight:Font.DemiBold; color:root.currentCaptionLang ? Theme.darkPrimaryColor : root.mediaInk }
+        BackgroundItem { anchors.fill:parent; enabled:root.captionAvailable; Accessible.name:qsTr("Captions"); onClicked:{
             if(root.currentCaptionLang)root.captionChosen(null)
             else { root.playbackMenuOpen=true; root.playbackSection="captions" }
             root.interacted()
@@ -163,7 +172,7 @@ Item {
             anchors.fill: parent
             gradient: Gradient {
                 GradientStop { position: 0.0; color: "transparent" }
-                GradientStop { position: 1.0; color: "#B0000000" }
+                GradientStop { position: 1.0; color: Theme.rgba(Theme.darkPrimaryColor,0.88) }
             }
         }
 
@@ -176,7 +185,7 @@ Item {
             }
             text: root.fmt(root.positionMs) + " / " + root.fmt(root.durationMs)
             font.pixelSize: Theme.fontSizeExtraSmall * app.textScale
-            color: "white"
+            color: root.mediaInk
         }
 
         Label {
@@ -190,8 +199,8 @@ Item {
             text: root.currentChapter
             truncationMode: TruncationMode.Fade
             horizontalAlignment: Text.AlignHCenter
-            font.pixelSize: Math.round(Theme.fontSizeExtraSmall * 0.85)
-            color: "#99FFFFFF"
+            font.pixelSize: Math.round(Theme.fontSizeExtraSmall * app.textScale * 0.85)
+            color: root.mediaMuted
         }
 
         // Fullscreen toggle: drawn corner brackets (outward = enter, inward = exit), so no
@@ -205,14 +214,15 @@ Item {
                 top: parent.top; topMargin: Theme.paddingSmall / 2
             }
             TubeNavIcon {
+            highlightColor: root.mediaAccent
                 anchors.centerIn: parent
                 width: parent.width * 0.72
-                ink: "white"
+                ink: root.mediaInk
                 kind: root.fullscreen ? "minimise" : "fullscreen"
             }
             // Grow the tap target up and to the sides, but NOT down — the seek slider sits just
             // below, and a hit area that reached into it would steal taps meant for the scrubber.
-            MouseArea {
+            BackgroundItem {
                 anchors.fill: parent
                 anchors.topMargin: -Theme.paddingMedium
                 anchors.leftMargin: -Theme.paddingMedium
@@ -242,7 +252,7 @@ Item {
                 width: 2
                 height: Theme.paddingSmall
                 radius: 1
-                color: "#CCFFFFFF"
+                color: root.mediaInk
                 x: Theme.horizontalPageMargin - width / 2
                    + (modelData.start * 1000 / root.durationMs)
                      * (bar.width - 2 * Theme.horizontalPageMargin)
@@ -271,7 +281,7 @@ Item {
             anchors.fill: parent
             onClicked: { root.playbackMenuOpen = false; root.interacted() }
         }
-        Rectangle { anchors.fill: parent; color: "#40000000" }
+        Rectangle { anchors.fill: parent; color: Theme.rgba(Theme.darkPrimaryColor,0.35) }
 
         Rectangle {
             id: playbackPanel
@@ -280,7 +290,7 @@ Item {
             anchors { right: parent.right; rightMargin: Theme.horizontalPageMargin }
             y: gearButton.y + gearButton.height + Theme.paddingSmall
             radius: Theme.paddingSmall
-            color: "#E6000000"
+            color: Theme.rgba(Theme.darkPrimaryColor,0.96)
             width: Math.min(root.width - 2 * Theme.horizontalPageMargin, root.width * 0.52)
             // Main list sizes to content; a drill-in list fills the room below the gear so a long
             // resolution/speed list scrolls inside the panel (in portrait the video is a strip).
@@ -303,11 +313,11 @@ Item {
                 Rectangle {                              // Subtitles row
                     visible: root.captionAvailable
                     width: mainCol.width; height: Theme.itemSizeExtraSmall
-                    color: cRow.pressed ? "#33FFFFFF" : "transparent"
+                    color: cRow.highlighted ? Theme.rgba(Theme.lightPrimaryColor,0.20) : "transparent"
                     Label {
                         anchors { left: parent.left; leftMargin: Theme.horizontalPageMargin
                                   verticalCenter: parent.verticalCenter }
-                        text: qsTr("Subtitles"); font.pixelSize: Theme.fontSizeSmall * app.textScale; color: "white"
+                        text: qsTr("Subtitles"); font.pixelSize: Theme.fontSizeSmall * app.textScale; color: root.mediaInk
                     }
                     Label {
                         anchors { right: cChev.left; rightMargin: Theme.paddingSmall
@@ -316,23 +326,23 @@ Item {
                         text: root.currentCaptionLang.length > 0
                               ? root.currentCaptionLang.split("-")[0].toUpperCase() : qsTr("Off")
                         font.pixelSize: Theme.fontSizeSmall * app.textScale
-                        color: root.currentCaptionLang.length > 0 ? Theme.highlightColor : "#99FFFFFF"
+                        color: root.currentCaptionLang.length > 0 ? root.mediaAccent : root.mediaMuted
                     }
                     Label { id: cChev
                         anchors { right: parent.right; rightMargin: Theme.horizontalPageMargin
                                   verticalCenter: parent.verticalCenter }
-                        text: "›"; font.pixelSize: Theme.fontSizeLarge * app.textScale; color: "#99FFFFFF" }
-                    MouseArea { id: cRow; anchors.fill: parent
+                        text: "›"; font.pixelSize: Theme.fontSizeLarge * app.textScale; color: root.mediaMuted }
+                    BackgroundItem { id: cRow; anchors.fill: parent
                         onClicked: { root.playbackSection = "captions"; root.interacted() } }
                 }
                 Rectangle {                              // Audio row (dubbed videos only)
                     visible: root.audioAvailable
                     width: mainCol.width; height: Theme.itemSizeExtraSmall
-                    color: aRow.pressed ? "#33FFFFFF" : "transparent"
+                    color: aRow.highlighted ? Theme.rgba(Theme.lightPrimaryColor,0.20) : "transparent"
                     Label {
                         anchors { left: parent.left; leftMargin: Theme.horizontalPageMargin
                                   verticalCenter: parent.verticalCenter }
-                        text: qsTr("Audio"); font.pixelSize: Theme.fontSizeSmall * app.textScale; color: "white"
+                        text: qsTr("Audio"); font.pixelSize: Theme.fontSizeSmall * app.textScale; color: root.mediaInk
                     }
                     Label {
                         anchors { right: aChev.left; rightMargin: Theme.paddingSmall
@@ -340,57 +350,57 @@ Item {
                                   left: parent.left; leftMargin: root.width * 0.28 }
                         text: root.currentAudioName()
                         truncationMode: TruncationMode.Fade; horizontalAlignment: Text.AlignRight
-                        font.pixelSize: Theme.fontSizeSmall * app.textScale; color: Theme.highlightColor
+                        font.pixelSize: Theme.fontSizeSmall * app.textScale; color: root.mediaAccent
                     }
                     Label { id: aChev
                         anchors { right: parent.right; rightMargin: Theme.horizontalPageMargin
                                   verticalCenter: parent.verticalCenter }
-                        text: "›"; font.pixelSize: Theme.fontSizeLarge * app.textScale; color: "#99FFFFFF" }
-                    MouseArea { id: aRow; anchors.fill: parent
+                        text: "›"; font.pixelSize: Theme.fontSizeLarge * app.textScale; color: root.mediaMuted }
+                    BackgroundItem { id: aRow; anchors.fill: parent
                         onClicked: { root.playbackSection = "audio"; root.interacted() } }
                 }
                 Rectangle {                              // Quality row
                     visible: root.qualityEnabled && root.qualities.length > 0
                     width: mainCol.width; height: Theme.itemSizeExtraSmall
-                    color: qRow.pressed ? "#33FFFFFF" : "transparent"
+                    color: qRow.highlighted ? Theme.rgba(Theme.lightPrimaryColor,0.20) : "transparent"
                     Label {
                         anchors { left: parent.left; leftMargin: Theme.horizontalPageMargin
                                   verticalCenter: parent.verticalCenter }
-                        text: qsTr("Quality"); font.pixelSize: Theme.fontSizeSmall * app.textScale; color: "white"
+                        text: qsTr("Quality"); font.pixelSize: Theme.fontSizeSmall * app.textScale; color: root.mediaInk
                     }
                     Label {
                         anchors { right: qChev.left; rightMargin: Theme.paddingSmall
                                   verticalCenter: parent.verticalCenter }
                         text: root.currentQuality.length > 0 ? root.currentQuality : qsTr("Auto")
-                        font.pixelSize: Theme.fontSizeSmall * app.textScale; color: Theme.highlightColor
+                        font.pixelSize: Theme.fontSizeSmall * app.textScale; color: root.mediaAccent
                     }
                     Label { id: qChev
                         anchors { right: parent.right; rightMargin: Theme.horizontalPageMargin
                                   verticalCenter: parent.verticalCenter }
-                        text: "›"; font.pixelSize: Theme.fontSizeLarge * app.textScale; color: "#99FFFFFF" }
-                    MouseArea { id: qRow; anchors.fill: parent
+                        text: "›"; font.pixelSize: Theme.fontSizeLarge * app.textScale; color: root.mediaMuted }
+                    BackgroundItem { id: qRow; anchors.fill: parent
                         onClicked: { root.playbackSection = "quality"; root.interacted() } }
                 }
                 Rectangle {                              // Speed row
                     visible: root.speedEnabled
                     width: mainCol.width; height: Theme.itemSizeExtraSmall
-                    color: sRow.pressed ? "#33FFFFFF" : "transparent"
+                    color: sRow.highlighted ? Theme.rgba(Theme.lightPrimaryColor,0.20) : "transparent"
                     Label {
                         anchors { left: parent.left; leftMargin: Theme.horizontalPageMargin
                                   verticalCenter: parent.verticalCenter }
-                        text: qsTr("Speed"); font.pixelSize: Theme.fontSizeSmall * app.textScale; color: "white"
+                        text: qsTr("Speed"); font.pixelSize: Theme.fontSizeSmall * app.textScale; color: root.mediaInk
                     }
                     Label {
                         anchors { right: sChev.left; rightMargin: Theme.paddingSmall
                                   verticalCenter: parent.verticalCenter }
                         text: root.fmtRate(root.playbackRate)
-                        font.pixelSize: Theme.fontSizeSmall * app.textScale; color: Theme.highlightColor
+                        font.pixelSize: Theme.fontSizeSmall * app.textScale; color: root.mediaAccent
                     }
                     Label { id: sChev
                         anchors { right: parent.right; rightMargin: Theme.horizontalPageMargin
                                   verticalCenter: parent.verticalCenter }
-                        text: "›"; font.pixelSize: Theme.fontSizeLarge * app.textScale; color: "#99FFFFFF" }
-                    MouseArea { id: sRow; anchors.fill: parent
+                        text: "›"; font.pixelSize: Theme.fontSizeLarge * app.textScale; color: root.mediaMuted }
+                    BackgroundItem { id: sRow; anchors.fill: parent
                         onClicked: { root.playbackSection = "speed"; root.interacted() } }
                 }
                 }
@@ -405,13 +415,13 @@ Item {
                     id: qBack
                     anchors { left: parent.left; right: parent.right; top: parent.top }
                     height: Theme.itemSizeExtraSmall
-                    color: qBackArea.pressed ? "#33FFFFFF" : "transparent"
+                    color: qBackArea.highlighted ? Theme.rgba(Theme.lightPrimaryColor,0.20) : "transparent"
                     Label {
                         anchors { left: parent.left; leftMargin: Theme.paddingMedium
                                   verticalCenter: parent.verticalCenter }
-                        text: qsTr("‹  Quality"); font.pixelSize: Theme.fontSizeSmall * app.textScale; color: "white"
+                        text: qsTr("‹  Quality"); font.pixelSize: Theme.fontSizeSmall * app.textScale; color: root.mediaInk
                     }
-                    MouseArea { id: qBackArea; anchors.fill: parent
+                    BackgroundItem { id: qBackArea; anchors.fill: parent
                         onClicked: { root.playbackSection = ""; root.interacted() } }
                 }
                 SilicaFlickable {
@@ -426,7 +436,7 @@ Item {
                             model: root.qualities
                             delegate: Rectangle {
                                 width: qCol.width; height: Theme.itemSizeExtraSmall
-                                color: qItemArea.pressed ? "#33FFFFFF" : "transparent"
+                                color: qItemArea.highlighted ? Theme.rgba(Theme.lightPrimaryColor,0.20) : "transparent"
                                 Label {
                                     anchors { left: parent.left; leftMargin: Theme.horizontalPageMargin
                                               verticalCenter: parent.verticalCenter }
@@ -434,9 +444,9 @@ Item {
                                     font.pixelSize: Theme.fontSizeSmall * app.textScale
                                     font.bold: modelData.label === root.currentQuality
                                     color: modelData.label === root.currentQuality
-                                           ? Theme.highlightColor : "white"
+                                           ? root.mediaAccent : root.mediaInk
                                 }
-                                MouseArea { id: qItemArea; anchors.fill: parent
+                                BackgroundItem { id: qItemArea; anchors.fill: parent
                                     onClicked: { root.playbackMenuOpen = false
                                                  root.qualitySelected(modelData); root.interacted() } }
                             }
@@ -454,13 +464,13 @@ Item {
                     id: aBack
                     anchors { left: parent.left; right: parent.right; top: parent.top }
                     height: Theme.itemSizeExtraSmall
-                    color: aBackArea.pressed ? "#33FFFFFF" : "transparent"
+                    color: aBackArea.highlighted ? Theme.rgba(Theme.lightPrimaryColor,0.20) : "transparent"
                     Label {
                         anchors { left: parent.left; leftMargin: Theme.paddingMedium
                                   verticalCenter: parent.verticalCenter }
-                        text: qsTr("‹  Audio"); font.pixelSize: Theme.fontSizeSmall * app.textScale; color: "white"
+                        text: qsTr("‹  Audio"); font.pixelSize: Theme.fontSizeSmall * app.textScale; color: root.mediaInk
                     }
-                    MouseArea { id: aBackArea; anchors.fill: parent
+                    BackgroundItem { id: aBackArea; anchors.fill: parent
                         onClicked: { root.playbackSection = ""; root.interacted() } }
                 }
                 SilicaFlickable {
@@ -475,7 +485,7 @@ Item {
                             model: root.audioTracks
                             delegate: Rectangle {
                                 width: aCol.width; height: Theme.itemSizeExtraSmall
-                                color: aItemArea.pressed ? "#33FFFFFF" : "transparent"
+                                color: aItemArea.highlighted ? Theme.rgba(Theme.lightPrimaryColor,0.20) : "transparent"
                                 Label {
                                     anchors { left: parent.left; leftMargin: Theme.horizontalPageMargin
                                               right: parent.right; rightMargin: Theme.horizontalPageMargin
@@ -485,9 +495,9 @@ Item {
                                     font.pixelSize: Theme.fontSizeSmall * app.textScale
                                     font.bold: modelData.itag === root.currentAudioItag
                                     color: modelData.itag === root.currentAudioItag
-                                           ? Theme.highlightColor : "white"
+                                           ? root.mediaAccent : root.mediaInk
                                 }
-                                MouseArea { id: aItemArea; anchors.fill: parent
+                                BackgroundItem { id: aItemArea; anchors.fill: parent
                                     onClicked: { root.playbackMenuOpen = false
                                                  root.audioSelected(modelData); root.interacted() } }
                             }
@@ -505,13 +515,13 @@ Item {
                     id: sBack
                     anchors { left: parent.left; right: parent.right; top: parent.top }
                     height: Theme.itemSizeExtraSmall
-                    color: sBackArea.pressed ? "#33FFFFFF" : "transparent"
+                    color: sBackArea.highlighted ? Theme.rgba(Theme.lightPrimaryColor,0.20) : "transparent"
                     Label {
                         anchors { left: parent.left; leftMargin: Theme.paddingMedium
                                   verticalCenter: parent.verticalCenter }
-                        text: qsTr("‹  Speed"); font.pixelSize: Theme.fontSizeSmall * app.textScale; color: "white"
+                        text: qsTr("‹  Speed"); font.pixelSize: Theme.fontSizeSmall * app.textScale; color: root.mediaInk
                     }
-                    MouseArea { id: sBackArea; anchors.fill: parent
+                    BackgroundItem { id: sBackArea; anchors.fill: parent
                         onClicked: { root.playbackSection = ""; root.interacted() } }
                 }
                 SilicaFlickable {
@@ -526,7 +536,7 @@ Item {
                             model: root.speeds
                             delegate: Rectangle {
                                 width: sCol.width; height: Theme.itemSizeExtraSmall
-                                color: sItemArea.pressed ? "#33FFFFFF" : "transparent"
+                                color: sItemArea.highlighted ? Theme.rgba(Theme.lightPrimaryColor,0.20) : "transparent"
                                 Label {
                                     anchors { left: parent.left; leftMargin: Theme.horizontalPageMargin
                                               verticalCenter: parent.verticalCenter }
@@ -534,9 +544,9 @@ Item {
                                     font.pixelSize: Theme.fontSizeSmall * app.textScale
                                     font.bold: modelData === root.playbackRate
                                     color: modelData === root.playbackRate
-                                           ? Theme.highlightColor : "white"
+                                           ? root.mediaAccent : root.mediaInk
                                 }
-                                MouseArea { id: sItemArea; anchors.fill: parent
+                                BackgroundItem { id: sItemArea; anchors.fill: parent
                                     onClicked: { root.playbackMenuOpen = false
                                                  root.speedSelected(modelData); root.interacted() } }
                             }
@@ -554,13 +564,13 @@ Item {
                     id: capBack
                     anchors { left: parent.left; right: parent.right; top: parent.top }
                     height: Theme.itemSizeExtraSmall
-                    color: capBackArea.pressed ? "#33FFFFFF" : "transparent"
+                    color: capBackArea.highlighted ? Theme.rgba(Theme.lightPrimaryColor,0.20) : "transparent"
                     Label {
                         anchors { left: parent.left; leftMargin: Theme.paddingMedium
                                   verticalCenter: parent.verticalCenter }
-                        text: qsTr("‹  Subtitles"); font.pixelSize: Theme.fontSizeSmall * app.textScale; color: "white"
+                        text: qsTr("‹  Subtitles"); font.pixelSize: Theme.fontSizeSmall * app.textScale; color: root.mediaInk
                     }
-                    MouseArea { id: capBackArea; anchors.fill: parent
+                    BackgroundItem { id: capBackArea; anchors.fill: parent
                         onClicked: { root.playbackSection = ""; root.interacted() } }
                 }
                 SilicaFlickable {
@@ -573,15 +583,15 @@ Item {
                         width: parent.width
                         Rectangle {                          // Off
                             width: capCol.width; height: Theme.itemSizeExtraSmall
-                            color: capOffArea.pressed ? "#33FFFFFF" : "transparent"
+                            color: capOffArea.highlighted ? Theme.rgba(Theme.lightPrimaryColor,0.20) : "transparent"
                             Label {
                                 anchors { left: parent.left; leftMargin: Theme.horizontalPageMargin
                                           verticalCenter: parent.verticalCenter }
                                 text: qsTr("Off"); font.pixelSize: Theme.fontSizeSmall * app.textScale
                                 font.bold: root.currentCaptionLang === ""
-                                color: root.currentCaptionLang === "" ? Theme.highlightColor : "white"
+                                color: root.currentCaptionLang === "" ? root.mediaAccent : root.mediaInk
                             }
-                            MouseArea { id: capOffArea; anchors.fill: parent
+                            BackgroundItem { id: capOffArea; anchors.fill: parent
                                 onClicked: { root.playbackMenuOpen = false
                                              root.captionChosen(null); root.interacted() } }
                         }
@@ -589,7 +599,7 @@ Item {
                             model: root.captionTracks
                             delegate: Rectangle {
                                 width: capCol.width; height: Theme.itemSizeExtraSmall
-                                color: capTrackArea.pressed ? "#33FFFFFF" : "transparent"
+                                color: capTrackArea.highlighted ? Theme.rgba(Theme.lightPrimaryColor,0.20) : "transparent"
                                 Label {
                                     anchors { left: parent.left; leftMargin: Theme.horizontalPageMargin
                                               right: parent.right; rightMargin: Theme.paddingMedium
@@ -601,9 +611,9 @@ Item {
                                     font.pixelSize: Theme.fontSizeSmall * app.textScale
                                     font.bold: modelData.lang === root.currentCaptionLang
                                     color: modelData.lang === root.currentCaptionLang
-                                           ? Theme.highlightColor : "white"
+                                           ? root.mediaAccent : root.mediaInk
                                 }
-                                MouseArea { id: capTrackArea; anchors.fill: parent
+                                BackgroundItem { id: capTrackArea; anchors.fill: parent
                                     onClicked: { root.playbackMenuOpen = false
                                                  root.captionChosen(modelData); root.interacted() } }
                             }
@@ -611,19 +621,19 @@ Item {
                         Rectangle {                          // Translate… drill-in
                             visible: root.captionTranslations.length > 0
                             width: capCol.width; height: Theme.itemSizeExtraSmall
-                            color: capTrArea.pressed ? "#33FFFFFF" : "transparent"
+                            color: capTrArea.highlighted ? Theme.rgba(Theme.lightPrimaryColor,0.20) : "transparent"
                             Rectangle { anchors { left: parent.left; right: parent.right; top: parent.top }
-                                        height: 1; color: "#22FFFFFF" }
+                                        height: 1; color: Theme.rgba(Theme.lightPrimaryColor,0.13) }
                             Label {
                                 anchors { left: parent.left; leftMargin: Theme.horizontalPageMargin
                                           verticalCenter: parent.verticalCenter }
-                                text: qsTr("Translate…"); font.pixelSize: Theme.fontSizeSmall * app.textScale; color: "white"
+                                text: qsTr("Translate…"); font.pixelSize: Theme.fontSizeSmall * app.textScale; color: root.mediaInk
                             }
                             Label {
                                 anchors { right: parent.right; rightMargin: Theme.horizontalPageMargin
                                           verticalCenter: parent.verticalCenter }
-                                text: "›"; font.pixelSize: Theme.fontSizeLarge * app.textScale; color: "#99FFFFFF" }
-                            MouseArea { id: capTrArea; anchors.fill: parent
+                                text: "›"; font.pixelSize: Theme.fontSizeLarge * app.textScale; color: root.mediaMuted }
+                            BackgroundItem { id: capTrArea; anchors.fill: parent
                                 onClicked: { root.playbackSection = "translate"; root.interacted() } }
                         }
                     }
@@ -639,13 +649,13 @@ Item {
                     id: trBack
                     anchors { left: parent.left; right: parent.right; top: parent.top }
                     height: Theme.itemSizeExtraSmall
-                    color: trBackArea.pressed ? "#33FFFFFF" : "transparent"
+                    color: trBackArea.highlighted ? Theme.rgba(Theme.lightPrimaryColor,0.20) : "transparent"
                     Label {
                         anchors { left: parent.left; leftMargin: Theme.paddingMedium
                                   verticalCenter: parent.verticalCenter }
-                        text: qsTr("‹  Translate to"); font.pixelSize: Theme.fontSizeSmall * app.textScale; color: "white"
+                        text: qsTr("‹  Translate to"); font.pixelSize: Theme.fontSizeSmall * app.textScale; color: root.mediaInk
                     }
-                    MouseArea { id: trBackArea; anchors.fill: parent
+                    BackgroundItem { id: trBackArea; anchors.fill: parent
                         onClicked: { root.playbackSection = "captions"; root.interacted() } }
                 }
                 SearchField {
@@ -666,7 +676,7 @@ Item {
                             model: root.filteredTranslations()
                             delegate: Rectangle {
                                 width: trCol.width; height: Theme.itemSizeExtraSmall
-                                color: trItemArea.pressed ? "#33FFFFFF" : "transparent"
+                                color: trItemArea.highlighted ? Theme.rgba(Theme.lightPrimaryColor,0.20) : "transparent"
                                 Label {
                                     anchors { left: parent.left; leftMargin: Theme.horizontalPageMargin
                                               right: parent.right; rightMargin: Theme.paddingMedium
@@ -676,9 +686,9 @@ Item {
                                     font.pixelSize: Theme.fontSizeSmall * app.textScale
                                     font.bold: modelData.lang === root.currentCaptionLang
                                     color: modelData.lang === root.currentCaptionLang
-                                           ? Theme.highlightColor : "white"
+                                           ? root.mediaAccent : root.mediaInk
                                 }
-                                MouseArea { id: trItemArea; anchors.fill: parent
+                                BackgroundItem { id: trItemArea; anchors.fill: parent
                                     onClicked: { root.playbackMenuOpen = false
                                                  root.captionChosen(modelData); root.interacted() } }
                             }

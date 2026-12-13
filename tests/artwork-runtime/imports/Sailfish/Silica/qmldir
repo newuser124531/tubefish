@@ -2,5 +2,6 @@ module Sailfish.Silica
 singleton Theme 1.0 Theme.qml
 BackgroundItem 1.0 BackgroundItem.qml
 Label 1.0 Label.qml
+Icon 1.0 Icon.qml
 BusyIndicator 1.0 BusyIndicator.qml
 singleton BusyIndicatorSize 1.0 BusyIndicatorSize.qml

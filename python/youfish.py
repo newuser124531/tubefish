@@ -4963,7 +4963,7 @@ def _subs_path():
 # --------------------------------------------------------------------------- #
 # Settings (a small JSON file the app owns) + Shorts filtering.
 # --------------------------------------------------------------------------- #
-_SETTINGS_DEFAULTS = {"ui_canvas": "editorial", "ui_density": "balanced", "ui_text": "medium", "ui_icons": "medium",
+_SETTINGS_DEFAULTS = {"ui_canvas": "ambience", "ui_density": "balanced", "ui_text": "medium", "ui_icons": "medium",
                       "web_block_third_party": True, "web_tracking_protection": True, "web_do_not_track": True,
                       "default_search_source": "youtube", "double_tap_seek": True, "queue_autoplay": True,
                       "hide_shorts": True, "sponsorblock": False,

@@ -58,8 +58,8 @@ Item {
                 y: (heading.height-height)/2
                 width: Math.max(0, heading.width-x-(body.stacked ? Theme.horizontalPageMargin : actions.width+2*app.uiPaddingSmall))
                 spacing: app.uiPaddingSmall/3
-                Label { width: parent.width; text: header.selecting ? qsTr("%1 selected").arg(header.selection.count) : header.title; font.pixelSize: Theme.fontSizeMedium*app.textScale; color: app.textInk; font.weight: Font.DemiBold; elide: Text.ElideRight; textFormat: Text.PlainText }
-                Label { width: parent.width; visible: !header.selecting && header.description.length > 0; text: header.description; font.pixelSize: Theme.fontSizeExtraSmall*app.textScale; color: app.textMuted; elide: Text.ElideRight; textFormat: Text.PlainText }
+                Label { width: parent.width; text: header.selecting ? qsTr("%1 selected").arg(header.selection.count) : header.title; font.pixelSize: Theme.fontSizeMedium*app.textScale; color: Theme.highlightColor; font.weight: Font.DemiBold; elide: Text.ElideRight; textFormat: Text.PlainText }
+                Label { width: parent.width; visible: !header.selecting && header.description.length > 0; text: header.description; font.pixelSize: Theme.fontSizeExtraSmall*app.textScale; color: Theme.secondaryHighlightColor; elide: Text.ElideRight; textFormat: Text.PlainText }
             }
         }
         Row {

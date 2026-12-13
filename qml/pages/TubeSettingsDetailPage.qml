@@ -187,13 +187,13 @@ TubePage {
                     radius:Theme.paddingMedium; color:app.surface(false)
                     Column {
                         id:preview; x:Theme.paddingMedium; width:parent.width-2*x; y:Theme.paddingMedium; spacing:Theme.paddingSmall
-                        TubeVideoMetadata { width:parent.width; headline:qsTr("Your ambience"); byline:qsTr("Editorial preview"); details:qsTr("Titles, metadata and controls") }
+                        TubeVideoMetadata { width:parent.width; headline:qsTr("Your ambience"); byline:app.editorial ? qsTr("Plain surface preview") : qsTr("Ambience preview"); details:qsTr("Titles, metadata and controls") }
                         Label { width:parent.width; wrapMode:Text.Wrap; color:app.textMuted; font.pixelSize:Theme.fontSizeExtraSmall*app.textScale; text:qsTr("Density %1% · Text %2% · Icons %3%").arg(Math.round(app.densityScale*100)).arg(Math.round(app.textScale*100)).arg(Math.round(app.iconScale*100)) }
                         Row { spacing:Theme.paddingSmall; TubeButton { glyph:"play"; text:qsTr("Play"); compact:true; emphasized:true; enabled:false } TubeIconAction { glyph:"save"; showLabel:false; enabled:false } }
                     }
                 }
                 Repeater {
-                    model:[{title:qsTr("Surface"),key:"ui_canvas",values:["editorial","ambience"],labels:[qsTr("Editorial"),qsTr("Wallpaper")]},
+                    model:[{title:qsTr("Surface"),key:"ui_canvas",values:["ambience","editorial"],labels:[qsTr("Wallpaper"),qsTr("Plain")]},
                            {title:qsTr("Density"),key:"ui_density",values:["compact","balanced","comfortable"],labels:[qsTr("Compact"),qsTr("Balanced"),qsTr("Comfortable")]},
                            {title:qsTr("Text size"),key:"ui_text",values:["small","medium","large"],labels:[qsTr("Small"),qsTr("Medium"),qsTr("Large")]},
                            {title:qsTr("Icon size"),key:"ui_icons",values:["small","medium","large"],labels:[qsTr("Small"),qsTr("Medium"),qsTr("Large")]}]

@@ -18,6 +18,10 @@ QtObject {
     readonly property string fontFamily: "Sans Serif"
     readonly property color highlightColor: "#71b7dd"
     readonly property color secondaryColor: "#999999"
+    readonly property color secondaryHighlightColor: "#99ccdd"
+    readonly property color lightPrimaryColor: "white"
+    readonly property color lightSecondaryColor: "#cccccc"
+    readonly property color darkPrimaryColor: "#151515"
     readonly property color overlayBackgroundColor: "#202124"
     readonly property color primaryColor: "white"
     function rgba(value, opacity) { return Qt.rgba(value.r, value.g, value.b, opacity) }

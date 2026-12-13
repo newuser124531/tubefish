@@ -18,7 +18,7 @@ Item {
     readonly property real uiPaddingSmall: Theme.paddingSmall*densityScale
     readonly property real uiPaddingMedium: Theme.paddingMedium*densityScale
     readonly property real uiPaddingLarge: Theme.paddingLarge*densityScale
-    readonly property real minimumTouchSize: Theme.itemSizeSmall*0.78
+    readonly property real minimumTouchSize: Theme.itemSizeSmall
     readonly property real smallRowHeight: Math.max(minimumTouchSize,Theme.itemSizeSmall*densityScale)
     readonly property real iconActionSize: Math.max(smallRowHeight,Theme.iconSizeSmall*iconScale+2*uiPaddingSmall)
     property real topSafeInset: 0
@@ -64,6 +64,20 @@ Item {
             app.densitySetting="comfortable";wait(1)
             verify(button.height>compactButton*1.5)
             verify(nav.height>compactNav*1.2)
+        }
+
+        function test_compact_controls_keep_native_touch_height_and_accent() {
+            app.densitySetting="compact";app.iconSetting="small";app.textSetting="small"
+            var button=createTemporaryObject(buttonComponent,app)
+            var icon=createTemporaryObject(iconComponent,app)
+            var glyph=findChild(icon,"actionGlyph")
+            verify(button.height>=Theme.itemSizeSmall)
+            verify(icon.height>=Theme.itemSizeSmall)
+            icon.selected=true;wait(1)
+            compare(glyph.color,Theme.highlightColor)
+            icon.selected=false;wait(1)
+            compare(glyph.color,app.textInk)
+            verify(glyph.source.toString().indexOf("image://theme/icon-m-setting")===0)
         }
 
         function test_notch_padding_and_large_controls_fit() {
