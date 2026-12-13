@@ -140,7 +140,7 @@ def main():
         spec.write_text("\n".join([
             "Name: harbour-tubefish", "Version: "+version, "Release: "+release,
             "Summary: TubeFish held UI and playback test build", "License: GPLv3 and CC-BY-3.0",
-            "URL: https://github.com/newuser124531/tubefish", "BuildArch: aarch64",
+            "URL: https://github.com/newuser124531/tubefish",
             "Packager: newuser124531", "AutoReqProv: no",
             "%global debug_package %{nil}", "%global __os_install_post %{nil}",
             "%global _build_id_links none", "%global _buildhost localhost",
@@ -163,6 +163,10 @@ def main():
         if len(packages) != 1:
             raise ValueError("Expected exactly one trial RPM")
         package = output/packages[0].name
+        metadata = subprocess.check_output(["rpm", "--define", "_dbpath "+str(work/"rpmdb"),
+            "-qp", "--queryformat", "%{NAME}|%{VERSION}|%{RELEASE}|%{ARCH}", str(packages[0])]).decode()
+        if metadata != "harbour-tubefish|"+version+"|"+release+"|aarch64":
+            raise ValueError("Unexpected trial package identity or architecture: "+metadata)
         shutil.copyfile(packages[0], package)
         audit = work/"audit"
         extract(package, audit)
