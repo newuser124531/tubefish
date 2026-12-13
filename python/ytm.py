@@ -1,3 +1,4 @@
+# Modified for TubeFish on 2026-12-13; derived from FinTube 1.5.3: python/ytm.py.
 """YouTube account sessions and account-scoped InnerTube requests.
 
 Accepts authentication data from TubeFish's isolated browser or an explicit import;

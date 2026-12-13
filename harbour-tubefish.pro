@@ -1,3 +1,4 @@
+# Modified for TubeFish on 2026-12-13; derived from FinTube 1.5.3: harbour-fintube.pro.
 # TubeFish application, native platform integrations and installed runtime assets.
 
 TARGET = harbour-tubefish
@@ -128,7 +129,7 @@ python.files = python/youfish.py python/innertube.py python/ytm.py python/tubefi
 python.path = /usr/share/$${TARGET}/python
 INSTALLS += python
 
-# Launcher icon (rasterised from S3.svg) at the four Sailfish densities.
+# Launcher icon (rasterised from icons/tubefish.svg) at the four Sailfish densities.
 icon86.files  = icons/86x86/$${TARGET}.png
 icon86.path   = /usr/share/icons/hicolor/86x86/apps
 icon108.files = icons/108x108/$${TARGET}.png

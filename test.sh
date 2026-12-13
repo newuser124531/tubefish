@@ -1,4 +1,5 @@
 #!/bin/sh
+# Modified for TubeFish on 2026-12-13; derived from FinTube 1.5.3: test.sh.
 # Run source-only offline regressions; native rendering is a separate CI step.
 cd "$(dirname "$0")" || exit 1
 log=$(mktemp) || exit 1

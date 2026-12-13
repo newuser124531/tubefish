@@ -1,5 +1,13 @@
 # Device validation record
 
+## TubeFish 0.5.6 candidate
+
+On 13 December 2026 the user reported “Works great” after installing the
+0.5.6-0.1.test1 aarch64 candidate. This confirms device use of the revised
+playback, theme and icon build. The exact OS build and individual checklist
+results were not supplied. Version 0.5.6-1 promotes those runtime changes with
+licensing/provenance corrections; it retains the same verified native executable.
+
 ## TubeFish 0.5.5
 
 The user confirmed testing version 0.5.5 on 13 December 2026. The phone was previously identified as a Jolla Phone (2026). The confirmation did not specify the exact Sailfish OS build or enumerate individual test cases; it is not a completed feature-by-feature qualification matrix.

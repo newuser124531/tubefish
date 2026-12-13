@@ -1,4 +1,5 @@
 <?xml version="1.0" encoding="utf-8"?>
+<!-- Modified for TubeFish on 2026-12-13; derived from FinTube 1.5.3: translations/harbour-fintube-it.ts. -->
 <!DOCTYPE TS>
 <TS version="2.1" language="it_IT">
 <context>

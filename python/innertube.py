@@ -1,3 +1,4 @@
+# Modified for TubeFish on 2026-12-13; derived from FinTube 1.5.3: python/innertube.py.
 """Hand-rolled InnerTube client — the NewPipe-style fast path in front of yt-dlp.
 
 Why this exists: every channel listing, feed classification and resolve used to go through yt-dlp,

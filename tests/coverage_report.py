@@ -1,4 +1,5 @@
 #!/usr/bin/env python3
+# Modified for TubeFish on 2026-12-13; derived from FinTube 1.5.3: tests/coverage_report.py.
 """Which engine code do the tests actually run? Pure standard library (no coverage.py needed).
 
     python3 tests/coverage_report.py            # report: % of lines run per module, and every

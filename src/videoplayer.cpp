@@ -1,3 +1,4 @@
+/* Modified for TubeFish on 2026-12-13; derived from FinTube 1.5.3: src/videoplayer.cpp. */
 #include "videoplayer.h"
 #include "hwvideosink.h"
 

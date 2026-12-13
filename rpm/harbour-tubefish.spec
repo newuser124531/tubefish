@@ -1,8 +1,9 @@
+# Modified for TubeFish on 2026-12-13; derived from FinTube 1.5.3: rpm/harbour-fintube.spec.
 Name:       harbour-tubefish
 Summary:    An account-free video client for Sailfish OS
 Version:    0.5.6
-Release:    0.1.test1
-License:    GPLv3 and CC-BY-3.0
+Release:    1
+License:    GPLv3 and LGPLv2+ and CC-BY-3.0
 URL:        https://github.com/newuser124531/tubefish
 Source0:    %{name}-%{version}.tar.bz2
 
@@ -53,6 +54,11 @@ make %{?_smp_mflags}
 %qmake5_install
 install -Dm644 LICENSE %{buildroot}%{_datadir}/%{name}/LICENSE
 install -Dm644 NOTICE %{buildroot}%{_datadir}/%{name}/NOTICE
+install -Dm644 UPSTREAM.json %{buildroot}%{_datadir}/%{name}/UPSTREAM.json
+install -Dm644 provenance.json %{buildroot}%{_datadir}/%{name}/provenance.json
+install -Dm644 docs/LICENSING-AUDIT.md %{buildroot}%{_datadir}/%{name}/docs/LICENSING-AUDIT.md
+install -Dm644 licenses/LGPL-2.0-or-later.txt %{buildroot}%{_datadir}/%{name}/licenses/LGPL-2.0-or-later.txt
+install -Dm644 licenses/CC-BY-3.0.txt %{buildroot}%{_datadir}/%{name}/licenses/CC-BY-3.0.txt
 
 # Refresh native URL-handler registration after an install, upgrade or removal.
 %post
@@ -75,6 +81,11 @@ install -Dm644 NOTICE %{buildroot}%{_datadir}/%{name}/NOTICE
 %{_datadir}/icons/hicolor/172x172/apps/%{name}.png
 
 %changelog
+* Sun Dec 13 2026 newuser124531 <362872423+newuser124531@users.noreply.github.com> - 0.5.6-1
+- Fix shared-player ownership when returning from a second video.
+- Use ambience defaults, themed actions and native touch minimums.
+- Revise the Sailfish launcher icon and complete the pinned-source licence audit.
+
 * Sun Dec 13 2026 newuser124531 <362872423+newuser124531@users.noreply.github.com> - 0.5.5-1
 - Remove embedded development probes and obsolete publishing utilities.
 - Consolidate maintained tests, build instructions and application documentation.

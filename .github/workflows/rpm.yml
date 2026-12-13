@@ -27,6 +27,7 @@ jobs:
         run: |
           set -euo pipefail
           mkdir -p release
+          python3 tools/audit-provenance.py
           sh test.sh 2>&1 | tee release/offline-tests.log
 
       - name: Render artwork and adaptive controls with Qt Quick
@@ -97,6 +98,10 @@ jobs:
           grep -Fxq /usr/bin/harbour-tubefish release/RPM-FILES
           for path in /usr/share/harbour-tubefish/LICENSE \
             /usr/share/harbour-tubefish/NOTICE \
+            /usr/share/harbour-tubefish/UPSTREAM.json \
+            /usr/share/harbour-tubefish/provenance.json \
+            /usr/share/harbour-tubefish/licenses/LGPL-2.0-or-later.txt \
+            /usr/share/harbour-tubefish/licenses/CC-BY-3.0.txt \
             /usr/share/applications/harbour-tubefish-links.desktop \
             /usr/share/harbour-tubefish/tools/android-links.py \
             /etc/sailjail/permissions/harbour-tubefish.profile \

@@ -1,3 +1,4 @@
+# Modified for TubeFish on 2026-12-13; derived from FinTube 1.5.3: python/youfish.py.
 """TubeFish media engine.
 
 Coordinates provider discovery, stream resolution, local collections, downloads and

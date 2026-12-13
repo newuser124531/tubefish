@@ -1,4 +1,5 @@
 #!/usr/bin/env python3
+# Modified for TubeFish on 2026-12-13; derived from FinTube 1.5.3: python/test_youfish.py.
 """Offline regression tests for TubeFish's shared engine (youfish.py).
 
 Runs with NO device, network, yt-dlp, or PO-token server — resolve()'s externals are all mocked,

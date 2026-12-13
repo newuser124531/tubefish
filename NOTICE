@@ -26,3 +26,17 @@ Launcher background geometry: Jolla, Sailfish Apps icon library, CC BY 3.0
 https://sailfishos.org/design/icons/ . Adapted with an orange palette and the
 TubeFish play/fish foreground. Template geometry retains its CC BY 3.0 terms;
 the foreground uses the project's GPLv3 terms. See docs/BRANDING.md.
+
+Hardware renderer: src/hwvideosink.cpp and src/hwvideosink.h adapt RendererNemo,
+Copyright (C) 2014 Mohammed Sameer <msameer@foolab.org>, originally published
+under the GNU Library General Public License version 2 or any later version.
+Reference: https://github.com/r0kk3rz/gstdroid-player at
+5dc92a16134fab5035e020c5ca9cf6bb4671410e, src/renderernemo.cpp and .h.
+FinTube adapted it to flat video; TubeFish changes include the debug gate and
+restoration of the original notice. The complete library licence is in
+licenses/LGPL-2.0-or-later.txt. The full icon-template licence is in
+licenses/CC-BY-3.0.txt. Original notices and their terms remain applicable.
+
+The complete tracked-file inventory is provenance.json; the review scope and
+reproduction instructions are in docs/LICENSING-AUDIT.md. Screenshot thumbnails,
+recorded service responses and service marks retain any third-party rights.

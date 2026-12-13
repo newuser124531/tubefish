@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Build a held UI trial using the verified 0.5.5 ARM64 executable unchanged.
+"""Build a runtime-only RPM using the verified 0.5.5 ARM64 executable unchanged.
 
 Requires rpm, rpmbuild and zstd on the development host. This is a runtime
 asset rebuild, not a native compilation. The ordinary SDK workflow remains the
@@ -77,6 +77,7 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("base_rpm", type=Path)
     parser.add_argument("output", type=Path)
+    parser.add_argument("--stable", action="store_true", help="Allow the stable release specified in the source spec")
     args = parser.parse_args()
     base = args.base_rpm.resolve(strict=True)
     output = args.output.resolve()
@@ -84,15 +85,28 @@ def main():
     if digest(base) != BASE_SHA256:
         raise ValueError("The base RPM does not match the reviewed 0.5.5 package")
     if subprocess.check_output(["git", "-C", str(ROOT), "status", "--porcelain"]).strip():
-        raise ValueError("Commit the trial source before building")
-    if subprocess.check_output(["git", "-C", str(ROOT), "diff", BASE_COMMIT, "--", "src"]):
-        raise ValueError("Native sources changed: use the full SDK build")
+        raise ValueError("Commit the source before building")
+    subprocess.run(["python3", str(ROOT/"tools/audit-provenance.py")], check=True)
+    original_paths = subprocess.check_output(["git", "-C", str(ROOT), "ls-tree", "-r", "--name-only", BASE_COMMIT, "--", "src"]).decode().splitlines()
+    current_paths = subprocess.check_output(["git", "-C", str(ROOT), "ls-files", "src"]).decode().splitlines()
+    if original_paths != current_paths:
+        raise ValueError("Native file set changed: use the full SDK build")
+    for name in original_paths:
+        original = subprocess.check_output(["git", "-C", str(ROOT), "show", BASE_COMMIT+":"+name])
+        current = (ROOT/name).read_bytes()
+        if current == original:
+            continue
+        if not current.endswith(original):
+            raise ValueError("Native source changed: "+name)
+        prefix = current[:-len(original)]
+        if not re.fullmatch(rb"(?:/\*(?:[^*]|\*(?!/))*\*/\s*)+", prefix):
+            raise ValueError("Native source change is not leading licence comments: "+name)
     commit = subprocess.check_output(["git", "-C", str(ROOT), "rev-parse", "HEAD"]).decode().strip()
     source_spec = (ROOT/"rpm/harbour-tubefish.spec").read_text()
     version = re.search(r"^Version:\s+(\S+)", source_spec, re.M)[1]
     release = re.search(r"^Release:\s+(\S+)", source_spec, re.M)[1]
-    if "test" not in release:
-        raise ValueError("This builder only produces explicitly marked test RPMs")
+    if "test" not in release and not args.stable:
+        raise ValueError("Use --stable explicitly to build the stable source spec")
 
     with tempfile.TemporaryDirectory(prefix="tubefish-ui-trial-") as temporary:
         work = Path(temporary)
@@ -112,7 +126,17 @@ def main():
                     target.chmod(0o644)
         for name in ("LICENSE", "NOTICE"):
             shutil.copyfile(ROOT/name, app/name)
-        shutil.copyfile(ROOT/"docs/TEST-BUILD.md", app/"TEST-BUILD.md")
+        for directory in ("licenses",):
+            shutil.copytree(ROOT/directory, app/directory, dirs_exist_ok=True)
+        (app/"docs").mkdir(exist_ok=True)
+        shutil.copyfile(ROOT/"docs/LICENSING-AUDIT.md", app/"docs/LICENSING-AUDIT.md")
+        for name in ("UPSTREAM.json", "provenance.json"):
+            shutil.copyfile(ROOT/name, app/name)
+        for name in ("harbour-tubefish.desktop", "harbour-tubefish-links.desktop"):
+            shutil.copyfile(ROOT/name, stage/"usr/share/applications"/name)
+        for path in (ROOT/"packaging").glob("*.profile"):
+            shutil.copyfile(path, stage/"etc/sailjail/permissions"/path.name)
+        shutil.copyfile(ROOT/"tools/android-links.py", app/"tools/android-links.py")
         for size in (86, 108, 128, 172):
             shutil.copyfile(ROOT/f"icons/{size}x{size}/harbour-tubefish.png",
                             stage/f"usr/share/icons/hicolor/{size}x{size}/apps/harbour-tubefish.png")
@@ -136,16 +160,16 @@ def main():
         top = work/"rpmbuild"
         for directory in ("BUILD", "BUILDROOT", "RPMS", "SOURCES", "SPECS", "SRPMS", "tmp"):
             (top/directory).mkdir(parents=True)
-        spec = top/"SPECS/trial.spec"
+        spec = top/"SPECS/runtime.spec"
         spec.write_text("\n".join([
             "Name: harbour-tubefish", "Version: "+version, "Release: "+release,
-            "Summary: TubeFish held UI and playback test build", "License: GPLv3 and CC-BY-3.0",
+            "Summary: TubeFish native Sailfish OS video client", "License: GPLv3 and LGPLv2+ and CC-BY-3.0",
             "URL: https://github.com/newuser124531/tubefish",
             "Packager: newuser124531", "AutoReqProv: no",
             "%global debug_package %{nil}", "%global __os_install_post %{nil}",
             "%global _build_id_links none", "%global _buildhost localhost",
             "%global _binary_payload w9.gzdio", *sorted(set(requirements)),
-            "%description", "Test build with updated runtime files and the unchanged verified 0.5.5 ARM64 executable.",
+            "%description", "Runtime rebuild with updated runtime files and the unchanged verified 0.5.5 ARM64 executable.",
             "%prep", "%build", "%install", "mkdir -p %{buildroot}",
             'cp -a "'+str(stage)+'/." "%{buildroot}/"',
             "%post", "/usr/bin/update-desktop-database /usr/share/applications || :",
@@ -161,12 +185,12 @@ def main():
                         "--define", "_dbpath "+str(work/"rpmdb"), "-bb", str(spec)], check=True)
         packages = list((top/"RPMS").rglob("*.rpm"))
         if len(packages) != 1:
-            raise ValueError("Expected exactly one trial RPM")
+            raise ValueError("Expected exactly one RPM")
         package = output/packages[0].name
         metadata = subprocess.check_output(["rpm", "--define", "_dbpath "+str(work/"rpmdb"),
             "-qp", "--queryformat", "%{NAME}|%{VERSION}|%{RELEASE}|%{ARCH}", str(packages[0])]).decode()
         if metadata != "harbour-tubefish|"+version+"|"+release+"|aarch64":
-            raise ValueError("Unexpected trial package identity or architecture: "+metadata)
+            raise ValueError("Unexpected package identity or architecture: "+metadata)
         shutil.copyfile(packages[0], package)
         audit = work/"audit"
         extract(package, audit)
@@ -178,10 +202,11 @@ def main():
             "source_commit":commit, "package":package.name, "sha256":digest(package),
             "base_rpm_sha256":BASE_SHA256, "native_executable_sha256":native_digest,
             "native_compilation":False, "scope":"QML, Python, launcher icons and notices; unchanged 0.5.5 native executable",
-            "publication":"Held for device validation; no release or tag", "files":actual,
+            "native_source_check":"Identical to base, allowing only prepended C/C++ licence comments",
+            "files":actual,
         }, indent=2)+"\n")
-        shutil.copyfile(spec, output/"trial.spec")
-        print("Verified trial RPM:", package)
+        shutil.copyfile(spec, output/"runtime.spec")
+        print("Verified runtime RPM:", package)
 
 
 if __name__ == "__main__":

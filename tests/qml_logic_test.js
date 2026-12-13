@@ -1,3 +1,4 @@
+// Modified for TubeFish on 2026-12-13; derived from FinTube 1.5.3: tests/qml_logic_test.js.
 // Tests for qml/logic.js, the pure decisions the QML pages make. Run: node tests/qml_logic_test.js
 // The lib is loaded the way QML sees it (".pragma library" stripped, no Node globals), and is first
 // checked for syntax that Qt 5.6's ES5 engine on the phone would reject but Node accepts.

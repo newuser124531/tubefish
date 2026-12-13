@@ -1,3 +1,4 @@
+// Modified for TubeFish on 2026-12-13; derived from FinTube 1.5.3: qml/Backend.qml.
 import QtQuick 2.0
 import io.thp.pyotherside 1.5
 import "logic.js" as Logic

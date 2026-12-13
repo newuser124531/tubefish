@@ -3,5 +3,59 @@
   "upstream": "https://github.com/sandstorm244/harbour-fintube",
   "upstream_commit": "ee8e0da7fc68b147c878a72b053dbaf4cbf8b8e7",
   "upstream_version": "1.5.3",
-  "license": "GPL-3.0-only"
+  "license": "GPL-3.0-only",
+  "additional_sources": [
+    {
+      "id": "renderer",
+      "url": "https://github.com/r0kk3rz/gstdroid-player",
+      "commit": "5dc92a16134fab5035e020c5ca9cf6bb4671410e",
+      "tree": "f1f258dd3e36394c26e06f7939e75d7632cb8386",
+      "license": "LGPL-2.0-or-later",
+      "files": {
+        "src/renderernemo.cpp": {
+          "sha256": "3bc4a19f0010326c4a6ae982bc8305c24f2d02f11b384f1e1e54d82ec69602e2",
+          "git_blob": "f5dbdc39d605ea4a9a5c86ce3d6cd793dc432458"
+        },
+        "src/renderernemo.h": {
+          "sha256": "26c2b82111e304e3b93bb97403cf14056fb9373994e9e4b62d567ad412dc9942",
+          "git_blob": "b4626a082f828369d8ba6f37665d4a038ebb559b"
+        }
+      }
+    },
+    {
+      "id": "jolla-icons",
+      "url": "https://sailfishos.org/content/uploads/files/Sailfish-Apps-icon-template.zip",
+      "sha256": "fd73b84151871451a0d18ac55a0f4add58156b4e047c7f8bd1b6492f73363e83",
+      "license": "CC-BY-3.0",
+      "files": {
+        "Sailfish-Apps-icon-template/Sailfish-Apps-icon-library/svg/icon-launcher-mediaplayer.svg": {
+          "sha256": "67eba25b88647d33f946eac17523f794ba563bd74101627323d1128804288f24"
+        },
+        "Sailfish-Apps-icon-template/Sailfish-Apps-icon-library/readme.txt": {
+          "sha256": "363558bd182a2f52fe7cb04be4c07b17c44c46b378bf518ed104365d0c6dca8e"
+        }
+      }
+    },
+    {
+      "id": "gnu-lgpl",
+      "url": "https://www.gnu.org/licenses/old-licenses/lgpl-2.0.txt",
+      "license": "LicenseRef-Verbatim-License",
+      "files": {
+        "LGPL-2.0-or-later.txt": {
+          "sha256": "cc535c21133c895b56b374c8a1dc1eb948d99003ed2b47372069456b62f42b24"
+        }
+      }
+    },
+    {
+      "id": "cc-license",
+      "url": "https://creativecommons.org/licenses/by/3.0/legalcode.txt",
+      "license": "LicenseRef-Verbatim-License",
+      "files": {
+        "CC-BY-3.0.txt": {
+          "sha256": "e6bc9e9c474700b708f568bac9e5a8a9bcb2b1dad53442f5ba449fcb848b8e76"
+        }
+      }
+    }
+  ],
+  "upstream_tree": "6166b5b66e016e8049248156e8f5911480aea9ad"
 }

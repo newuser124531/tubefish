@@ -6,7 +6,7 @@ TubeFish targets Sailfish OS 5.2 on ARM64 with Qt 5.6. The user has confirmed op
 
 The thumbnail shader layers associated with the reported 0.5.2 interface restart were removed in 0.5.3 and remain absent. Subsequent user feedback reports normal operation. The exact original compositor failure was not independently reproduced.
 
-The user subsequently confirmed testing 0.5.5; the exact OS build and feature-by-feature matrix were not supplied. See [device validation](DEVICE-VALIDATION.md).
+The user subsequently confirmed testing 0.5.5 and reported that the 0.5.6 candidate works well; the exact OS build and feature-by-feature matrix were not supplied. See [device validation](DEVICE-VALIDATION.md).
 
 ## Links
 

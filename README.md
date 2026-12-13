@@ -1,12 +1,13 @@
+Modified for TubeFish on 2026-12-13 from FinTube 1.5.3.
+
 # TubeFish
 
 <p align="center"><img src="icons/172x172/harbour-tubefish.png" width="112" alt="TubeFish icon"></p>
 
 TubeFish is a native Sailfish OS video client. Discover videos, follow creators, organise local playlists, download media and keep playback running while browsing. Public viewing does not require an account.
 
-The 0.5.6-0.1.test1 UI/playback candidate is held for device testing. See the
-[test changes, installation and acceptance checklist](docs/TEST-BUILD.md).
-The existing public release remains 0.5.5.
+Version 0.5.6 includes the tested playback-ownership fix, Silica theme updates
+and revised Sailfish icon. See the [release notes](RELEASE-NOTES.md).
 
 ## Features
 
@@ -58,6 +59,6 @@ A [release review](docs/RELEASE-REVIEW.md) records the exact package, device fee
 
 TubeFish is an independently maintained derivative of [FinTube](https://github.com/sandstorm244/harbour-fintube) 1.5.3, based on upstream commit [`ee8e0da`](https://github.com/sandstorm244/harbour-fintube/tree/ee8e0da7fc68b147c878a72b053dbaf4cbf8b8e7). The project is licensed under the [GNU General Public License, version 3](LICENSE). Upstream copyright notices and licence terms remain in effect. See [upstream provenance](UPSTREAM.json) and [upstream documentation](docs/UPSTREAM-README.md).
 
-The RPM also includes [NOTICE](NOTICE) and the complete licence text.
+The RPM includes [NOTICE](NOTICE), complete licence texts and the [file-by-file provenance audit](docs/LICENSING-AUDIT.md). Renderer and icon-template terms are identified separately.
 
 TubeFish is not affiliated with YouTube, Google, Jolla or the other supported services. Service terms and content rights continue to apply.

@@ -29,6 +29,17 @@ bash tools/build-docker.sh
 
 The Docker helper runs offline tests, archives `HEAD`, builds in a temporary directory and records the RPM and provenance under `dist/<commit>/`. It does not publish. The GitHub workflow supplies the complete release validation.
 
+## Runtime-only rebuild
+
+Version 0.5.6 retains the verified 0.5.5 ARM64 executable and rebuilds its runtime
+files using `python3 tools/build-runtime-rpm.py --stable <reviewed-0.5.5-rpm> <output>`.
+The builder verifies the base-package hash, the complete source inventory,
+unchanged native-source bytes except added leading licence comments, package
+identity, dependencies and every extracted payload file. It does not compile C++.
+`BUILD-PROVENANCE.json` records this explicitly. The release source includes all
+native sources and the ordinary SDK build path. Existing translation binaries
+are retained; new labels fall back to English.
+
 ## Release verification
 
 Before publishing, verify the successful job's exact commit and SDK digest, RPM metadata and checksum, installed application files, licence notices, and applicable device results. Use the reviewed build commit for the version tag. Never replace a published tag or RPM with different bytes.

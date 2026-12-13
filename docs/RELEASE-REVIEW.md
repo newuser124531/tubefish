@@ -1,3 +1,27 @@
+# TubeFish 0.5.6 release review
+
+Reviewed on 13 December 2026. This release promotes the device-tested
+0.5.6-0.1.test1 playback, theme and icon changes as 0.5.6-1, with the necessary
+licensing/provenance corrections. The user's brief confirmation and its limits
+are recorded in [device validation](DEVICE-VALIDATION.md).
+
+The complete offline suite and coverage gate, 79 logic checks, 10 UI-state checks,
+playback-ownership regression and 13 Qt Quick fixture checks passed. The fixture
+uses Qt 5.15 and mock Silica; it does not qualify every target-device rendering
+path. There is no fresh native compilation: the runtime builder preserves the
+verified 0.5.5 ARM64 executable, accepts only prepended licence comments in native
+source, and verifies the extracted package against every staged file. Exact
+package/source hashes, source commit and native-executable hash accompany the
+release in SHA256SUMS and BUILD-PROVENANCE.json.
+
+The [licensing audit](LICENSING-AUDIT.md) covers every tracked file against the
+pinned sources. Copyright/modified-file notices, complete licence texts and
+source provenance are installed. Existing limitations remain in STATUS.md and
+DEPENDENCY-REVIEW.md. Author and committer remain the project username and
+GitHub noreply address. No repository visibility change is required.
+
+---
+
 # TubeFish 0.5.5 public release review
 
 Reviewed on 13 December 2026. This public project starts from reviewed source with one anonymous initial commit. Earlier private history and development releases are retained separately.

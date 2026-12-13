@@ -1,3 +1,4 @@
+// Modified for TubeFish on 2026-12-13; derived from FinTube 1.5.3: qml/MprisControls.qml.
 import QtQuick 2.0
 import org.nemomobile.mpris 1.0
 

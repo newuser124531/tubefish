@@ -1,4 +1,5 @@
 .pragma library
+// Modified for TubeFish on 2026-12-13; derived from FinTube 1.5.3: qml/logic.js.
 // Pure decisions the pages make, kept apart from Silica so tests/qml_logic_test.js can run them
 // under node. Rules: ES5 only (Qt 5.6's engine), no QML types, no qsTr — return codes and let the
 // page map them to text. A bug here shows up as a wrong subtitle, a wrong skip or a broken seek on

@@ -1,4 +1,5 @@
 #!/bin/sh
+# Modified for TubeFish on 2026-12-13; derived from FinTube 1.5.3: build.sh.
 # Shadow build — keeps this source tree pristine. All build output (intermediates AND the RPM)
 # goes to a sibling "<app>.build/" directory; nothing lands in the source dir.
 #   RPM ends up in:  ../harbour-tubefish.build/RPMS/

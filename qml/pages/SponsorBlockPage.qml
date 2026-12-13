@@ -1,3 +1,4 @@
+// Modified for TubeFish on 2026-12-13; derived from FinTube 1.5.3: qml/pages/SponsorBlockPage.qml.
 import QtQuick 2.0
 import Sailfish.Silica 1.0
 import "../logic.js" as Logic

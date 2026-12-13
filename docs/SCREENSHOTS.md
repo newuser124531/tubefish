@@ -2,6 +2,8 @@
 
 These screenshots were supplied on 13 December 2026. They show TubeFish's interface with one Sailfish ambience and example preferences. Account names are covered with opaque rectangles in Settings and Accounts. The published PNGs have no embedded text metadata and retain the original dimensions. All pixels outside the two covered areas are preserved.
 
+The project licence covers project contributions; displayed third-party thumbnails and service marks retain their owners' rights.
+
 The images illustrate controls, not a completed test matrix. Search results, counts, account state and selected settings are examples; they may change. In particular, a visible Saved session label does not prove secure-session restoration after a restart. See [current support](STATUS.md), [device validation](DEVICE-VALIDATION.md) and the [user guide](USER-GUIDE.md).
 
 ## Search and sources

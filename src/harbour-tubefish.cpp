@@ -1,3 +1,4 @@
+/* Modified for TubeFish on 2026-12-13; derived from FinTube 1.5.3: src/harbour-fintube.cpp. */
 // Sailfish launcher: boots qml/harbour-tubefish.qml and registers the C++ GStreamer VideoPlayer
 // as a QML type. We use the manual view setup (instead of SailfishApp::main) so we can give QML's
 // image loader a persistent on-disk cache for video/channel thumbnails.

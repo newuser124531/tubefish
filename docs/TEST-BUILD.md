@@ -1,8 +1,9 @@
-# Held test build: 0.5.6-0.1.test1
+# Device-tested candidate: 0.5.6-0.1.test1
 
-This candidate is for device validation. Do not publish it as a general release
-until the tester confirms the fixes. No public release or version tag is created
-by the trial builder.
+The user confirmed this candidate works well on 13 December 2026. It is
+superseded by stable 0.5.6-1, which includes the tested runtime changes and the
+licensing audit corrections. The checklist below remains useful for regression
+testing; the brief confirmation is not a completed per-case matrix.
 
 ## Changes
 
@@ -71,17 +72,18 @@ is recorded.
 
 This trial rebuilds the RPM's QML, Python, icons and notices around the unchanged
 verified 0.5.5 ARM64 executable. It is **not a new native compilation**. The
-builder verifies the base RPM, refuses changed native sources and compares every
+builder verifies the base RPM, permits only added leading licence comments in native sources and compares every
 packaged file after rebuilding. `BUILD-PROVENANCE.json` identifies the source
 commit and both the base-package and unchanged executable checksums. Existing
 translation binaries are retained; new labels fall back to their source text.
 
-The full native SDK workflow remains available for a later candidate. The held
-trial does not establish full Silica, Harbour or lockscreen-widget qualification.
+The full native SDK workflow remains available. This trial does not establish full Silica, Harbour or lockscreen-widget qualification.
 
 To revert, download the original 0.5.5 RPM from the existing release, close the app
 and install it with `devel-su rpm -Uvh --oldpackage <original-rpm-path>`. This
 candidate introduces no data-format migration.
 
 Developers can reproduce the trial from a clean committed checkout with
-`python3 tools/build-ui-trial.py <reviewed-0.5.5-rpm> <output-directory>`.
+`python3 tools/build-runtime-rpm.py <reviewed-0.5.5-rpm> <output-directory>`.
+For the stable spec, add `--stable`; the original candidate is reproducible from
+its original source commit.
