@@ -21,6 +21,7 @@ Item {
     readonly property real smallRowHeight: Math.max(minimumTouchSize,Theme.itemSizeSmall*densityScale)
     readonly property real iconActionSize: Math.max(smallRowHeight,Theme.iconSizeSmall*iconScale+2*uiPaddingSmall)
     readonly property string themeMetrics: Theme.fontFamily+" / "+Theme.fontSizeExtraSmall
+    property QtObject backend: QtObject { property bool privateSession:false }
     property color textInk: Theme.primaryColor
     property color textMuted: Theme.secondaryColor
     function surface(selected) { return Theme.rgba(Theme.primaryColor,selected ? 0.20 : 0.08) }
@@ -67,11 +68,28 @@ Item {
                 Pages.TubeIconAction { label:modelData.text; glyph:modelData.glyph }
             }
         }
+        Pages.TubeButtonGroup {
+            width:parent.width
+            Repeater {
+                model:["Add to playlist","Add to queue","Download videos","Download audio","Mark watched","Mark unwatched"]
+                Pages.TubeIconAction { label:modelData; glyph:"download" }
+            }
+        }
+
+        Grid {
+            id: collections
+            width:parent.width; spacing:app.uiPaddingMedium
+            columns:width>=2*Math.max(downloads.minimumWidth,saved.minimumWidth)+spacing ? 2 : 1
+            Pages.TubeCollectionCard { id:downloads; width:(collections.width-(collections.columns-1)*collections.spacing)/collections.columns; title:"Downloads"; subtitle:"1 offline item" }
+            Pages.TubeCollectionCard { id:saved; width:(collections.width-(collections.columns-1)*collections.spacing)/collections.columns; title:"Watch later"; subtitle:"3 saved videos" }
+        }
+
     }
     function checkLayout() {
         var failures=[], buttons=0
         if(!(Theme.fontSizeExtraSmall>0) || !(Theme.iconSizeSmall>0) || !Theme.fontFamily.length)failures.push("Theme was not initialized")
         function visit(item) {
+            if(item.objectName === "collectionTitle" && (item.truncated || item.contentWidth>item.width+1 || item.lineCount!==1))failures.push("Clipped collection title: "+item.text)
             if(item.groupControl === true) {
                 buttons++
                 var labels=[]

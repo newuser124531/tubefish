@@ -14,7 +14,7 @@
   "files": [
     {
       "path": ".github/workflows/rpm.yml",
-      "sha256": "b07d534d1b11a9dca1353adcf272f8e7d366c0e8ee646d03f4df3f6e6806d2b7",
+      "sha256": "905b2ce72ea75e43efeee1840376cf51b6cb177049680a84e99bde6a5531f9af",
       "status": "added",
       "license": "GPL-3.0-only",
       "origin": "TubeFish repository addition; no separate third-party source declared"
@@ -954,7 +954,7 @@
     },
     {
       "path": "qml/pages/TubeBulkActionsPage.qml",
-      "sha256": "00b6222c2f4a60bfa188b9c20b309bfb346d834a0d43be12bd52b176f6601a51",
+      "sha256": "3fc5af785f694ee3f6685e37d1111d69b18047a41f2fdd2e94078c847ac41907",
       "status": "added",
       "license": "GPL-3.0-only",
       "origin": "TubeFish repository addition; no separate third-party source declared"
@@ -975,7 +975,7 @@
     },
     {
       "path": "qml/pages/TubeCollectionCard.qml",
-      "sha256": "3c5a66a692b17b178de0a5aaf1bdb37b6a326f26e64ab88e204844602fe9fbfe",
+      "sha256": "a621814e9fec90042bd4dfe74208004b0bad13c2da47f1a4b199d8b474f0de10",
       "status": "added",
       "license": "GPL-3.0-only",
       "origin": "TubeFish repository addition; no separate third-party source declared"
@@ -1052,7 +1052,7 @@
     },
     {
       "path": "qml/pages/TubeLibraryPage.qml",
-      "sha256": "7513e9961ab6db1e9a7228a554774ff22fc0d3350f7e774a51b83f100a4a6b87",
+      "sha256": "02f52e536efad9300a8198b117ccdc530ddae3f85bbb8fac19c1bc05a573ae5f",
       "status": "added",
       "license": "GPL-3.0-only",
       "origin": "TubeFish repository addition; no separate third-party source declared"
@@ -2466,7 +2466,7 @@
     },
     {
       "path": "tests/layout/LayoutFixture.qml",
-      "sha256": "5b508ce14ceb16d7b1756ddab3d9b4f7e764512c96d4293bf209e269547647ad",
+      "sha256": "c29d2cba8e7be9011158318c6d1aa3cb5846bcf0a5eceecc250ab2e79b4c2e57",
       "status": "added",
       "license": "GPL-3.0-only",
       "origin": "TubeFish repository addition; no separate third-party source declared"
@@ -2609,7 +2609,7 @@
     },
     {
       "path": "tests/test_qml_layout.cpp",
-      "sha256": "68b74c871791851a86360811729545e1b1f6d892fc833cda851b1ccc67d754d5",
+      "sha256": "4b6dd6e79e086020993b9cc117cf2fb0f69877128432d01d54c56a033f1657fc",
       "status": "added",
       "license": "GPL-3.0-only",
       "origin": "TubeFish repository addition; no separate third-party source declared"

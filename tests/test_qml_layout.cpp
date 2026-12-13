@@ -55,6 +55,15 @@ int main(int argc, char **argv)
         }
         ++configurations;
     }
+    for (const QString &page : {QStringLiteral("TubeBulkActionsPage"), QStringLiteral("ChannelPage"),
+            QStringLiteral("SubscriptionsPage"), QStringLiteral("TubeLibraryPage"), QStringLiteral("SettingsPage"),
+            QStringLiteral("PlaylistsPage"), QStringLiteral("PlaylistPage"), QStringLiteral("HistoryPage"),
+            QStringLiteral("SearchPage"), QStringLiteral("TubeVideoActionsPage")}) {
+        QQmlComponent check(&engine, QUrl::fromLocalFile(QStringLiteral("/source/qml/pages/")+page+QStringLiteral(".qml")));
+        if (check.isError()) { qCritical() << page << check.errors(); return 5; }
+        if (!check.isReady()) { qCritical() << "Page did not compile" << page; return 6; }
+    }
+    qInfo() << "10 native page/component compilation checks passed";
     root->setParentItem(nullptr);
     qInfo() << configurations << "native Qt/Silica layout configurations passed";
     return 0;

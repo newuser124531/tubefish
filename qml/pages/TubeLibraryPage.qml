@@ -21,15 +21,17 @@ TubePage {
             Grid {
                 id: collections
                 x: Theme.horizontalPageMargin; width: parent.width - 2*x
-                columns: width >= Theme.itemSizeSmall * 5 ? 2 : 1
+                columns: width >= 2*Math.max(downloadsCard ? downloadsCard.minimumWidth : 0,savedCard ? savedCard.minimumWidth : 0)+spacing ? 2 : 1
                 spacing: Theme.paddingMedium
                 TubeCollectionCard {
+                    id:downloadsCard
                     width: (collections.width - (collections.columns-1)*collections.spacing) / collections.columns
                     title: qsTr("Downloads"); glyph: "download"
                     subtitle: qsTr("%1 offline items").arg(app.backend.downloads.length)
                     onClicked: pageStack.push(Qt.resolvedUrl("DownloadsPage.qml"))
                 }
                 TubeCollectionCard {
+                    id:savedCard
                     width: (collections.width - (collections.columns-1)*collections.spacing) / collections.columns
                     title: qsTr("Watch later"); glyph: "watch-later"; artwork: page.watchLaterArt()
                     subtitle: qsTr("%1 saved videos").arg(app.backend.watchLaterIds.length)

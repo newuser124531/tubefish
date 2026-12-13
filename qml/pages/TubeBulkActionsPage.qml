@@ -49,15 +49,15 @@ TubePage {
             Column {
                 x:Theme.horizontalPageMargin; width:parent.width-2*x; spacing:Theme.paddingSmall
                 enabled:!page.busy && !app.backend.privateSession
-                Grid {
-                    width:parent.width; columns:2; spacing:Theme.paddingSmall
+                TubeButtonGroup {
+                    width:parent.width
                     visible:page.videoActions
-                    TubeIconAction { width:(parent.width-parent.spacing)/2; height:Theme.itemSizeLarge; glyph:"add-playlist"; label:qsTr("Add to playlist"); enabled:page.videos.length>0; onClicked:pageStack.push(Qt.resolvedUrl("AddToPlaylistPage.qml"),{videos:page.videos,savedCallback:function(){if(page && page.selection)page.selection.clear()}}) }
-                    TubeIconAction { width:(parent.width-parent.spacing)/2; height:Theme.itemSizeLarge; glyph:"add-queue"; label:qsTr("Add to queue"); enabled:page.mode!=="queue" && page.videos.length>0 && app.queueLoaded; onClicked:if(app.addVideosToQueue(page.videos))page.finish({ok:true}) }
-                    TubeIconAction { width:(parent.width-parent.spacing)/2; height:Theme.itemSizeLarge; glyph:"download"; label:qsTr("Download videos"); visible:page.canDownload; enabled:page.videos.length>0; onClicked:page.run("video",false) }
-                    TubeIconAction { width:(parent.width-parent.spacing)/2; height:Theme.itemSizeLarge; glyph:"download-audio"; label:qsTr("Download audio"); visible:page.canDownload; enabled:page.videos.length>0; onClicked:page.run("audio",false) }
-                    TubeIconAction { width:(parent.width-parent.spacing)/2; height:Theme.itemSizeLarge; glyph:"watched"; label:qsTr("Mark watched"); onClicked:page.run("watched",false) }
-                    TubeIconAction { width:(parent.width-parent.spacing)/2; height:Theme.itemSizeLarge; glyph:"watched"; active:true; label:qsTr("Mark unwatched"); onClicked:page.run("unwatched",false) }
+                    TubeIconAction { glyph:"add-playlist"; label:qsTr("Add to playlist"); enabled:page.videos.length>0; onClicked:pageStack.push(Qt.resolvedUrl("AddToPlaylistPage.qml"),{videos:page.videos,savedCallback:function(){if(page && page.selection)page.selection.clear()}}) }
+                    TubeIconAction { glyph:"add-queue"; label:qsTr("Add to queue"); enabled:page.mode!=="queue" && page.videos.length>0 && app.queueLoaded; onClicked:if(app.addVideosToQueue(page.videos))page.finish({ok:true}) }
+                    TubeIconAction { glyph:"download"; label:qsTr("Download videos"); visible:page.canDownload; enabled:page.videos.length>0; onClicked:page.run("video",false) }
+                    TubeIconAction { glyph:"download-audio"; label:qsTr("Download audio"); visible:page.canDownload; enabled:page.videos.length>0; onClicked:page.run("audio",false) }
+                    TubeIconAction { glyph:"watched"; label:qsTr("Mark watched"); onClicked:page.run("watched",false) }
+                    TubeIconAction { glyph:"watched"; selected:true; label:qsTr("Mark unwatched"); onClicked:page.run("unwatched",false) }
                 }
                 TubeActionRow { width:parent.width; glyph:"remove"; title:qsTr("Remove from playlist"); visible:page.mode==="playlist" && !!page.playlistId; onClicked:page.run("remove_playlist",true) }
                 TubeActionRow { width:parent.width; glyph:"delete"; title:qsTr("Delete playlists"); subtitle:qsTr("Local library only"); visible:page.mode==="playlists"; onClicked:page.run("delete_playlists",true) }
