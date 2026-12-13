@@ -26,9 +26,13 @@ Item {
         onItemRemoved: tabs.measurementRevision++
         Item {
             visible: false
-            width: Math.ceil(metrics.width)+2*app.uiPaddingSmall
+            width: Math.ceil(metrics.implicitWidth)+2*app.uiPaddingSmall+Math.ceil(metrics.font.pixelSize*0.15)
             height: 0
-            TextMetrics {
+            Label {
+                visible: false
+                textFormat: Text.PlainText
+                wrapMode: Text.NoWrap
+                elide: Text.ElideNone
                 id: metrics
                 text: modelData.title
                 font.family: Theme.fontFamily

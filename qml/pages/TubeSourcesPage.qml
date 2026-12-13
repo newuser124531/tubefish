@@ -24,7 +24,7 @@ TubePage {
             TubeActionRow { x:Theme.horizontalPageMargin; width:parent.width-2*x; glyph:"link"; title:qsTr("Vimeo and other sites"); subtitle:qsTr("Open a public video link"); onClicked:app.openCopiedLink() }
             SectionHeader { text: qsTr("PeerTube search") }
             TextField { id: instance; width: parent.width; label: qsTr("Custom server (optional)"); placeholderText: "SepiaSearch"; text: app.backend.peerTubeInstance; inputMethodHints: Qt.ImhUrlCharactersOnly | Qt.ImhNoPredictiveText }
-            TubeButton { glyph: "check"; compact: true; anchors.horizontalCenter: parent.horizontalCenter; text: qsTr("Save server"); onClicked: {
+            TubeButton { width:Math.min(implicitWidth,parent.width-2*Theme.horizontalPageMargin); glyph: "check"; compact: true; anchors.horizontalCenter: parent.horizontalCenter; text: qsTr("Save server"); onClicked: {
                 var value = instance.text.trim()
                 if (!value.length) { app.backend.peerTubeInstance = ""; app.backend.setSetting("peertube_instance", ""); app.showToast(qsTr("Global search enabled")); return }
                 app.backend.validateSource(value, function(v) {

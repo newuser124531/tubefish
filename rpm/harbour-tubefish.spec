@@ -1,7 +1,7 @@
 # Modified for TubeFish on 2026-12-13; derived from FinTube 1.5.3: rpm/harbour-fintube.spec.
 Name:       harbour-tubefish
 Summary:    An account-free video client for Sailfish OS
-Version:    0.5.7
+Version:    0.5.8
 Release:    1
 License:    GPLv3 and LGPLv2+ and CC-BY-3.0
 URL:        https://github.com/newuser124531/tubefish
@@ -81,6 +81,12 @@ install -Dm644 licenses/CC-BY-3.0.txt %{buildroot}%{_datadir}/%{name}/licenses/C
 %{_datadir}/icons/hicolor/172x172/apps/%{name}.png
 
 %changelog
+* Sun Dec 13 2026 newuser124531 <362872423+newuser124531@users.noreply.github.com> - 0.5.8-1
+- Correct button text measurement, wrapping, alignment and responsive groups.
+- Align collection thumbnails and compact Search spacing.
+- Add underlined description links with explicit external browser handoff.
+- Keep Silica icons as the default and check layouts with the native SDK.
+
 * Sun Dec 13 2026 newuser124531 <362872423+newuser124531@users.noreply.github.com> - 0.5.7-1
 - Offer consistent Sailfish and TubeFish original icon styles in Appearance.
 - Fix Following clipping, compact Search spacing and queue drag handle sizes.

@@ -65,7 +65,8 @@ TubePage {
             property string vidUploader: model.uploader || ""
             property real vidDuration: model.duration || 0
             property string vidThumb: model.thumbnail || ""
-            property real thumbW: Math.round(width * 0.42)
+            readonly property var metrics: Logic.mediaRowMetrics(width,Theme.horizontalPageMargin,Theme.paddingMedium,app.iconActionSize,selectionInset,app.textScale,app.densityScale)
+            property real thumbW: metrics.thumbnail
             property real thumbH: Math.round(thumbW * 9 / 16)
             contentHeight: thumbH + 2 * Theme.paddingSmall
 

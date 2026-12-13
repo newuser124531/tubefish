@@ -1,3 +1,27 @@
+# TubeFish 0.5.8 candidate review
+
+This candidate corrects the button geometry failures reported on device in
+0.5.7. Shared Silica-label measurement replaces TextMetrics sizing; complete
+words, equal-height responsive groups and usable column widths are checked
+across the named controls. Creator headings stack before overlapping. Media
+thumbnail proportions are shared across browsing collections.
+
+The offline suite, coverage gate, 84 logic checks, 10 UI-state checks and 42 Qt
+Quick fixture checks pass. The expanded fixture exercises 81 text/icon/density/
+width combinations; link tests activate an actual description anchor and verify
+query preservation. The SDK job additionally runs the shared layout fixture
+against real Silica and Qt 5.6. Exact native results and any remaining warnings
+are recorded with the package, rather than inferred from the desktop fixture.
+
+Silica remains the default icon style; the original set remains selectable.
+Description text is escaped before anchors are inserted, and the existing
+browser broker opens clicked web URLs explicitly without changing permissions.
+Phone rendering, interaction and playback checks remain pending as listed in
+[TEST-BUILD.md](TEST-BUILD.md). Earlier positive reports do not qualify this build.
+The pinned provenance inventory is refreshed for all changed and new files.
+
+---
+
 # TubeFish 0.5.7 release review
 
 Reviewed on 13 December 2026. One package includes the selected Sailfish glyphs

@@ -25,7 +25,7 @@ TubePage {
         header: Column {
             width: view.width; spacing: Theme.paddingMedium
             TubeHeader { selection:bulkSelection; title: qsTr("Download queue") }
-            TubeButton { anchors.horizontalCenter: parent.horizontalCenter; glyph:app.backend.queuePaused ? "play" : "pause"; text: app.backend.queuePaused ? qsTr("Resume queue") : qsTr("Pause after current")
+            TubeButton { width:Math.min(implicitWidth,parent.width-2*Theme.horizontalPageMargin); anchors.horizontalCenter: parent.horizontalCenter; glyph:app.backend.queuePaused ? "play" : "pause"; text: app.backend.queuePaused ? qsTr("Resume queue") : qsTr("Pause after current")
                 onClicked: app.backend.queueAction("", app.backend.queuePaused ? "resume_all" : "pause_all") }
             Label { x: Theme.horizontalPageMargin; width: parent.width-2*x; wrapMode: Text.Wrap; color: Theme.secondaryColor; font.pixelSize: Theme.fontSizeSmall * app.textScale
                 text: app.backend.installing || app.backend.ffmpegInstalling ? qsTr("Preparing download tools…") : !app.backend.ready || !app.backend.ffmpegReady ? qsTr("Waiting for playback tools") : qsTr("One download at a time") }
@@ -50,7 +50,7 @@ TubePage {
                 Label { width: parent.width; text: (modelData.kind === "audio" ? qsTr("Audio") : qsTr("Video")) + " · " + ({queued:qsTr("Queued"),running:qsTr("Downloading"),paused:qsTr("Paused"),failed:qsTr("Failed"),interrupted:qsTr("Interrupted")}[modelData.state] || modelData.state); font.pixelSize: Theme.fontSizeSmall * app.textScale; color: Theme.secondaryColor }
                 ProgressBar { width: parent.width; visible: modelData.state === "running"; minimumValue:0; maximumValue:100; value: app.backend.queueProgress[modelData.id+":"+modelData.kind] || 0; valueText: Math.round(value) + "%" }
                 Label { width: parent.width; visible: !!modelData.error; text: modelData.error || ""; color: Theme.errorColor; wrapMode: Text.Wrap; font.pixelSize: Theme.fontSizeSmall * app.textScale }
-                TubeButton { glyph:modelData.state === "paused" ? "resume" : "retry"; visible: modelData.state === "failed" || modelData.state === "paused" || modelData.state === "interrupted"; text: qsTr("Retry / resume"); onClicked: app.backend.queueAction(modelData.key,"retry") }
+                TubeButton { width:Math.min(implicitWidth,parent.width); glyph:modelData.state === "paused" ? "resume" : "retry"; visible: modelData.state === "failed" || modelData.state === "paused" || modelData.state === "interrupted"; text: qsTr("Retry / resume"); onClicked: app.backend.queueAction(modelData.key,"retry") }
             }
         }
         VerticalScrollDecorator {}

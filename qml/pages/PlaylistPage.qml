@@ -150,10 +150,10 @@ TubePage {
                 }
                 TubeVideoMetadata { width:parent.width*0.55; headline:page.playlistTitle; byline:qsTr("%1 videos").arg(itemsModel.count); details:page.playlistKind==="youtube" ? qsTr("YouTube") : qsTr("Local playlist") }
             }
-            Row {
-                x:Theme.horizontalPageMargin; width:parent.width-2*x; spacing:Theme.paddingSmall; visible:!bulkSelection.active
-                TubeButton { width:(parent.width-parent.spacing)/2; glyph:"play"; text:qsTr("Play all"); emphasized:true; enabled:itemsModel.count>0; onClicked:page.playAt(0) }
-                TubeButton { width:(parent.width-parent.spacing)/2; glyph:"shuffle"; text:qsTr("Shuffle"); enabled:itemsModel.count>0 && !app.backend.privateSession; onClicked:page.shufflePlaylist() }
+            TubeButtonGroup {
+                x:Theme.horizontalPageMargin; width:parent.width-2*x; visible:!bulkSelection.active
+                TubeButton { glyph:"play"; text:qsTr("Play all"); emphasized:true; enabled:itemsModel.count>0; onClicked:page.playAt(0) }
+                TubeButton { glyph:"shuffle"; text:qsTr("Shuffle"); enabled:itemsModel.count>0 && !app.backend.privateSession; onClicked:page.shufflePlaylist() }
             }
         }
 
@@ -164,7 +164,8 @@ TubePage {
             onPressAndHold: if (!app.backend.privateSession) bulkSelection.begin(item.record)
             TubeSelectionMark { z:3; visible:bulkSelection.active; checked:bulkSelection.contains(item.record); anchors { left:parent.left; verticalCenter:parent.verticalCenter } }
             width: listView.width
-            property real thumbW: Math.round(width * 0.42)
+            readonly property var metrics: Logic.mediaRowMetrics(width,Theme.horizontalPageMargin,Theme.paddingMedium,app.iconActionSize,selectionInset,app.textScale,app.densityScale)
+            property real thumbW: metrics.thumbnail
             property real thumbH: Math.round(thumbW * 9 / 16)
             contentHeight: Math.max(thumbH, videoMetadata.height, overflow.height) + 2 * Theme.paddingSmall
 
@@ -175,7 +176,7 @@ TubePage {
                 return v
             }
             TubeIconAction {
-                id: overflow; visible:!bulkSelection.active; width:visible ? Theme.itemSizeSmall : 0; z: 2
+                id: overflow; visible:!bulkSelection.active; width:visible ? app.iconActionSize : 0; z: 2
                 anchors { right: parent.right; rightMargin: Theme.paddingSmall; verticalCenter: parent.verticalCenter }
                 glyph: bulkSelection.active ? "selection" : "more"; label: bulkSelection.active ? qsTr("Toggle selection") : qsTr("Video actions"); showLabel: false
                 onClicked: { if (bulkSelection.active) bulkSelection.toggle(item.record); else app.videoActions(item.record) }

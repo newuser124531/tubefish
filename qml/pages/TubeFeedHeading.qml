@@ -5,11 +5,11 @@ Item {
     id: heading
     property string caption: ""
     property bool showFollowing: true
-    readonly property bool stacked: showFollowing && captionMetrics.width + following.implicitWidth + app.uiPaddingMedium > width
+    readonly property bool stacked: showFollowing && captionMeasure.implicitWidth + following.implicitWidth + app.uiPaddingMedium > width
     signal followingRequested()
     height: stacked ? captionLabel.height + app.uiPaddingSmall + following.height
                     : Math.max(Theme.itemSizeSmall,captionLabel.height,following.visible ? following.height : 0)
-    TextMetrics { id:captionMetrics; text:heading.caption; font:captionLabel.font }
+    Label { id:captionMeasure; visible:false; text:heading.caption; font:captionLabel.font; textFormat:Text.PlainText; wrapMode:Text.NoWrap; elide:Text.ElideNone }
     Label {
         id: captionLabel
         objectName: "feedCaption"

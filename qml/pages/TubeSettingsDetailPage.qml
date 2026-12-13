@@ -196,19 +196,18 @@ TubePage {
                     model:[{title:qsTr("Surface"),key:"ui_canvas",values:["ambience","editorial"],labels:[qsTr("Wallpaper"),qsTr("Plain")]},
                            {title:qsTr("Density"),key:"ui_density",values:["compact","balanced","comfortable"],labels:[qsTr("Compact"),qsTr("Balanced"),qsTr("Comfortable")]},
                            {title:qsTr("Text size"),key:"ui_text",values:["small","medium","large"],labels:[qsTr("Small"),qsTr("Medium"),qsTr("Large")]},
-                           {title:qsTr("Icon style"),key:"ui_icon_style",values:["sailfish","original"],labels:[qsTr("Sailfish"),qsTr("TubeFish original")]},
+                           {title:qsTr("Icon style"),key:"ui_icon_style",values:["sailfish","original"],labels:[qsTr("Silica"),qsTr("TubeFish original")]},
                            {title:qsTr("Icon size"),key:"ui_icons",values:["small","medium","large"],labels:[qsTr("Small"),qsTr("Medium"),qsTr("Large")]}]
                     Column {
                         id:choice; x:Theme.horizontalPageMargin; width:parent.width-2*x; spacing:Theme.paddingSmall
                         property var option:modelData
                         property string selected:({ui_canvas:app.backend.uiCanvas,ui_density:app.backend.uiDensity,ui_text:app.backend.uiText,ui_icons:app.backend.uiIcons,ui_icon_style:app.backend.uiIconStyle})[option.key]
                         Label { text:choice.option.title; font.pixelSize:Theme.fontSizeSmall * app.textScale; font.weight:Font.Medium; color:app.textInk }
-                        Row {
-                            width:parent.width; spacing:Theme.paddingSmall
+                        TubeButtonGroup {
+                            width:parent.width; preferredColumns:choice.option.values.length
                             Repeater {
                                 model:choice.option.values
                                 TubeButton {
-                                    width:(parent.width-(choice.option.values.length-1)*parent.spacing)/choice.option.values.length
                                     text:choice.option.labels[index]; compact:true; wrapText:true; emphasized:choice.selected===modelData
                                     enabled:app.backend.settingsLoaded && !app.backend.interfaceSaving
                                     onClicked:app.backend.interfacePreference(choice.option.key,modelData)
@@ -243,7 +242,7 @@ TubePage {
             }
             Column {
                 width:parent.width; spacing:Theme.paddingMedium; visible:page.section==="about"
-                Label { x:Theme.horizontalPageMargin; width:parent.width-2*x; text:"TubeFish 0.5.7"; font.pixelSize:Theme.fontSizeLarge * app.textScale }
+                Label { x:Theme.horizontalPageMargin; width:parent.width-2*x; text:"TubeFish 0.5.8"; font.pixelSize:Theme.fontSizeLarge * app.textScale }
                 TubeActionRow { x:Theme.horizontalPageMargin; width:parent.width-2*x; glyph:"settings"; title:qsTr("Playback tools"); subtitle:"yt-dlp · ffmpeg"; onClicked:pageStack.push(Qt.resolvedUrl("ProvidersPage.qml")) }
                 Label { x:Theme.horizontalPageMargin; width:parent.width-2*x; text:qsTr("Native video client derived from FinTube. GPLv3."); wrapMode:Text.Wrap; color:Theme.secondaryColor; font.pixelSize:Theme.fontSizeSmall * app.textScale }
             }

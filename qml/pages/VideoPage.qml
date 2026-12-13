@@ -1411,82 +1411,37 @@ TubePage {
                 color: Theme.secondaryColor
             }
 
-            Item {
-                x: Theme.horizontalPageMargin
-                width: parent.width - 2 * Theme.horizontalPageMargin
-                visible: page.channel.length > 0
-                height: Math.max(channelLabel.height, subscribeButton.height, chAvatar.height)
-
-                Image {
-                    id: chAvatar
-                    anchors { left: parent.left; verticalCenter: parent.verticalCenter }
-                    width: page.channelAvatar.length > 0 ? Theme.iconSizeMedium : 0
-                    height: width
-                    fillMode: Image.PreserveAspectCrop
-                    asynchronous: true
-                    smooth: true
-                    sourceSize: Qt.size(width, height)   // #9: decode to avatar size, not full res
-                    source: page.channelAvatar
-                }
-
-                TubeButton {
-                    id: subscribeButton
-                    compact: true
-                    glyph: page.localSubscription ? "unfollow" : "follow"
-                    anchors { right: parent.right; verticalCenter: parent.verticalCenter }
-                    visible: page.creatorKey.length > 0 && page.creatorSource.length > 0
-                    enabled: !page.privateViewing && !app.backend.privateSession
-                    text: page.localSubscription ? qsTr("Following") : qsTr("Follow")
-                    onClicked: app.backend.toggleCreator(page.creatorSource,page.creatorKey,page.channel,page.creatorInstance,page.channelAvatar,page.channelUrl)
-                }
-
-                Label {
-                    id: channelLabel
-                    anchors {
-                        left: chAvatar.right
-                        leftMargin: page.channelAvatar.length > 0 ? Theme.paddingMedium : 0
-                        right: subscribeButton.visible ? subscribeButton.left : parent.right
-                        rightMargin: Theme.paddingMedium
-                        verticalCenter: parent.verticalCenter
-                    }
-                    text: page.channel
-                    truncationMode: TruncationMode.Fade
-                    font.pixelSize: Theme.fontSizeSmall * app.textScale
-                    color: channelArea.pressed ? Theme.highlightColor : Theme.secondaryColor
-
-                    // Tap the channel name to open its page.
-                    MouseArea {
-                        id: channelArea
-                        anchors.fill: parent
-                        enabled: page.creatorKey.length > 0
-                        onClicked: app.openCreator(page.actionRecord)
-                    }
-                }
+            TubeCreatorHeading {
+                x:Theme.horizontalPageMargin; width:parent.width-2*x
+                visible:page.channel.length>0
+                channel:page.channel
+                avatar:page.channelAvatar
+                followed:page.localSubscription
+                canFollow:page.creatorKey.length>0 && page.creatorSource.length>0
+                followEnabled:!page.privateViewing && !app.backend.privateSession
+                onFollowRequested:app.backend.toggleCreator(page.creatorSource,page.creatorKey,page.channel,page.creatorInstance,page.channelAvatar,page.channelUrl)
+                onCreatorRequested:app.openCreator(page.actionRecord)
             }
 
-            Row {
-                x:Theme.horizontalPageMargin; width:parent.width-2*x
-                TubeIconAction { width:parent.width/5; glyph:"watch-later"; selected:app.backend.watchLaterIds.indexOf(page.videoId)>=0; label:qsTr("Save"); enabled:!page.privateViewing && !app.backend.privateSession && Logic.durableVideoId(page.videoId); onClicked:app.saveForLater(page.actionRecord) }
-                TubeIconAction { width:parent.width/5; glyph:"download"; label:qsTr("Download"); enabled:!page.privateViewing && !page.downloading && !app.backend.privateSession; onClicked:page.startDownload("video"); onPressAndHold:pageStack.push(downloadDialog) }
-                TubeIconAction { width:parent.width/5; glyph:"add-playlist"; label:qsTr("Playlist"); enabled:!page.privateViewing && !app.backend.privateSession; onClicked:app.pickPlaylist([page.actionRecord]) }
-                TubeIconAction { width:parent.width/5; glyph:"captions"; label:qsTr("Captions"); enabled:page.holdsPlayer && transport.captionAvailable; onClicked:{page.controlsShown=true;if(page.captionLang)page.selectCaption(null,true);else{transport.playbackMenuOpen=true;transport.playbackSection="captions"}} }
-                TubeIconAction { width:parent.width/5; glyph:"more"; label:qsTr("More"); onClicked:app.videoActions(page.actionRecord,-1,page.privateViewing) }
+            TubeButtonGroup {
+                x:Theme.horizontalPageMargin; width:parent.width-2*x; preferredColumns:5
+                TubeIconAction { glyph:"watch-later"; selected:app.backend.watchLaterIds.indexOf(page.videoId)>=0; label:qsTr("Save"); enabled:!page.privateViewing && !app.backend.privateSession && Logic.durableVideoId(page.videoId); onClicked:app.saveForLater(page.actionRecord) }
+                TubeIconAction { glyph:"download"; label:qsTr("Download"); enabled:!page.privateViewing && !page.downloading && !app.backend.privateSession; onClicked:page.startDownload("video"); onPressAndHold:pageStack.push(downloadDialog) }
+                TubeIconAction { glyph:"add-playlist"; label:qsTr("Playlist"); enabled:!page.privateViewing && !app.backend.privateSession; onClicked:app.pickPlaylist([page.actionRecord]) }
+                TubeIconAction { glyph:"captions"; label:qsTr("Captions"); enabled:page.holdsPlayer && transport.captionAvailable; onClicked:{page.controlsShown=true;if(page.captionLang)page.selectCaption(null,true);else{transport.playbackMenuOpen=true;transport.playbackSection="captions"}} }
+                TubeIconAction { glyph:"more"; label:qsTr("More"); onClicked:app.videoActions(page.actionRecord,-1,page.privateViewing) }
             }
             // (Resolution picker moved into the video overlay — the quality pill, left of
             //  the speed pill; tapping it opens a menu of resolutions. See TransportControls.)
 
-            Label {
+            TubeDescription {
                 id: descLabel
                 x: Theme.horizontalPageMargin
                 width: parent.width - 2 * Theme.horizontalPageMargin
                 visible: page.description.length > 0
-                text: page.description
-                textFormat: page.externalSource ? Text.PlainText : Text.AutoText
-                wrapMode: Text.Wrap
-                maximumLineCount: page.descExpanded ? 100000 : 5
-                elide: page.descExpanded ? Text.ElideNone : Text.ElideRight
-                font.pixelSize: Theme.fontSizeSmall * app.textScale
-                color: Theme.secondaryHighlightColor
+                description: page.description
+                expanded: page.descExpanded
+                onExternalLinkRequested: app.openDescriptionUrl(url)
             }
             BackgroundItem {
                 x: Theme.horizontalPageMargin

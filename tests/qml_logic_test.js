@@ -514,6 +514,27 @@ test("missing cutout APIs and empty cutouts do not create gaps", function () {
         eq(safe.top,0);eq(safe.bottom,0);
     });
 });
+test("description links escape provider text and underline web URLs", function () {
+    eq(L.descriptionHtml('Text <b>unsafe</b> & info\nhttps://example.org/a?x=1&y=2'), 'Text &lt;b&gt;unsafe&lt;/b&gt; &amp; info<br/><a href="tubefish-description:https%3A%2F%2Fexample.org%2Fa%3Fx%3D1%26y%3D2"><u>https://example.org/a?x=1&amp;y=2</u></a>');
+});
+test("description URLs retain balanced parentheses and exclude sentence punctuation", function () {
+    eq(L.descriptionHtml('(https://example.org/wiki/A_(B)).'), '(<a href="tubefish-description:https%3A%2F%2Fexample.org%2Fwiki%2FA_(B)"><u>https://example.org/wiki/A_(B)</u></a>).');
+    eq(L.descriptionHtml('https://example.org/x, https://other.org!'), '<a href="tubefish-description:https%3A%2F%2Fexample.org%2Fx"><u>https://example.org/x</u></a>, <a href="tubefish-description:https%3A%2F%2Fother.org"><u>https://other.org</u></a>!');
+});
+test("description links cannot inject markup or activate non-web schemes", function () {
+    eq(L.descriptionHtml('<img src="x"> javascript:alert(1)'), '&lt;img src=&quot;x&quot;&gt; javascript:alert(1)');
+    ["javascript:alert(1)","file:///etc/passwd","https://user@example.org/x","https://","https://example.org/\nfoo",null].forEach(function(url){eq(L.descriptionWebUrl(url),"");});
+    eq(L.descriptionHtml('https://user@example.org/x'), 'https://user@example.org/x');
+    eq(L.descriptionWebUrl('HTTPS://example.org/a#b'),'HTTPS://example.org/a#b');
+});
+test("empty and multiline descriptions preserve visible text", function () {
+    eq(L.descriptionHtml(null),"");eq(L.descriptionHtml("A\r\nB\rC\nD"),"A<br/>B<br/>C<br/>D");
+});
+test("description activation decodes exactly once and preserves query separators", function () {
+    var url="https://example.org/path?q=one&next=two%20words#part";
+    eq(L.descriptionLinkTarget("tubefish-description:"+encodeURIComponent(url)),url);
+    ["javascript:alert(1)","tubefish-description:%E0%A4%A","tubefish-description:"+encodeURIComponent("file:///etc/passwd")].forEach(function(link){eq(L.descriptionLinkTarget(link),"");});
+});
 tests.forEach(function (t) {
     try { t[1](); }
     catch (e) { failed++; console.log("FAIL: " + t[0] + "\n  " + String(e.message).split("\n").join("\n  ")); }

@@ -1,5 +1,13 @@
 # Device validation record
 
+## TubeFish 0.5.7 regression report
+
+On 13 December 2026 the user supplied screenshots showing clipped or split
+button labels in Home, video details, Channel, Following, Appearance and Search
+filters. Earlier desktop fixture results did not establish correct phone
+rendering. Version 0.5.8 addresses these reports and requires fresh phone checks;
+no successful 0.5.8 device result is claimed.
+
 ## TubeFish 0.5.6 candidate
 
 On 13 December 2026 the user reported “Works great” after installing the

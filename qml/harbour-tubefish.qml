@@ -675,6 +675,20 @@ ApplicationWindow {
     property bool externalDialogOpen: false
     property string lastExternalUrl: ""
     property double lastExternalTime: 0
+    property bool descriptionBrowserPending: false
+    function openDescriptionUrl(url) {
+        if (!Logic.descriptionWebUrl(url) || tubeLinkRouter.busy) return
+        descriptionBrowserPending = tubeLinkRouter.openBrowser(url)
+        if (!descriptionBrowserPending) showToast(qsTr("Could not open browser"))
+    }
+    Connections {
+        target: tubeLinkRouter
+        onBrowserOpened: {
+            if (!app.descriptionBrowserPending) return
+            app.descriptionBrowserPending = false
+            if (!ok) app.showToast(qsTr("Could not open browser"))
+        }
+    }
     function openCopiedLink() {
         // Read the clipboard only on this explicit user action, never on app activation.
         var copied = String(Clipboard.text || "").trim()

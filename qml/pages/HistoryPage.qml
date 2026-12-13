@@ -112,12 +112,13 @@ TubePage {
             onPressAndHold: if (!app.backend.privateSession) bulkSelection.begin(item.record)
             TubeSelectionMark { z:3; visible:bulkSelection.active; checked:bulkSelection.contains(item.record); anchors { left:parent.left; verticalCenter:parent.verticalCenter } }
             width: listView.width
-            property real thumbW: Math.round(width * 0.42)
+            readonly property var metrics: Logic.mediaRowMetrics(width,Theme.horizontalPageMargin,Theme.paddingMedium,app.iconActionSize,selectionInset,app.textScale,app.densityScale)
+            property real thumbW: metrics.thumbnail
             property real thumbH: Math.round(thumbW * 9 / 16)
             contentHeight: thumbH + 2 * Theme.paddingSmall
             property var record:Logic.videoRecord(model.id,model.title,model.channel,model.dur,model.thumbnail,"","", "")
             Rectangle { anchors.fill:parent; radius:Theme.paddingMedium; color:Theme.rgba(Theme.highlightColor, bulkSelection.contains(item.record) ? 0.17 : 0); visible:bulkSelection.active }
-            TubeIconAction { id: overflow; visible:!bulkSelection.active; width:visible ? Theme.itemSizeSmall : 0; anchors { right:parent.right; rightMargin:Theme.paddingSmall; verticalCenter:parent.verticalCenter } glyph:bulkSelection.active ? "selection" : "more"; label:bulkSelection.active ? qsTr("Toggle selection") : qsTr("Video actions"); showLabel:false; onClicked:{if(bulkSelection.active)bulkSelection.toggle(item.record);else app.videoActions(item.record)} }
+            TubeIconAction { id: overflow; visible:!bulkSelection.active; width:visible ? app.iconActionSize : 0; anchors { right:parent.right; rightMargin:Theme.paddingSmall; verticalCenter:parent.verticalCenter } glyph:bulkSelection.active ? "selection" : "more"; label:bulkSelection.active ? qsTr("Toggle selection") : qsTr("Video actions"); showLabel:false; onClicked:{if(bulkSelection.active)bulkSelection.toggle(item.record);else app.videoActions(item.record)} }
             onClicked: { if (bulkSelection.active) bulkSelection.toggle(item.record); else app.playItem(item.record,false,false) }
 
             // Long-press → toggle watched (these rows ARE the watch store).

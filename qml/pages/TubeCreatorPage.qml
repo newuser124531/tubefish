@@ -59,11 +59,11 @@ TubePage {
             Rectangle { anchors.fill:parent; radius:Theme.paddingMedium; color:Theme.rgba(Theme.highlightColor, bulkSelection.contains(item.record) ? 0.17 : 0); visible:bulkSelection.active }
             property var record:Logic.videoRecord(model.id,model.title,model.uploader || page.creator.title,model.duration,model.thumbnail,page.creator.source,page.creator.creator,page.creator.instance)
             onClicked: { if (bulkSelection.active) bulkSelection.toggle(item.record); else app.playItem(record,false,false) }
-            TubeIconAction { id:overflow; visible:!bulkSelection.active; width:visible ? Theme.itemSizeSmall : 0; anchors { right:parent.right; rightMargin:Theme.paddingSmall; verticalCenter:parent.verticalCenter } glyph: bulkSelection.active ? "selection" : "more"; label:bulkSelection.active ? qsTr("Toggle selection") : qsTr("Video actions"); showLabel:false; onClicked: { if (bulkSelection.active) bulkSelection.toggle(item.record); else app.videoActions(item.record) } }
+            TubeIconAction { id:overflow; visible:!bulkSelection.active; width:visible ? app.iconActionSize : 0; anchors { right:parent.right; rightMargin:Theme.paddingSmall; verticalCenter:parent.verticalCenter } glyph: bulkSelection.active ? "selection" : "more"; label:bulkSelection.active ? qsTr("Toggle selection") : qsTr("Video actions"); showLabel:false; onClicked: { if (bulkSelection.active) bulkSelection.toggle(item.record); else app.videoActions(item.record) } }
             Image {
                 id: thumb
                 anchors { left: parent.left; leftMargin: Theme.horizontalPageMargin+item.selectionInset; verticalCenter: parent.verticalCenter }
-                width: Math.round(parent.width*0.40)
+                width: Logic.mediaRowMetrics(item.width,Theme.horizontalPageMargin,Theme.paddingMedium,app.iconActionSize,item.selectionInset,app.textScale,app.densityScale).thumbnail
                 height: Math.round(width*9/16)
                 source: model.thumbnail
                 asynchronous: true
@@ -82,7 +82,7 @@ TubePage {
         footer: Column { width:list.width
             BusyIndicator { anchors.horizontalCenter:parent.horizontalCenter; running:page.loading; visible:running; size:BusyIndicatorSize.Small }
             Label { x:Theme.horizontalPageMargin; width:parent.width-2*x; text:page.errorText; visible:text.length>0; wrapMode:Text.Wrap; color:Theme.secondaryColor }
-            TubeButton { anchors.horizontalCenter:parent.horizontalCenter; compact:true; glyph:"more"; visible:!page.loading && page.more; text:page.errorText.length ? qsTr("Retry") : qsTr("Load more"); onClicked:page.load(false) }
+            TubeButton { width:Math.min(implicitWidth,parent.width-2*Theme.horizontalPageMargin); anchors.horizontalCenter:parent.horizontalCenter; compact:true; glyph:"more"; visible:!page.loading && page.more; text:page.errorText.length ? qsTr("Retry") : qsTr("Load more"); onClicked:page.load(false) }
         }
         ViewPlaceholder { enabled:!page.loading && !page.errorText.length && rows.count===0; text:qsTr("No videos") }
         VerticalScrollDecorator {}

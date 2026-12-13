@@ -76,6 +76,9 @@ DISTFILES += \
     qml/pages/TubeVideoActionsPage.qml \
     qml/pages/TubePeerLoginPage.qml \
     qml/pages/TubeButton.qml \
+    qml/pages/TubeButtonGroup.qml \
+    qml/pages/TubeDescription.qml \
+    qml/pages/TubeCreatorHeading.qml \
     qml/pages/TubeNavIcon.qml \
     qml/pages/TubeActionRow.qml \
     qml/pages/TubeLibraryPage.qml \

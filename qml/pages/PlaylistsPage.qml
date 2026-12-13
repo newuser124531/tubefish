@@ -48,9 +48,9 @@ TubePage {
         header: Column {
             width:listView.width; spacing:Theme.paddingSmall
             TubeHeader { selection:bulkSelection; title:qsTr("Playlists"); filterAvailable:true; onFilterClicked:app.collectionFilter("playlists") }
-            Row { x:Theme.horizontalPageMargin; width:parent.width-2*x; spacing:Theme.paddingSmall
-                TubeButton { width:(parent.width-parent.spacing)/2; glyph:"plus"; text:qsTr("New playlist"); onClicked:pageStack.push(newDialog) }
-                TubeButton { width:(parent.width-parent.spacing)/2; glyph:"link"; text:qsTr("Add playlist"); onClicked:pageStack.push(ytDialog) }
+            TubeButtonGroup { x:Theme.horizontalPageMargin; width:parent.width-2*x
+                TubeButton { glyph:"plus"; text:qsTr("New playlist"); onClicked:pageStack.push(newDialog) }
+                TubeButton { glyph:"link"; text:qsTr("Add playlist"); onClicked:pageStack.push(ytDialog) }
             }
         }
 

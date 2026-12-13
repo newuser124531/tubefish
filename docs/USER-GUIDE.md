@@ -81,7 +81,7 @@ Open the gear, then select the relevant Settings section.
 
 | Section | Controls and scope |
 | --- | --- |
-| Appearance | Sailfish (default) or TubeFish original icon style, applied throughout the app; Editorial or Wallpaper surface; Compact, Balanced or Comfortable density; independent Small, Medium or Large text and icon sizes. The preview reflects these choices. Some inherited controls retain system sizing. |
+| Appearance | Silica (default) or TubeFish original icon style, applied throughout the app; Editorial or Wallpaper surface; Compact, Balanced or Comfortable density; independent Small, Medium or Large text and icon sizes. The preview reflects these choices. Some inherited controls retain system sizing. |
 | Playback | Preferred quality, caption language, double-tap seeking, queue autoplay, hardware decoding, portrait fullscreen, equalizer and volume boost. Available streams and captions depend on the source. Hardware decoding is experimental and applies to the next video. |
 | Downloads | Choose a writable media folder or reset to the app folder. |
 | Sources | Choose the default discovery provider and configure PeerTube discovery. |
@@ -102,3 +102,7 @@ Home provides Search, Following and a header refresh control. A failed refresh k
 Library gives Downloads and Watch later prominent cards, followed by Following, Playlists, History and the two queues. Downloads has direct All, Video and Audio tabs; the filter sheet retains name filtering and ordering. Find channels opens channel discovery. Empty filtered collections offer Clear filters.
 
 The playlist picker has a search field and inline New playlist control. Errors leave it open so the operation can be retried. A published playlist's three-dot sheet offers collection actions; downloading or copying its members does not alter the published playlist.
+
+Description web links are underlined. Tap one to open it in Jolla Browser,
+including when TubeFish is configured as a system link handler. Other
+description text remains non-interactive.

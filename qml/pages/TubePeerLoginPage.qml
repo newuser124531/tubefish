@@ -19,6 +19,7 @@ TubePage {
             Label { x:Theme.horizontalPageMargin; width:parent.width-2*x; text:qsTr("Credentials go only to this server. Session ends when TubeFish closes."); wrapMode:Text.Wrap; color:Theme.secondaryColor; font.pixelSize:Theme.fontSizeExtraSmall * app.textScale }
             Label { x:Theme.horizontalPageMargin; width:parent.width-2*x; visible:text.length>0; text:page.errorText; wrapMode:Text.Wrap; color:Theme.highlightColor; font.pixelSize:Theme.fontSizeSmall * app.textScale }
             TubeButton {
+                width:Math.min(implicitWidth,parent.width-2*Theme.horizontalPageMargin)
                 anchors.horizontalCenter:parent.horizontalCenter; glyph:"account"; emphasized:true; text:qsTr("Sign in")
                 enabled:!app.backend.privateSession && !app.backend.peerAccountBusy && app.backend.peerAccountReady && server.text.length>0 && user.text.length>0 && pass.text.length>0
                 onClicked:{

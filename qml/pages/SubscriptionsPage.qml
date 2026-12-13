@@ -37,10 +37,10 @@ TubePage {
             width:list.width
             spacing:Theme.paddingSmall
             TubeHeader { selection:bulkSelection; title:qsTr("Following"); filterAvailable:true; filterActive:!!app.backend.collectionView("following").query || !!app.backend.collectionView("following").filter; onFilterClicked:app.collectionFilter("following") }
-            Row {
-                x:Theme.horizontalPageMargin; width:parent.width-2*x; spacing:Theme.paddingSmall
-                TubeButton { width:(parent.width-parent.spacing)/2; glyph:"search"; compact:true; text:qsTr("Find channels"); onClicked:app.navigateTo("search", "channel") }
-                TubeButton { width:(parent.width-parent.spacing)/2; glyph:"import"; compact:true; text:qsTr("Import"); enabled:!app.backend.privateSession; onClicked:app.importNewpipe() }
+            TubeButtonGroup {
+                x:Theme.horizontalPageMargin; width:parent.width-2*x
+                TubeButton { glyph:"search"; compact:true; text:qsTr("Find channels"); onClicked:app.navigateTo("search", "channel") }
+                TubeButton { glyph:"import"; compact:true; text:qsTr("Import"); enabled:!app.backend.privateSession; onClicked:app.importNewpipe() }
             }
             Label { x:Theme.horizontalPageMargin; width:parent.width-2*x; color:app.textMuted; font.pixelSize:Theme.fontSizeExtraSmall*app.textScale; text:qsTr("%1 channels").arg(page.subscriptions.length) }
         }

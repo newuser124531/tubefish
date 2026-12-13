@@ -6,8 +6,9 @@ Modified for TubeFish on 2026-12-13 from FinTube 1.5.3.
 
 TubeFish is a native Sailfish OS video client. Discover videos, follow creators, organise local playlists, download media and keep playback running while browsing. Public viewing does not require an account.
 
-Version 0.5.7 offers consistent Sailfish and TubeFish original icon styles in
-Settings → Appearance, improved compact layouts and floating queue dragging.
+Version 0.5.8 is being checked on device after correcting the button-layout
+regressions reported in 0.5.7. It keeps Silica icons as the default, includes
+TubeFish original icons, and adds clickable description links.
 See the [release notes](RELEASE-NOTES.md) and [device checks](docs/TEST-BUILD.md).
 
 ## Features

@@ -313,6 +313,39 @@ function dbusUrlArg(url) {
     return (url && url.length > 0) ? String(url[0]) : ""
 }
 
+// Descriptions are plain provider text. Escape it before adding our own web anchors.
+function descriptionWebUrl(value) {
+    if (typeof value !== "string" || value.length > 4096 || /[\s\x00-\x1f\x7f<>"']/.test(value)) return ""
+    var match = /^(https?):\/\/([^\/?#]+)(?:[\/?#]|$)/i.exec(value)
+    if (!match || !match[2] || match[2].indexOf("@") >= 0) return ""
+    return value
+}
+function descriptionHtml(value) {
+    function escape(text) {
+        return text.replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;").replace(/'/g,"&#39;")
+    }
+    var text = String(value || ""), expression = /https?:\/\/[^\s<>"']+/gi, result = "", start = 0, match
+    while ((match = expression.exec(text))) {
+        var url = match[0].replace(/[.,!?:;]+$/g,""), pairs = [["(",")"],["[","]"],["{","}"]]
+        for (var i=0;i<pairs.length;i++) {
+            var pair=pairs[i]
+            while (url.charAt(url.length-1) === pair[1] && url.split(pair[1]).length > url.split(pair[0]).length) url=url.slice(0,-1)
+        }
+        result += escape(text.slice(start,match.index))
+        result += descriptionWebUrl(url) ? '<a href="tubefish-description:'+encodeURIComponent(url)+'"><u>'+escape(url)+'</u></a>'+escape(match[0].slice(url.length)) : escape(match[0])
+        start = expression.lastIndex
+    }
+    return (result+escape(text.slice(start))).replace(/\r\n?|\n/g,"<br/>")
+}
+
+// StyledText preserves entity escapes in href values; use an encoded internal target.
+function descriptionLinkTarget(link) {
+    var prefix="tubefish-description:"
+    if (typeof link !== "string" || link.indexOf(prefix)!==0) return ""
+    try { return descriptionWebUrl(decodeURIComponent(link.slice(prefix.length))) }
+    catch (error) { return "" }
+}
+
 // Where a classified link (engine parse_youtube_url) goes: {page: "video", id} | {page: "channel",
 // ref, id} | {page: "playlist", ref} (saved to the library, then the library opens), or null.
 function routeFor(res) {

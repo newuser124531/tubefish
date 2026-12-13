@@ -269,6 +269,7 @@ TubePage {
                     color: Theme.secondaryColor
                 }
                 TubeButton {
+                    width:Math.min(implicitWidth,parent.width)
                     anchors.horizontalCenter: parent.horizontalCenter
                     visible: page.channelId.length > 0
                     enabled: !app.backend.privateSession
@@ -292,6 +293,7 @@ TubePage {
             }
 
             TubeButton {
+                width:Math.min(implicitWidth,parent.width-2*Theme.horizontalPageMargin)
                 anchors.horizontalCenter: parent.horizontalCenter
                 visible: !page.loading && !page.errorText.length
                 compact: true; glyph: "playlists"; text: qsTr("Playlists")
@@ -308,13 +310,14 @@ TubePage {
             onPressAndHold: if (!app.backend.privateSession) bulkSelection.begin(delegateItem.record)
             TubeSelectionMark { z:3; visible:bulkSelection.active; checked:bulkSelection.contains(delegateItem.record); anchors { left:parent.left; verticalCenter:parent.verticalCenter } }
             width: listView.width
-            property real thumbW: Math.round(width * 0.42)
+            readonly property var metrics: Logic.mediaRowMetrics(width,Theme.horizontalPageMargin,Theme.paddingMedium,app.iconActionSize,selectionInset,app.textScale,app.densityScale)
+            property real thumbW: metrics.thumbnail
             property real thumbH: Math.round(thumbW * 9 / 16)
             Rectangle { anchors.fill:parent; radius:Theme.paddingMedium; color:Theme.rgba(Theme.highlightColor, bulkSelection.contains(delegateItem.record) ? 0.17 : 0); visible:bulkSelection.active }
             property var record: Logic.videoRecord(model.id,model.title,model.uploader || page.channelName,model.duration,model.thumbnail,"youtube",page.channelId || model.channel_id || "", "")
             contentHeight: Math.max(thumbH, videoMetadata.height, overflow.height) + 2 * Theme.paddingSmall
             TubeIconAction {
-                id: overflow; visible:!bulkSelection.active; width:visible ? Theme.itemSizeSmall : 0; z: 2
+                id: overflow; visible:!bulkSelection.active; width:visible ? app.iconActionSize : 0; z: 2
                 anchors { right: parent.right; rightMargin: Theme.paddingSmall; verticalCenter: parent.verticalCenter }
                 glyph: bulkSelection.active ? "selection" : "more"; label: bulkSelection.active ? qsTr("Toggle selection") : qsTr("Video actions"); showLabel: false
                 onClicked: { if (bulkSelection.active) bulkSelection.toggle(delegateItem.record); else app.videoActions(delegateItem.record) }

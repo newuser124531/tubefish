@@ -367,7 +367,7 @@ TubePage {
             TubeEmptyState {
                 width: parent.width
                 visible: resultsModel.count === 0
-                height: visible ? Math.max(implicitHeight, listView.height) : 0
+                height: visible ? (page.compactResults ? implicitHeight : Math.max(implicitHeight, listView.height)) : 0
                 busy: page.loading
                 glyph: page.statusError ? "external" : "search"
                 title: page.loading ? qsTr("Searching…") : page.statusError ? qsTr("Search couldn’t finish") : page.lastQuery.length ? qsTr("No results") : qsTr("Find your next video")

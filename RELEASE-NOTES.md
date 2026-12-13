@@ -1,25 +1,16 @@
-# TubeFish 0.5.7
+# TubeFish 0.5.8 candidate
 
-- Choose **Sailfish** or **TubeFish original** icons in Settings → Appearance.
-  Both are included in one package. A shared mapping keeps the same action
-  consistent in menus, quick actions, the player, Library and Settings.
-- Apply the selected Sailfish glyphs, including cloud downloads, users for
-  Following, the filled Follow bell, plain CC and the scaled selection tick.
-  Saved items retain their symbol. Source identity marks retain their colours.
-- Keep three dots for actions and smaller three-bar handles for queue dragging.
-  Rows lift into a floating preview with a destination marker and edge scrolling.
-- Prevent Following and source/tab controls from clipping. Compact Search hides
-  the per-row quick-action strip; all actions remain available under three dots.
-- Preserve the player icon interface and verify live icon switching in playback
-  controls and all five playback menu sections.
-- Correct provenance classifications for preserved legacy raster variants without
-  changing their bytes. Required third-party notices and licence texts remain.
+- Correct button sizing using the rendered Silica label. Keep words whole and
+  center text/icons together; grouped controls share heights and adapt columns.
+- Apply the fix across Home, video creator actions, Channel, Following,
+  Appearance, search/collection filters, playlists, accounts and download actions.
+- Align Channel, History and playlist thumbnail proportions with Home/Search.
+  Compact Search keeps its empty-state message closer to the controls.
+- Underline description web links and open their exact address in Jolla Browser.
+  Query parameters are preserved; other provider text is escaped and displayed
+  as text. Browser handoff uses the existing sandbox permission.
+- Keep Silica icons as the default. TubeFish original remains selectable.
 
-The earlier shared-player ownership fix and revised launcher icon are retained.
-Upgrade the existing package to preserve data and settings. Automated checks do
-not replace the [phone checks](docs/TEST-BUILD.md) for this version. Build logs,
-source and package hashes accompany the release.
-
-Existing provider, remembered-session, optional-helper and Android browser
-handoff limitations remain in [STATUS.md](docs/STATUS.md) and
-[DEPENDENCY-REVIEW.md](docs/DEPENDENCY-REVIEW.md).
+This candidate responds to the phone screenshots showing regressions in 0.5.7.
+It requires the new [phone checks](docs/TEST-BUILD.md) before being described as
+fully verified on device. Build logs and source/package hashes accompany it.
