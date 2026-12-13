@@ -14,7 +14,7 @@
   "files": [
     {
       "path": ".github/workflows/rpm.yml",
-      "sha256": "31e1e634bfe6fdb7d762d3bd5459e97dd6e76a68677750f71a1d296956086c9d",
+      "sha256": "d70591c5ebe07e33e2a2c7b1b7c161a49ae24a148bbe7cafb8b6f3ee8901a860",
       "status": "added",
       "license": "GPL-3.0-only",
       "origin": "TubeFish repository addition; no separate third-party source declared"
