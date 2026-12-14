@@ -11,26 +11,38 @@ TubeSheet {
     title:qsTr("Sort and filter")
     onDismissed:app.closeSheet()
     Component.onCompleted:{ var p=Logic.collectionPrefs(initial,collection); key=p.key; ascending=p.ascending; selectedFilter=p.filter; search.text=p.query }
-    SectionHeader { text:qsTr("Sort by") }
-    TubeButtonGroup {
-        x:Theme.horizontalPageMargin; width:parent.width-2*x
-        TubeButton { compact:true; text:qsTr("Date added"); emphasized:sheet.key==="added"; onClicked:sheet.key="added" }
-        TubeButton { compact:true; text:qsTr("Name"); emphasized:sheet.key==="name"; onClicked:sheet.key="name" }
+    TubeFilterSelector {
+        label:qsTr("Sort by")
+        choices:[{code:"added",name:qsTr("Date added")},{code:"name",name:qsTr("Name")}]
+        selectedCode:sheet.key
+        onChosen:sheet.key=code
     }
-    TubeButtonGroup {
-        x:Theme.horizontalPageMargin; width:parent.width-2*x
-        TubeButton { compact:true; text:qsTr("Ascending"); emphasized:sheet.ascending; onClicked:sheet.ascending=true }
-        TubeButton { compact:true; text:qsTr("Descending"); emphasized:!sheet.ascending; onClicked:sheet.ascending=false }
+    TubeFilterSelector {
+        label:qsTr("Order")
+        choices:[{code:false,name:qsTr("Descending")},{code:true,name:qsTr("Ascending")}]
+        selectedCode:sheet.ascending
+        onChosen:sheet.ascending=code
     }
-    SectionHeader { text:qsTr("Filter") }
     SearchField { id:search; width:parent.width; placeholderText:qsTr("Filter by name"); EnterKey.onClicked:focus=false }
-    Repeater {
-        model:sheet.collection==="following" ? ["","youtube","peertube","dailymotion","archive"] : sheet.collection==="downloads" ? ["","video","audio"] : sheet.collection==="playlists" ? ["","local","youtube"] : []
-        TubeActionRow { x:Theme.horizontalPageMargin; width:parent.width-2*x; flat:true; glyph:sheet.selectedFilter===modelData ? "check" : "filter"; title:modelData==="" ? qsTr("All") : modelData==="video" ? qsTr("Video") : modelData==="audio" ? qsTr("Audio") : modelData==="local" ? qsTr("Local") : Logic.providerName(modelData); onClicked:sheet.selectedFilter=modelData }
+    TubeFilterSelector {
+        label:sheet.collection==="following" ? qsTr("Source") : qsTr("Type")
+        choices:{
+            var keys=sheet.collection==="following" ? ["","youtube","peertube","dailymotion","archive"] : sheet.collection==="downloads" ? ["","video","audio"] : sheet.collection==="playlists" ? ["","local","youtube"] : []
+            return keys.map(function(key){return {code:key,name:key==="" ? qsTr("All") : key==="video" ? qsTr("Video") : key==="audio" ? qsTr("Audio") : key==="local" ? qsTr("Local") : Logic.providerName(key)}})
+        }
+        visible:choices.length>0
+        selectedCode:sheet.selectedFilter
+        onChosen:sheet.selectedFilter=code
     }
-    TubeButtonGroup {
+    Row {
         x:Theme.horizontalPageMargin; width:parent.width-2*x
-        TubeButton { text:qsTr("Reset"); onClicked:{ var p=Logic.collectionPrefs({},sheet.collection); sheet.key=p.key; sheet.ascending=p.ascending; sheet.selectedFilter=""; search.text="" } }
-        TubeButton { emphasized:true; text:qsTr("Apply"); onClicked:{app.backend.setCollectionView(sheet.collection,{key:sheet.key,ascending:sheet.ascending,filter:sheet.selectedFilter,query:search.text});app.closeSheet()} }
+        spacing:app.uiPaddingSmall
+        BackgroundItem {
+            objectName:"resetFilters"
+            width:(parent.width-parent.spacing)/2; height:apply.height
+            Label { anchors.centerIn:parent; text:qsTr("Reset"); color:parent.highlighted ? Theme.highlightColor : app.textInk; font.pixelSize:Theme.fontSizeExtraSmall*app.textScale }
+            onClicked:{var p=Logic.collectionPrefs({},sheet.collection); sheet.key=p.key; sheet.ascending=p.ascending; sheet.selectedFilter=""; search.text=""}
+        }
+        TubeButton { id:apply; objectName:"applyFilters"; width:(parent.width-parent.spacing)/2; emphasized:true; text:qsTr("Apply"); onClicked:{app.backend.setCollectionView(sheet.collection,{key:sheet.key,ascending:sheet.ascending,filter:sheet.selectedFilter,query:search.text});app.closeSheet()} }
     }
 }

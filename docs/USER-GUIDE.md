@@ -15,7 +15,7 @@ The main tabs are Home, Search and Library. Home provides recent media and short
 
 ## Find and follow media
 
-Enter a search term or paste a media link in Search and press the search button. Choose the provider explicitly. YouTube offers Videos, Channels and Playlists; the other providers expose the search types implemented for that service. YouTube video search provides sorting, date and duration filters. Apply the filter sheet to submit the updated search. The default provider can be changed in Sources.
+Enter a search term or paste a media link in Search and press the search button. Choose the provider explicitly. YouTube offers Videos, Channels and Playlists; the other providers expose the search types implemented for that service. YouTube video search provides sorting, date and duration filters. Tap a selector to change its value, then Apply to submit the updated search; closing the panel discards changes. When **Settings → Privacy → Hide Shorts** is off, the **Show** selector also offers **All videos** or **Shorts only**. The default provider can be changed in Sources.
 
 Follow a supported channel directly from its result or creator page. A solid bell means Following; a hollow bell means not following. Following is a local creator directory and does not change subscriptions on the remote account. PeerTube follows retain the originating server. Use channel pages to browse available uploads and published playlists.
 

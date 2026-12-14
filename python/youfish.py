@@ -3822,17 +3822,17 @@ def _pb_field(num, val):
 # = 12 02 18 01; sort-by-views = CAM= = 08 03):
 #   top field 1  = sort_by   (1 rating, 2 upload-date, 3 view-count; 0/relevance omitted)
 #   sub  field 1 = uploaded  (1 hour, 2 today, 3 week, 4 month, 5 year)
-#   sub  field 2 = type      (1 video, 2 channel, 3 playlist)
+#   sub  field 2 = type      (1 video, 2 channel, 3 playlist, 9 Shorts)
 #   sub  field 3 = duration  (1 <4min, 2 >20min, 3 4-20min)
-def _search_filter_sp(sort=0, date=0, dur=0, video_only=False):
+def _search_filter_sp(sort=0, date=0, dur=0, video_only=False, shorts_only=False):
     """Build the `sp=` value (percent-encoded) for a filtered search, or "" when nothing is set.
     video_only pins type=video so the results page returns clean video rows, not mixed shelves."""
     top = _pb_field(1, sort) if sort else b""
     sub = b""
     if date:
         sub += _pb_field(1, date)         # fields kept in ascending order, as YouTube emits them
-    if video_only:
-        sub += _pb_field(2, 1)
+    if video_only or shorts_only:
+        sub += _pb_field(2, 9 if shorts_only else 1)
     if dur:
         sub += _pb_field(3, dur)
     if sub:
@@ -3985,13 +3985,15 @@ def search(query, n=15, kind="video", start=1, filters=None):
     the UI can page in more as it scrolls (mirrors channel_videos). Members-only videos are
     dropped (they can't be played without the membership); Shorts too when hide_shorts is on.
 
-    `filters` (video kind only) = {"sort","date","dur"} in yt `sp` values; when any is set the
+    `filters` (video kind only) = {"sort","date","dur","shorts"}; shorts="only" selects
+    YouTube's Shorts type when the global Hide Shorts preference is off. When any is set the
     query runs through the results page with an `sp=` filter instead of plain ytsearch.
     InnerTube /search answers first (_search_innertube); yt-dlp is the fallback."""
     path = _ytdlp_path()
     if kind not in ("video", "channel", "playlist"):
         kind = "video"
     f = filters or {}
+    shorts_only = kind == "video" and f.get("shorts") == "only" and not _hide_shorts()
     try:
         fsort = int(f.get("sort") or 0)
         fdate = int(f.get("date") or 0)
@@ -4009,7 +4011,7 @@ def search(query, n=15, kind="video", start=1, filters=None):
     # discovery uses yt-dlp's flat search results, not a video-search fallback.
     fast = None if kind == "playlist" else _search_innertube(query, n, kind, start,
                              _SEARCH_SP["channel"] if kind == "channel" else
-                             _search_filter_sp(fsort, fdate, fdur, video_only=True))
+                             _search_filter_sp(fsort, fdate, fdur, video_only=True, shorts_only=shorts_only))
     if fast is not None:
         return fast
     if not path:
@@ -4019,10 +4021,10 @@ def search(query, n=15, kind="video", start=1, filters=None):
         if kind in ("channel", "playlist"):
             target = ("https://www.youtube.com/results?search_query=%s&sp=%s"
                       % (urllib.parse.quote(query), _SEARCH_SP[kind]))
-        elif fsort or fdate or fdur:
+        elif fsort or fdate or fdur or shorts_only:
             # A filter is set → run the results page with an sp= filter (video-only). Paging still
             # works: --playlist-items below slices [start:end] out of the paginated results.
-            sp = _search_filter_sp(fsort, fdate, fdur, video_only=True)
+            sp = _search_filter_sp(fsort, fdate, fdur, video_only=True, shorts_only=shorts_only)
             target = ("https://www.youtube.com/results?search_query=%s&sp=%s"
                       % (urllib.parse.quote(query), sp))
         else:

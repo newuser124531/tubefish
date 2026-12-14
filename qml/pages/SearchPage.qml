@@ -50,8 +50,10 @@ TubePage {
     property int fSort: 0    // 0 relevance · 1 rating · 2 upload date · 3 view count
     property int fDate: 0    // 0 any · 2 today · 3 week · 4 month · 5 year
     property int fDur: 0     // 0 any · 1 <4min · 2 >20min · 3 4-20min
-    readonly property bool filtersActive: fSort > 0 || fDate > 0 || fDur > 0
-    function filterObj() { return { sort: page.fSort, date: page.fDate, dur: page.fDur } }
+    property string fShorts: "all"
+    readonly property bool shortsOnly: !app.backend.hideShorts && fShorts === "only"
+    readonly property bool filtersActive: fSort > 0 || fDate > 0 || fDur > 0 || shortsOnly
+    function filterObj() { return { sort: page.fSort, date: page.fDate, dur: page.fDur, shorts: page.shortsOnly ? "only" : "all" } }
     // Re-run the current query when a filter changes (video kind only; no-op before a first search).
     function applyFilters() {
         if (page.sourceKey !== "youtube" || page.searchKind !== "video" || page.lastQuery.length === 0)
@@ -222,7 +224,8 @@ TubePage {
                     searchField.focus=false; Qt.inputMethod.hide()
                     app.openSheet(Qt.resolvedUrl("TubeSearchFilterSheet.qml"), {
                         sortCode:page.fSort,dateCode:page.fDate,lengthCode:page.fDur,
-                        applied:function(s,d,l){page.fSort=s;page.fDate=d;page.fDur=l;page.applyFilters()}
+                        shortsMode:page.shortsOnly ? "only" : "all",
+                        applied:function(s,d,l,h){page.fSort=s;page.fDate=d;page.fDur=l;page.fShorts=h;page.applyFilters()}
                     })
                 }
             }
@@ -287,7 +290,8 @@ TubePage {
                 x: Theme.horizontalPageMargin; width: parent.width - 2*x
                 text: [({0:qsTr("Relevance"),1:qsTr("Rating"),2:qsTr("Upload date"),3:qsTr("View count")})[page.fSort] || qsTr("Filtered"),
                        ({0:"",2:qsTr("Today"),3:qsTr("This week"),4:qsTr("This month"),5:qsTr("This year")})[page.fDate],
-                       ({0:"",1:qsTr("Under 4 minutes"),2:qsTr("Over 20 minutes"),3:qsTr("4–20 minutes")})[page.fDur]].filter(function(v){return !!v}).join(" · ")
+                       ({0:"",1:qsTr("Under 4 minutes"),2:qsTr("Over 20 minutes"),3:qsTr("4–20 minutes")})[page.fDur],
+                       page.shortsOnly ? qsTr("Shorts only") : ""].filter(function(v){return !!v}).join(" · ")
                 wrapMode: Text.Wrap; color: app.textMuted
                 font.pixelSize: Theme.fontSizeExtraSmall * app.textScale
             }

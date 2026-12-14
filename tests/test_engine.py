@@ -1702,6 +1702,13 @@ class SearchFilterSp(unittest.TestCase):
     def test_empty_when_nothing_set(self):
         self.assertEqual(youfish._search_filter_sp(), "")
 
+    def test_shorts_type_combines_with_existing_filters(self):
+        self.assertEqual(self._dec(youfish._search_filter_sp(shorts_only=True)),
+                         b"\x12\x02\x10\x09")
+        self.assertEqual(self._dec(youfish._search_filter_sp(sort=2, date=3, dur=1,
+                                                           video_only=True, shorts_only=True)),
+                         b"\x08\x02\x12\x06\x08\x03\x10\x09\x18\x01")
+
 
 class SearchFiltersRouting(unittest.TestCase):
     """search() uses the sp= results URL only when a filter is set, else plain ytsearch."""
@@ -1730,6 +1737,27 @@ class SearchFiltersRouting(unittest.TestCase):
         youfish.search("cats", n=5, filters={"sort": 3})
         self.assertIn("/results?search_query=", self._target())
         self.assertIn("&sp=", self._target())
+
+    def test_shorts_fallback_preserves_filters_and_paging(self):
+        old = youfish._hide_shorts
+        self.addCleanup(setattr, youfish, '_hide_shorts', old)
+        youfish._hide_shorts = lambda: False
+        youfish.search("cats", n=5, start=6, filters={"sort": 2, "date": 3, "shorts": "only"})
+        params = urllib.parse.parse_qs(urllib.parse.urlsplit(self._target()).query)
+        self.assertEqual(base64.b64decode(params['sp'][0]), b"\x08\x02\x12\x04\x08\x03\x10\x09")
+        self.assertEqual(self.calls[0][self.calls[0].index('--playlist-items') + 1], '6:10')
+
+    def test_hidden_shorts_and_other_kinds_keep_existing_routes(self):
+        old = youfish._hide_shorts
+        self.addCleanup(setattr, youfish, '_hide_shorts', old)
+        youfish._hide_shorts = lambda: True
+        youfish.search("cats", filters={"shorts": "only"})
+        self.assertEqual(self._target(), 'ytsearch15:cats')
+        self.calls.clear()
+        youfish._hide_shorts = lambda: False
+        youfish.search("cats", kind='channel', filters={"shorts": "only"})
+        params = urllib.parse.parse_qs(urllib.parse.urlsplit(self._target()).query)
+        self.assertEqual(base64.b64decode(params['sp'][0]), b"\x12\x02\x10\x02")
 
 
 class SearchChannelsFallback(unittest.TestCase):
@@ -3874,6 +3902,23 @@ class InnertubeEngineWiring(unittest.TestCase):
         self.assertEqual((ch["type"], ch["id"], ch["title"], ch["subscribers"]),
                          ("channel", CID, "MKBHD", 19000000))
         self.assertTrue(ch["thumbnail"].startswith("https://yt3.example/"))
+
+    def test_shorts_search_uses_type_and_keeps_pagination(self):
+        old = youfish._hide_shorts
+        self.addCleanup(setattr, youfish, '_hide_shorts', old)
+        youfish._hide_shorts = lambda: False
+        sp = youfish._search_filter_sp(date=3, video_only=True, shorts_only=True)
+        self.fake.searches[("cats", sp)] = {
+            "items": [self._svid(1, short=True), self._svid(2, short=True, duration=180)],
+            "continuation": "SHORTS2"}
+        self.fake.searches["SHORTS2"] = {"items": [self._svid(3, short=True)], "continuation": None}
+        first = youfish.search("cats", n=2, filters={"date": 3, "shorts": "only"})
+        second = youfish.search("cats", n=2, start=3, filters={"date": 3, "shorts": "only"})
+        self.assertEqual([e['id'] for e in first['items']], ['vid00000001', 'vid00000002'])
+        self.assertTrue(first['has_more'])
+        self.assertEqual([e['id'] for e in second['items']], ['vid00000003'])
+        self.assertFalse(second['has_more'])
+        self.assertEqual([c[1] for c in self.fake.calls], [("cats", sp), "SHORTS2"])
 
     def test_search_falls_back_to_ytdlp(self):
         self.fake.searches[("cats", youfish._search_filter_sp(video_only=True))] = \

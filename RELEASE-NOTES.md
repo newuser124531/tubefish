@@ -1,3 +1,10 @@
+# TubeFish 0.5.9 (prerelease)
+
+- Compact native selectors in Search and Library filter panels, with a text Reset action and a single Apply button.
+- **All videos / Shorts only** in YouTube Search filters when **Hide Shorts** is disabled. Hide Shorts retains priority, and existing sort, date and duration choices continue to apply.
+
+Filter changes take effect on Apply; closing the panel discards them.
+
 # TubeFish 0.5.8
 
 Released 14 December 2026.

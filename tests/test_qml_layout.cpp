@@ -8,6 +8,8 @@
 #include <QDebug>
 #include <QVariant>
 #include <QJSValue>
+#include <QEventLoop>
+#include <QTimer>
 #include <memory>
 #include <cstdio>
 #include <unistd.h>
@@ -70,7 +72,32 @@ int main(int argc, char **argv)
         QQmlComponent check(&engine,QUrl::fromLocalFile(path));
         if (!check.isReady()) { qCritical() << path << check.errors(); return 7; }
     }
-    qInfo() << "17 native page/component compilation checks passed";
+    for (const QString &page : {QStringLiteral("TubeFilterSelector"), QStringLiteral("TubeSearchFilterSheet"), QStringLiteral("TubeFilterSheet")}) {
+        QQmlComponent check(&engine,QUrl::fromLocalFile(QStringLiteral("/source/qml/pages/")+page+QStringLiteral(".qml")));
+        if (!check.isReady()) { qCritical() << page << check.errors(); return 8; }
+    }
+    QQmlComponent filters(&engine,QUrl::fromLocalFile(QStringLiteral("/source/tests/layout/FiltersFixture.qml")));
+    std::unique_ptr<QObject> filterObject(filters.create());
+    auto *filterRoot = qobject_cast<QQuickItem *>(filterObject.get());
+    if (!filterRoot) { qCritical() << filters.errors(); return 9; }
+    filterRoot->setParentItem(window.contentItem());
+    auto checkFilters = [&](const char *method) {
+        QCoreApplication::processEvents(); control.polishItems();
+        QVariant result;
+        if (!QMetaObject::invokeMethod(filterRoot,method,Q_RETURN_ARG(QVariant,result))) return false;
+        if (result.userType()==qMetaTypeId<QJSValue>()) result=result.value<QJSValue>().toVariant();
+        if (result.type()!=QVariant::List || !result.toList().isEmpty()) { qCritical() << method << result; return false; }
+        return true;
+    };
+    if (!checkFilters("checkState")) return 10;
+    QMetaObject::invokeMethod(filterRoot,"openUploaded");
+    QEventLoop animation;
+    QTimer::singleShot(400,&animation,SLOT(quit()));
+    animation.exec();
+    if (!checkFilters("checkExpanded")) return 11;
+    filterRoot->setParentItem(nullptr);
+    qInfo() << "Native filter selection, Reset, Apply, cancellation, Shorts visibility and inline expansion checks passed";
+    qInfo() << "20 native page/component compilation checks passed";
     root->setParentItem(nullptr);
     qInfo() << configurations << "native Qt/Silica layout configurations passed";
     return 0;
