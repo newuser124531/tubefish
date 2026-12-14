@@ -5,16 +5,25 @@
 - ARM64 Sailfish OS device. The current packaging target is Sailfish OS 5.2 with Qt 5.6 and the native Sailfish multimedia and WebView components.
 - Network access for online content, playback-helper provisioning and updates.
 - Sufficient storage for media, helper tools and the local library.
-- Harpoon and authorised access to the TubeFish release repository.
 
 ## Install or update
 
-1. Configure Harpoon to use `newuser124531/tubefish` and grant it the required repository access.
-2. Refresh the repository and select the desired `harbour-tubefish` aarch64 RPM.
+### Through Harpoon
+
+1. Add the public repository `newuser124531/tubefish` to Harpoon.
+2. Refresh the repository and select the latest stable `harbour-tubefish` aarch64 RPM.
 3. Install the package, then launch TubeFish from the application grid.
 4. Review the requested permissions and allow the application to prepare its playback helpers. Use Settings → About and tools to inspect their status if playback fails.
 
-Upgrades use the same RPM name and Sailjail application identity. Do not uninstall or clear application data as a routine upgrade step. Releases are tagged to the corresponding build commit; release RPMs are checksum-verified before publication. A newer source commit on `main` need not have a corresponding RPM yet.
+### From an RPM
+
+Download the aarch64 RPM from the [latest stable release](https://github.com/newuser124531/tubefish/releases/latest) into the phone's Downloads folder. Open it with the system package installer, or install it from a terminal using `devel-su rpm -Uvh <rpm-path>`. The release includes `SHA256SUMS` for verifying the download.
+
+### Upgrades
+
+Close TubeFish before updating. Install over the existing package to preserve the library, settings and helper installations; uninstalling or clearing application data is unnecessary. Upgrades retain the `harbour-tubefish` package name and Sailjail identity.
+
+Version 0.5.8 uses the same RPM as 0.5.8-rc2, so users of that candidate already have the stable package. Source changes on `main` may precede the next packaged release.
 
 ## First use
 
@@ -22,17 +31,17 @@ Search YouTube or select another source. Public viewing does not require an acco
 
 ## Android links and native browser defaults
 
-The 0.5.4 native-default setup does **not** fix the confirmed Android handoff. A device trace shows Android calling `org.sailfishos.browser.ui.openUrl` at `/ui` directly, which bypasses native HTTP/HTTPS default selection. Android Signal therefore opens Jolla Browser even while `xdg-mime` reports the TubeFish router as the default. An `enabled: true` setup result describes those native defaults only.
+Native applications can offer TubeFish for supported media links. Android AppSupport may open Jolla Browser directly, bypassing native default handlers. For links received in Android apps, copy the address and paste it into TubeFish's Search field.
 
-Restore the previous browser defaults as the normal phone user:
+The optional native-default router introduced in 0.5.4 cannot intercept that Android handoff. If you previously enabled it and want to restore your browser defaults, run this as the normal phone user:
 
 ```sh
 python3 /usr/share/harbour-tubefish/tools/android-links.py disable
 ```
 
-Restoring preserves any browser chosen subsequently. Native per-domain TubeFish registration remains available independently. Use a copied YouTube link in TubeFish as the current Android fallback. A separate Android receiver or an AppSupport/browser integration change is required to intercept the direct handoff; no such integration is included in TubeFish. Links navigated inside an Android browser also need that browser to offer external-app handling.
+Restoring preserves any browser chosen subsequently. TubeFish's native per-domain registration remains available independently. Links inside an Android browser also depend on that browser offering external-app handling.
 
-The optional native-only chooser remains available through `enable`; `status` reads its configuration. It requires Jolla Browser as the existing HTTP and HTTPS default, sends supported media domains to TubeFish confirmation, and sends other web links directly to Jolla Browser. Installation does not change defaults. Restore routing before uninstalling TubeFish.
+The router's `enable` and `status` commands remain available. It requires Jolla Browser as the existing HTTP and HTTPS default, sends supported media domains to TubeFish confirmation, and sends other web links directly to Jolla Browser. Installing TubeFish does not change those defaults. Restore routing before uninstalling if you enabled it.
 
 ## Troubleshooting
 

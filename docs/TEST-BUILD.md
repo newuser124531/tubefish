@@ -1,8 +1,8 @@
 # TubeFish 0.5.8 regression checks
 
-The user confirmed the 0.5.8-rc2 candidate works well on 14 December 2026.
-Stable 0.5.8 uses the same RPM. This checklist remains available for regression
-testing; the brief confirmation does not enumerate individual results.
+Use this checklist when testing changes to icons, layout and playback. Record
+the package version, OS build and results alongside any reproducible failure.
+Release-specific feedback is recorded in [device validation](DEVICE-VALIDATION.md).
 
 Close TubeFish before upgrading. Installing over the existing app preserves
 settings and collections.
@@ -37,7 +37,6 @@ settings and collections.
 7. Play A, open and play B, return to A, then use Play this video. Also minimise
    and reopen. Audio and controls must belong to the video identified on screen.
    Open Quality, Audio, Speed, Subtitles and Translate in both icon styles.
-
 8. Open Related videos with enough results to scroll. Rows must have normal
    spacing and no overlapping titles/metadata. Play a result and use its three
    dots to open the shared action sheet. Repeat with large text and compact density.
@@ -52,9 +51,9 @@ settings and collections.
     still operate B until A is explicitly reclaimed. Lock/unlock the phone too;
     hidden covers must not keep unnecessary video decoding active.
 
-Record the package version (`rpm -q harbour-tubefish`), OS build and any failing
-sequence. Mock Silica tests do not establish complete target-device rendering
-or decoder behaviour. The 14 December confirmation covers 0.5.8-rc2 overall without enumerated results.
+Use `rpm -q harbour-tubefish` to identify the installed package. Automated layout
+checks complement these device tests; they do not cover all cross-window video
+rendering or decoder behaviour.
 
-To roll back, close TubeFish and install the published 0.5.6 RPM using
+To roll back, close TubeFish and install a previously working release using
 `devel-su rpm -Uvh --oldpackage <rpm-path>`.

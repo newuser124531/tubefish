@@ -4,13 +4,13 @@ Use a supported ARM64 Sailfish OS 5.2 device in its ordinary user session. Recor
 
 ## Installation and launch
 
-- Install or update through Harpoon. Verify `rpm -q harbour-tubefish` and the desktop identity `org.tubefish.TubeFish`. Cold launch must not show a blank window or startup diagnostic.
+- Install or update through Harpoon or the release RPM. Verify `rpm -q harbour-tubefish` and the desktop identity `org.tubefish.TubeFish`. Cold launch must not show a blank window or startup diagnostic.
 - Confirm that existing follows, history, playlists, downloads, settings and helper installations survive the upgrade. Test first launch with no tools provisioned.
 - Verify the native URL-handler cache and generated D-Bus activation. Open supported links with TubeFish closed and running; test Android forwarding separately. No direct shell launch without Sailjail qualifies as a sandbox test.
 
 ## Interface and library
 
-- Check portrait, landscape, notch/safe areas, light and dark ambience, long titles and loading, empty and error states. Compare editorial mode, wallpaper mode and all appearance scales against the design requirements. Restart and verify preferences.
+- Check portrait, landscape, notch/safe areas, light and dark ambience, long titles and loading, empty and error states. Compare Plain and Wallpaper backgrounds and all appearance scales. Restart and verify preferences.
 - Open Home, Search, Library, Following and Settings. Verify the filter and search icons, no forced keyboard, explicit submission, filter Apply/Reset and provider switching without unsolicited query forwarding.
 - Test channel/video/playlist navigation, direct actions, long-press selection, stable identities through sorting and filtering, select-all scope, confirmation and cancellation. Repeat across downloads, Following, playlists, history and queues. Check legacy data and new timestamps.
 - Test playlist creation, Watch later, play/shuffle, queue reorder, bulk actions and download deletion. Verify that local changes do not silently alter remote collections.

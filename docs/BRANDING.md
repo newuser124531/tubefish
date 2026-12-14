@@ -18,12 +18,10 @@ mark, run from the repository root with Python 3 and Inkscape 1.x installed:
 python3 tools/render-app-icons.py
 ```
 
-The header and application cover use the same 172 px export as the launcher,
-with a transparent exterior. No renderer is needed on the phone or during the
-RPM build; the exported PNGs are committed.
-
-This revision is a source change. Previously published 0.5.5 RPMs retain their
-original icons; a new RPM build is required to deliver the revised assets.
+The header and idle application cover use the same 172 px export as the launcher,
+with a transparent exterior. During video playback, the cover shows the current
+video. The exported PNGs are committed, so no artwork renderer is needed on the
+phone or during the RPM build.
 
 ## Attribution and terms
 

@@ -6,11 +6,11 @@ The release target is Sailfish OS 5.2 on aarch64 with Qt 5.6. The maintained wor
 
 ## GitHub workflow
 
-Run **Build Sailfish RPM** on the reviewed branch. The workflow has read-only repository permissions and never changes visibility or publishes a release.
+Run the manual **Build Sailfish RPM** workflow on the reviewed branch. It has read-only repository permissions and does not publish releases.
 
-It runs the offline suite and coverage gate, renders shared controls under Qt Quick, exports the exact commit into a clean build directory and compiles the RPM in the SDK. Native URL tests and a headless routing check run in the same SDK. The package check verifies identity, version, architecture, launcher, all tracked QML assets, each backend module, link-routing compatibility files and licence notices. Tests and development probes must not be installed.
+The workflow checks file provenance, runs the offline suite and coverage gate, renders shared controls under Qt Quick, exports the exact commit into a clean build directory and compiles the RPM in the SDK. It also runs native URL tests, a headless routing check, and layout and component checks against Qt 5.6 and Silica. Package verification covers identity, version, architecture, launcher, tracked QML assets, backend modules, link-routing files and licence notices. Tests and development probes are excluded from the RPM.
 
-The retained artifact contains the RPM, exact source archive, `SHA256SUMS`, `BUILD-COMMIT`, SDK image digest, package metadata, installed-file list, rendering captures and test/build logs. A failed required check fails the job. The rendering fixture is not full Silica or device qualification.
+The retained artifact contains the RPM, exact source archive, `SHA256SUMS`, `BUILD-COMMIT`, SDK image digest, package metadata, installed-file list, rendering captures and test/build logs. Required checks must pass before the job succeeds. Desktop rendering uses a minimal theme fixture; SDK checks use the target Qt and Silica components. Neither replaces [device acceptance](DEVICE-TESTS.md).
 
 ## Local builds
 
@@ -29,29 +29,23 @@ bash tools/build-docker.sh
 
 The Docker helper runs offline tests, archives `HEAD`, builds in a temporary directory and records the RPM and provenance under `dist/<commit>/`. It does not publish. The GitHub workflow supplies the complete release validation.
 
-## Runtime-only rebuild
-
-Version 0.5.6 retains the verified 0.5.5 ARM64 executable and rebuilds its runtime
-files using `python3 tools/build-runtime-rpm.py --stable <reviewed-0.5.5-rpm> <output>`.
-The builder verifies the base-package hash, the complete source inventory,
-unchanged native-source bytes except added leading licence comments, package
-identity, dependencies and every extracted payload file. It does not compile C++.
-`BUILD-PROVENANCE.json` records this explicitly. The release source includes all
-native sources and the ordinary SDK build path. Existing translation binaries
-are retained; new labels fall back to English.
-
 ## Release verification
 
-Before publishing, verify the successful job's exact commit and SDK digest, RPM metadata and checksum, installed application files, licence notices, and applicable device results. Use the reviewed build commit for the version tag. Never replace a published tag or RPM with different bytes.
+1. Confirm the successful workflow's exact commit and SDK digest. Review test results, package metadata, installed files, licence notices and unresolved warnings.
+2. Complete the applicable device checks and record results in [device validation](DEVICE-VALIDATION.md). Keep limitations current in [STATUS.md](STATUS.md) and the [dependency review](DEPENDENCY-REVIEW.md).
+3. Tag the reviewed build commit. Publish the matching RPM, exact source archive, checksums and validation records. Update release notes with user-visible changes and upgrade information.
+4. Download the uploaded assets and verify their bytes before publishing the release. Never replace a published tag or RPM with different content.
 
-A release contains the matching RPM, checksums and validation records. Make corresponding source available through the exact tagged GitHub archives or a separate source asset. Verify uploaded asset bytes before publication. Release notes must identify material limitations and distinguish automated checks from device results.
-
-## Preparing a public repository
-
-Review the complete source and all exposed history, branches, tags, release notes and assets. Current author metadata does not anonymise old commits. Preserve upstream copyright and licence notices; exclude private user data, developer experiments and unrelated build output.
-
-If the private history contains identifying metadata or retired development artifacts, preserve it privately and initialise the public project from a reviewed source snapshot. Publish only reviewed release assets with matching source. Repository visibility changes are a separate publication step; routine builds and source cleanup must not change visibility.
+Promoting an unchanged release candidate preserves its RPM and build source. Later documentation commits may record device feedback without changing the build tag. The [release validation record](RELEASE-REVIEW.md) identifies the package, source and evidence for each release.
 
 ## Source and licence review
 
-- Version, release notes, known limitations and build commit agree; source and required licence notices are available to binary recipients as required by GPLv3.
+Run `python3 tools/audit-provenance.py` before building. After reviewing source changes, refresh the inventory against the pinned references as described in the [licensing audit](LICENSING-AUDIT.md). Preserve required copyright, licence and modification notices.
+
+Provide corresponding source and required licence notices to binary recipients under the applicable licence terms. Review release assets for credentials, personal data and unrelated build output. Routine builds and releases must preserve repository visibility. The initial public-source migration is documented in [MIGRATION.md](MIGRATION.md).
+
+## Historical runtime-only package
+
+Version 0.5.6 used `tools/build-runtime-rpm.py` to retain the verified 0.5.5 ARM64 executable while repackaging runtime files. That builder checks the base-package hash, complete source inventory, native sources, package identity, dependencies and extracted payload. It accepts only leading licence-comment changes in native sources and does not compile C++. Its `BUILD-PROVENANCE.json` records this distinction. Existing translation binaries were retained, with new labels falling back to English.
+
+Current releases use the full SDK build described above.

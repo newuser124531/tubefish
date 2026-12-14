@@ -1,10 +1,8 @@
 # Screenshots and walkthrough
 
-These screenshots were supplied on 13 December 2026. They show TubeFish's interface with one Sailfish ambience and example preferences. Account names are covered with opaque rectangles in Settings and Accounts. The published PNGs have no embedded text metadata and retain the original dimensions. All pixels outside the two covered areas are preserved.
+This gallery illustrates search, video actions, the library and settings. The screenshots were supplied on 13 December 2026, before the latest layout and icon updates; some controls differ from the current release. See the [user guide](USER-GUIDE.md) for current behaviour.
 
-The project licence covers project contributions; displayed third-party thumbnails and service marks retain their owners' rights.
-
-The images illustrate controls, not a completed test matrix. Search results, counts, account state and selected settings are examples; they may change. In particular, a visible Saved session label does not prove secure-session restoration after a restart. See [current support](STATUS.md), [device validation](DEVICE-VALIDATION.md) and the [user guide](USER-GUIDE.md).
+The images use example content and preferences. Account names are covered in Settings and Accounts. Displayed third-party thumbnails and service marks retain their owners' rights.
 
 ## Search and sources
 
@@ -34,7 +32,7 @@ Open **Library** for Downloads and Watch later, then Following, Playlists, Histo
 
 ## Settings and accounts
 
-Tap the gear to open **Settings**. **Accounts** lists YouTube and PeerTube account options, followed by services with public access only. Public viewing requires no sign-in. The covered account name is personal information; the rest of each screenshot is unchanged.
+Tap the gear to open **Settings**. **Accounts** lists YouTube and PeerTube account options, followed by services with public access only. Public viewing requires no sign-in. Remembered-session limitations are described in [supported features and limitations](STATUS.md#providers-and-accounts).
 
 | Settings | Accounts |
 | --- | --- |
@@ -42,7 +40,7 @@ Tap the gear to open **Settings**. **Accounts** lists YouTube and PeerTube accou
 
 ## Playback and appearance
 
-Under **Settings → Playback**, choose quality, captions and gestures; configure queue autoplay, portrait fullscreen and audio. Hardware decoding is experimental and applies to the next video. Under **Settings → Appearance**, choose the surface, density, text size and icon size independently. The preview reflects the selected values. These screenshots do not establish defaults.
+Under **Settings → Playback**, choose quality, captions and gestures; configure queue autoplay, portrait fullscreen and audio. Hardware decoding is experimental and applies to the next video. Under **Settings → Appearance**, choose Wallpaper or Plain background, density, text size, icon style and icon size. The preview reflects the selected values.
 
 | Playback | Appearance |
 | --- | --- |
@@ -56,10 +54,12 @@ Open **Settings → Privacy** for private viewing, search suggestions, SponsorBl
 
 ## Preparing screenshots for publication
 
+The published PNGs retain their original dimensions and have no embedded text metadata. Account names were covered with opaque rectangles in two images; all other pixels were preserved.
+
 1. Prefer signed-out public browsing or a disposable demonstration account. Search for public, non-personal content. Close notifications before capturing.
 2. Check every screen for account names, avatars, email addresses, private instance hosts, personal searches, history, playlist names, local paths and notification banners. The Settings account summary can reveal a name as well as the Accounts page.
 3. Avoid capturing sign-in pages, session imports, cookie files, authentication callbacks, tokens or signed media URLs. Use public result pages and settings to illustrate the workflow instead.
 4. Where redaction is needed, cover the entire value with an opaque rectangle. Export a flattened image, remove embedded metadata and inspect the exported copy at full size. Blur and translucent overlays can leave details readable.
 5. Share only the inspected exports. Keep original captures and account data out of the repository, patches, archives and issue attachments. Verify the archive contents before publishing.
 
-For a future screenshot set, a public video player, captions, the mini-player and an empty/demo playback queue would complement this gallery. Record the app version and OS build separately; never infer successful playback or session persistence from a still image.
+Record the app version and OS build with new captures. Keep playback and session-validation results in the [device validation record](DEVICE-VALIDATION.md).

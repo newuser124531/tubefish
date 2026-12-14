@@ -7,7 +7,7 @@
 3. Save something with **Save to Watch later**, or choose **Download** for an offline copy. Watch later stores a library entry; it does not download the media.
 4. Open **Library** to find saved items, downloads, Following, history and queues. Use the gear for **Settings**.
 
-Public viewing needs no account. Follow the [illustrated walkthrough](SCREENSHOTS.md) for the screens used below. The screenshots show example preferences and content, not default values or a completed device test.
+Public viewing needs no account. The [illustrated walkthrough](SCREENSHOTS.md) shows the main tasks and settings.
 
 ## Navigation
 
@@ -17,7 +17,7 @@ The main tabs are Home, Search and Library. Home provides recent media and short
 
 Enter a search term or paste a media link in Search and press the search button. Choose the provider explicitly. YouTube offers Videos, Channels and Playlists; the other providers expose the search types implemented for that service. YouTube video search provides sorting, date and duration filters. Apply the filter sheet to submit the updated search. The default provider can be changed in Sources.
 
-Follow a supported channel directly from its result or creator page. Following is a local creator directory; follow/unfollow does not change the remote account. PeerTube follows retain the originating server. Use channel pages to browse the available uploads and published playlists.
+Follow a supported channel directly from its result or creator page. A solid bell means Following; a hollow bell means not following. Following is a local creator directory and does not change subscriptions on the remote account. PeerTube follows retain the originating server. Use channel pages to browse available uploads and published playlists.
 
 The source chooser lists YouTube, PeerTube, Dailymotion and Internet Archive. Vimeo is listed under Accounts as public access with no account integration; that does not make it a selectable search source. Extraction of other supported links depends on the installed playback helper.
 
@@ -45,17 +45,21 @@ Saving to Watch later, adding to a playlist, downloading and queueing are separa
 
 ## Playback
 
-Open a video to play it. The player provides transport controls, quality, captions and available audio tracks. Captions depend on tracks provided by the source. The player can be minimised while browsing; use the mini-player to resume or stop. Fullscreen and double-tap seeking are configurable. The queue controls playback order; disabling autoplay prevents automatic advancement. Description and comments expand in the video page where supported.
+Open a video to play it. The player provides transport controls, quality, captions and available audio tracks. Captions depend on tracks provided by the source. Fullscreen and double-tap seeking are configurable. The queue controls playback order; disabling autoplay prevents automatic advancement.
+
+Minimise playback to continue browsing with the mini-player. In the app switcher, the cover shows the current video with play/pause and Stop controls.
+
+Use **Show more** to expand the description. Underlined web links open their exact address in Jolla Browser, including when TubeFish is configured as a system link handler. Use **Show** or **Hide** beside Comments to expand or collapse the comments section where supported.
 
 Native playback uses GStreamer for the primary online path and QtMultimedia for applicable local and HLS streams. Hardware decoding is experimental. If a stream is unavailable, try another supported quality or source; not all formats are playable.
 
 ## Library
 
-- **Watch later:** save videos locally with the bookmark action.
+- **Watch later:** keep video references using **Save to Watch later**, shown with a star.
 - **Playlists:** create collections, add videos, play all, shuffle or remove entries. Published YouTube playlists can be saved as local mirrors; operations may cover only retrieved items (up to 200 per retrieved collection), not an entire remote collection.
 - **Downloads:** manage media available offline. Select audio or video where supported. Video downloads may require merging by ffmpeg. The download queue records pending or interrupted transfers; retry an interrupted transfer when required.
 - **History:** browse recorded viewing activity and resume positions. Private viewing suppresses new automatic history and resume records.
-- **Queues:** add media to playback or download queues, use Play next where available and reorder the playback queue manually.
+- **Queues:** add media to playback or download queues and use Play next where available. Reorder the playback queue by dragging a row's three-line handle; the preview and drop marker show its destination. Drag near an edge to scroll.
 
 On supported media lists, long-press an item to enter multi-selection. Tap additional rows, then use the contextual action bar. Select-all applies to loaded items. Destructive operations require confirmation. Search multi-selection currently covers video results; not every channel or playlist result type supports bulk actions. Downloads, Following and Playlists provide date/name sorting in either direction and relevant filters. Older items without recorded dates retain their relative order.
 
@@ -73,7 +77,7 @@ Public viewing is the default. Under Settings → Accounts, choose YouTube or Pe
 
 **PeerTube:** enter the public HTTPS origin of the server where the account exists, then sign in with supported credentials. Follow import is available on compatible instances. External identity providers and two-factor sign-in are not supported by this flow; sessions are held in memory.
 
-A **Saved** label reports the current session state shown by the app. It does not establish that restoration after restarting, unlocking or provider expiry has been qualified on the device. See [current support](STATUS.md) and the [account screenshot](SCREENSHOTS.md#settings-and-accounts).
+Remembered YouTube sessions remain subject to the limitations in [supported features and limitations](STATUS.md#providers-and-accounts). If saving or restoring fails, reconnect from Accounts and note the displayed error before reporting it.
 
 ## Preferences
 
@@ -81,7 +85,7 @@ Open the gear, then select the relevant Settings section.
 
 | Section | Controls and scope |
 | --- | --- |
-| Appearance | Silica (default) or TubeFish original icon style, applied throughout the app; Editorial or Wallpaper surface; Compact, Balanced or Comfortable density; independent Small, Medium or Large text and icon sizes. The preview reflects these choices. Some inherited controls retain system sizing. |
+| Appearance | Silica (default) or TubeFish original icons; Wallpaper or Plain background; Compact, Balanced or Comfortable density; independent Small, Medium or Large text and icon sizes. The preview reflects these choices. Some inherited controls retain system sizing. |
 | Playback | Preferred quality, caption language, double-tap seeking, queue autoplay, hardware decoding, portrait fullscreen, equalizer and volume boost. Available streams and captions depend on the source. Hardware decoding is experimental and applies to the next video. |
 | Downloads | Choose a writable media folder or reset to the app folder. |
 | Sources | Choose the default discovery provider and configure PeerTube discovery. |
@@ -102,11 +106,3 @@ Home provides Search, Following and a header refresh control. A failed refresh k
 Library gives Downloads and Watch later prominent cards, followed by Following, Playlists, History and the two queues. Downloads has direct All, Video and Audio tabs; the filter sheet retains name filtering and ordering. Find channels opens channel discovery. Empty filtered collections offer Clear filters.
 
 The playlist picker has a search field and inline New playlist control. Errors leave it open so the operation can be retried. A published playlist's three-dot sheet offers collection actions; downloading or copying its members does not alter the published playlist.
-
-Description web links are underlined. Tap one to open it in Jolla Browser,
-including when TubeFish is configured as a system link handler. Other
-description text remains non-interactive.
-
-The playing video is shown on the app-switcher cover with play/pause and Stop
-actions. Comments use an explicit Show/Hide control. A filled bell means the
-creator is followed; a hollow bell means they are not followed.

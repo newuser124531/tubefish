@@ -1,25 +1,24 @@
 # TubeFish 0.5.8
 
-- Choose consistent Silica (default) or TubeFish original icons in Appearance.
-  Source identity marks retain their colours. A solid bell denotes Following;
-  a hollow bell denotes not following.
-- Correct button measurement, word wrapping, alignment and responsive groups
-  across Home, Channel, Following, Appearance, filters, Library and bulk actions.
-- Keep More beside the video title and the four primary actions together or in
-  balanced pairs. Give Comments an explicit Show/Hide control and loading feedback.
-- Repair Related row heights, spacing and shared playback/action-sheet behaviour.
-- Reduce compact Search spacing and retain smaller three-bar queue handles,
-  floating drag previews, destination markers and edge scrolling.
-- Underline description web links and open their exact address in Jolla Browser.
-- Show the current video on the app cover with play/pause and Stop controls,
-  preserving the shared player, source and logical ownership.
+Released 14 December 2026.
 
-The user confirmed that the 0.5.8-rc2 candidate works well on 14 December 2026.
-Stable 0.5.8 promotes that exact ARM64 RPM unchanged; existing rc2 installations
-already have the released package. The matching build-source archive and full
-validation records accompany the release. The [device record](docs/DEVICE-VALIDATION.md)
-records the scope of the brief confirmation; [regression checks](docs/TEST-BUILD.md)
-remain available for future testing.
+## Interface
 
-Existing provider, remembered-session, helper and Harbour limitations remain in
-[STATUS.md](docs/STATUS.md) and [DEPENDENCY-REVIEW.md](docs/DEPENDENCY-REVIEW.md).
+- Consistent Silica and TubeFish original icon styles, selectable in Appearance. Silica is the default, and provider logos retain their colours.
+- Corrected follow indicators: a solid bell means Following; a hollow bell means not following.
+- Improved button sizing, text wrapping and alignment across Home, Channel, Following, Appearance, Search filters, Library and bulk actions.
+- More beside the video title, with the four primary actions arranged in one row or balanced pairs.
+- An explicit Show/Hide control and loading feedback for Comments.
+- Corrected row heights, spacing and action menus in Related videos.
+- Denser Compact search results and smaller queue drag handles, with a floating preview, drop marker and edge scrolling.
+
+## Playback
+
+- Underlined description links that open their exact address in Jolla Browser.
+- Live video on the app-switcher cover, with play/pause and Stop controls for the current media.
+
+## Upgrading
+
+Install over the existing package to preserve settings and collections. The stable RPM is identical to 0.5.8-rc2; users of that candidate do not need to reinstall.
+
+Matching build source, checksums and validation records accompany the [release](https://github.com/newuser124531/tubefish/releases/tag/v0.5.8). See [supported features and limitations](docs/STATUS.md) and the [dependency review](docs/DEPENDENCY-REVIEW.md) for outstanding issues, including provider compatibility, remembered sessions and helper maintenance.

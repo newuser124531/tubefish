@@ -1,15 +1,16 @@
-# TubeFish 0.5.8 stable release review
+# Release validation
 
-Published on 14 December 2026 following the user's “Works fine” confirmation of
-0.5.8-rc2 and request to release. The exact tested ARM64 RPM is promoted unchanged;
-no rebuild or runtime modification is required. Existing rc2 installations
-already contain the released package. The scope of the confirmation is recorded
-in [DEVICE-VALIDATION.md](DEVICE-VALIDATION.md).
+## TubeFish 0.5.8
+
+Released on 14 December 2026 after confirmation of normal operation on the
+test device. The stable release uses the exact ARM64 RPM tested as 0.5.8-rc2;
+existing rc2 installations already contain the released package. See the
+[device validation record](DEVICE-VALIDATION.md) for the scope of the feedback.
 
 The release tag and source archive identify build commit
-`4f078a165e30517f5b397afd42089f47e5c94089`. Post-build documentation records the
-subsequent phone confirmation; the current tracked-file inventory is refreshed.
-Build-source provenance installed in the RPM remains tied to that exact build.
+`4f078a165e30517f5b397afd42089f47e5c94089`. Subsequent documentation commits record
+phone feedback and update the repository's tracked-file inventory. The RPM and
+its installed provenance remain tied to the original build.
 
 The recorded build passed 487 Python tests and coverage, 84 logic checks,
 10 UI-state checks, 52 Qt Quick checks, 162 native Qt 5.6/Silica layout configurations,
@@ -20,7 +21,12 @@ warning remains. Full evidence and checksums accompany the release.
 
 ---
 
-# TubeFish 0.5.8-rc2 candidate review
+## Earlier reviews
+
+These entries preserve the evidence and outstanding checks at the time of each
+review. Later results are recorded above and in [device validation](DEVICE-VALIDATION.md).
+
+### TubeFish 0.5.8-rc2 candidate
 
 This candidate corrects the inverted bell-state mapping, moves More beside the
 video title, measures Related rows independently of an undefined selection inset,
@@ -43,7 +49,7 @@ lock/unlock and the A/B playback regression. No successful phone result is claim
 
 ---
 
-# TubeFish 0.5.8 candidate review
+### TubeFish 0.5.8-rc1 candidate
 
 This candidate corrects the button geometry failures reported on device in
 0.5.7. Shared Silica-label measurement replaces TextMetrics sizing; complete
@@ -67,7 +73,7 @@ The pinned provenance inventory is refreshed for all changed and new files.
 
 ---
 
-# TubeFish 0.5.7 release review
+### TubeFish 0.5.7
 
 Reviewed on 13 December 2026. One package includes the selected Sailfish glyphs
 and the preserved TubeFish original set, switched in Appearance. Shared action
@@ -96,7 +102,7 @@ in STATUS.md and DEPENDENCY-REVIEW.md. Repository visibility is unchanged.
 
 ---
 
-# TubeFish 0.5.6 release review
+### TubeFish 0.5.6
 
 Reviewed on 13 December 2026. This release promotes the device-tested
 0.5.6-0.1.test1 playback, theme and icon changes as 0.5.6-1, with the necessary
@@ -120,11 +126,11 @@ GitHub noreply address. No repository visibility change is required.
 
 ---
 
-# TubeFish 0.5.5 public release review
+### TubeFish 0.5.5 public release
 
 Reviewed on 13 December 2026. This public project starts from reviewed source with one anonymous initial commit. Earlier private history and development releases are retained separately.
 
-## Exact binary
+#### Exact binary
 
 | Field | Value |
 | --- | --- |
@@ -136,13 +142,13 @@ Reviewed on 13 December 2026. This public project starts from reviewed source wi
 
 The exact RPM is retained from the reviewed build. All 157 installed source/notice files checked against the corresponding build source matched. The executable is ARM64. Tests and development probes are excluded from the package; LICENSE and NOTICE are installed. The original build-source archive accompanies the release. Public-review and migration documentation was added after compilation without changing runtime files.
 
-## Personal-information review
+#### Personal-information review
 
 The RPM header string fields and complete decompressed payload were scanned for identifying personal names, private addresses, credential patterns and unwanted build attribution. No matches were found in the checked categories. The reviewed source preserves upstream licence and copyright notices. The scan is a bounded inspection of the released bytes, not a claim about every possible information channel.
 
 The fresh repository imports no old commits, tags or releases. Author and committer use `newuser124531` and `362872423+newuser124531@users.noreply.github.com`. The retained private archive must not be made public as part of this migration.
 
-## Validation and limitations
+#### Validation and limitations
 
 The build passed the complete offline suite and coverage gate, 12 Qt Quick rendering checks, 16 native URL cases, headless invalid-input routing, SDK compilation and RPM-file checks. Package lint recorded zero errors and three warnings for the timestamp/changelog and identical icon assets. The SDK also reports the existing unused application-library RPATH warning.
 
