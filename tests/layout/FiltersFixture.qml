@@ -2,7 +2,7 @@ import QtQuick 2.0
 import Sailfish.Silica 1.0
 import "../../qml/pages" as Pages
 
-Item {
+ApplicationWindow {
     id: app
     width: 720; height: 1600
     property bool editorial: false
@@ -35,7 +35,7 @@ Item {
     Pages.TubeFilterSheet { id: collection; visible: false }
     function named(item, name) {
         if (item.objectName === name) return item
-        for (var i=0;i<item.children.length;i++) {
+        for (var i=0;item.children && i<item.children.length;i++) {
             var result=named(item.children[i],name)
             if (result) return result
         }
@@ -45,7 +45,7 @@ Item {
         var result=[]
         function visit(child) {
             if(child.objectName === "filterSelector" || child.objectName === "shortsSelector") result.push(child)
-            for(var i=0;i<child.children.length;i++) visit(child.children[i])
+            for(var i=0;child.children && i<child.children.length;i++) visit(child.children[i])
         }
         visit(item)
         return result
