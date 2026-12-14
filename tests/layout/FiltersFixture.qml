@@ -57,23 +57,23 @@ ApplicationWindow {
         if(!shorts.visible || shorts.height<minimumTouchSize) failures.push("Shorts row missing or collapsed")
         search.sortCode=2; search.dateCode=3; search.lengthCode=1; shorts.chosen("only")
         if(appliedSearch!==null || rows[0].value!=="Upload date" || shorts.value!=="Shorts only") failures.push("Draft selection or label failed")
-        named(search,"resetFilters").clicked()
+        named(search,"resetFilters").clicked(null)
         if(search.sortCode || search.dateCode || search.lengthCode || search.shortsMode!=="all" || rows[0].value!=="Relevance" || shorts.value!=="All videos") failures.push("Reset did not update selectors")
         if(appliedSearch!==null) failures.push("Reset submitted a search")
         search.sortCode=2; search.shortsMode="only"
-        named(search,"applyFilters").clicked()
+        named(search,"applyFilters").clicked(null)
         if(JSON.stringify(appliedSearch)!==JSON.stringify([2,0,0,"only"])) failures.push("Apply lost search selections")
         app.backend.hideShorts=true
-        named(search,"applyFilters").clicked()
+        named(search,"applyFilters").clicked(null)
         if(appliedSearch[3]!=="all") failures.push("Hide Shorts did not override draft")
         appliedSearch=null; search.dismissed()
         if(appliedSearch!==null) failures.push("Dismiss submitted a search")
         collection.key="name"; collection.ascending=true; collection.selectedFilter="audio"
         if(appliedCollection!==null) failures.push("Collection draft saved early")
-        named(collection,"resetFilters").clicked()
+        named(collection,"resetFilters").clicked(null)
         if(collection.key!=="added" || collection.ascending || collection.selectedFilter!=="") failures.push("Collection reset changed defaults")
         collection.key="name"; collection.ascending=true; collection.selectedFilter="audio"
-        named(collection,"applyFilters").clicked()
+        named(collection,"applyFilters").clicked(null)
         if(appliedCollection.key!=="name" || !appliedCollection.ascending || appliedCollection.filter!=="audio") failures.push("Collection apply lost selections")
         search.sortCode=0; app.backend.hideShorts=false
         return failures
@@ -81,7 +81,7 @@ ApplicationWindow {
     function openUploaded() {
         var row=selectors(search)[1]
         collapsedHeight=row.height
-        row.clicked()
+        row.clicked(null)
     }
     function checkExpanded() {
         var row=selectors(search)[1]

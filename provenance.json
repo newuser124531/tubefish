@@ -2543,7 +2543,7 @@
     },
     {
       "path": "tests/layout/FiltersFixture.qml",
-      "sha256": "b3ec652692792d8c4528b562cd8a9d524b8024da33127022769caf5c434beeed",
+      "sha256": "702ffe302ab311c5242964dd173dce3c31f1b820baa41218af3a5065a41e304f",
       "status": "added",
       "license": "GPL-3.0-only",
       "origin": "TubeFish repository addition; no separate third-party source declared"
