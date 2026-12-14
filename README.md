@@ -1,5 +1,3 @@
-Modified for TubeFish on 2026-12-13 from FinTube 1.5.3.
-
 # TubeFish
 
 <p align="center"><img src="icons/172x172/harbour-tubefish.png" width="112" alt="TubeFish icon"></p>
