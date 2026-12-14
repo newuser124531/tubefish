@@ -1,12 +1,12 @@
 {
   "schema_version": 1,
-  "review_date": "2026-12-13",
+  "review_date": "2026-12-14",
   "pins": "UPSTREAM.json",
   "scope": "Every git-tracked file. Added means absent at the declared pin, not proof of independent authorship. Operating-system libraries and separately downloaded helpers are not bundled.",
   "self_hash": "provenance.json excludes its own digest; release SHA256SUMS covers its exact archived bytes.",
   "counts": {
     "adapted": 1,
-    "added": 216,
+    "added": 218,
     "generated": 29,
     "modified": 49,
     "unchanged": 11
@@ -34,7 +34,7 @@
     },
     {
       "path": "CONTRIBUTING.md",
-      "sha256": "d0c4195eb51f22fdc9adcf2e6b250b65351335ca0a2f7f81c4d67f78a8a6b554",
+      "sha256": "d0b6174cf4cedcb73966584b372504a8bf4fccb5a0058b803e904757afdcc56d",
       "status": "added",
       "license": "GPL-3.0-only",
       "origin": "TubeFish repository addition; no separate third-party source declared"
@@ -61,7 +61,7 @@
     },
     {
       "path": "README.md",
-      "sha256": "b7cef027acc94bf4708c9999623cf75a706e9b9d8bf5bf12ab517315d4ca4323",
+      "sha256": "121e2cdb8982b172393f038fec2e4681c1a883634a1b349979ffe36872d83405",
       "status": "modified",
       "license": "GPL-3.0-only",
       "origin": "FinTube 1.5.3",
@@ -74,7 +74,7 @@
     },
     {
       "path": "RELEASE-NOTES.md",
-      "sha256": "187fcbcd03a4caf5127f0f7257316c86e219b0268df538e9ac8320dd2e85bed3",
+      "sha256": "9e1749cf3f47bc25c0b9e2970cdb1b84afeafe532216fe40425f22ad4aed7350",
       "status": "added",
       "license": "GPL-3.0-only",
       "origin": "TubeFish repository addition; no separate third-party source declared"
@@ -88,7 +88,7 @@
     },
     {
       "path": "TESTING.md",
-      "sha256": "e8698f8fc8e074ef0515508a3b5391ca6de95898d77d99560d43794d59576609",
+      "sha256": "5cbb01b707676c119d786ce4d58e8923d42586b02d40250ffc12cc9db87aad0e",
       "status": "modified",
       "license": "GPL-3.0-only",
       "origin": "FinTube 1.5.3",
@@ -148,14 +148,14 @@
     },
     {
       "path": "docs/BUILD.md",
-      "sha256": "79800c64dd33371766c2edb2a6037a1ff88a48e5e6f982ddfb1136336e52fb13",
+      "sha256": "cf2d64d8010f09032c990525861e5af6a72182769f1e10ac0ecd41cc3fd09744",
       "status": "added",
       "license": "GPL-3.0-only",
       "origin": "TubeFish repository addition; no separate third-party source declared"
     },
     {
       "path": "docs/DEPENDENCY-REVIEW.md",
-      "sha256": "800f05a72e63c60d7f28e0532327a7c43aecab63e1cbfed7b9a4d4220fb03412",
+      "sha256": "6ce302e37a57c0195781299d8d2d14f686a9afed5e91f6eca5bf858c9894867b",
       "status": "added",
       "license": "GPL-3.0-only",
       "origin": "TubeFish repository addition; no separate third-party source declared"
@@ -168,50 +168,22 @@
       "origin": "TubeFish repository addition; no separate third-party source declared"
     },
     {
-      "path": "docs/DEVICE-VALIDATION.md",
-      "sha256": "74f9a5240308392f603b717412fb0deb062c6f9fa54589a20da9a3eaa31dab34",
-      "status": "added",
-      "license": "GPL-3.0-only",
-      "origin": "TubeFish repository addition; no separate third-party source declared"
-    },
-    {
       "path": "docs/INSTALLATION.md",
-      "sha256": "6bc7d3650764942ea676de4727d49098a9f7b142eec9f6bcc962dadf5ad74a77",
+      "sha256": "1c413716aab61c8280d86f931ca8e831bc2d23c542d091fca6af39059b929e73",
       "status": "added",
       "license": "GPL-3.0-only",
       "origin": "TubeFish repository addition; no separate third-party source declared"
     },
     {
       "path": "docs/LICENSING-AUDIT.md",
-      "sha256": "5a540ed349bf19d53911440a3b1c28ad46c9dfc07eb8a2465aebe5b5d3267ab9",
-      "status": "added",
-      "license": "GPL-3.0-only",
-      "origin": "TubeFish repository addition; no separate third-party source declared"
-    },
-    {
-      "path": "docs/MIGRATION.md",
-      "sha256": "8dc933e9c5ef5671e5c69a39a173400cc67e59d7e4b5fcec8efbee63a74ed1f9",
+      "sha256": "13c6db9f78b0faa6562cd6fd877775f55cf32460d331df3cdf68120036a6f0b4",
       "status": "added",
       "license": "GPL-3.0-only",
       "origin": "TubeFish repository addition; no separate third-party source declared"
     },
     {
       "path": "docs/PRIVACY.md",
-      "sha256": "60a6f1f7f20d300a2d06e162bd32a0c62fd0910bfe742bb6cf7135e067d7c7d4",
-      "status": "added",
-      "license": "GPL-3.0-only",
-      "origin": "TubeFish repository addition; no separate third-party source declared"
-    },
-    {
-      "path": "docs/RELEASE-REVIEW.md",
-      "sha256": "a2561a046da0b568aca579b521b4fc242096d777492edb4bfb9b2c6483659882",
-      "status": "added",
-      "license": "GPL-3.0-only",
-      "origin": "TubeFish repository addition; no separate third-party source declared"
-    },
-    {
-      "path": "docs/ROADMAP.md",
-      "sha256": "a596fbc3136471b39df0b2e48e2b2d3cdb187874eac905ae973bd6cfb3282409",
+      "sha256": "efa5337d16901f2d287fd9e7a1d614a02b0369536917c0b5038d64ee48d5931c",
       "status": "added",
       "license": "GPL-3.0-only",
       "origin": "TubeFish repository addition; no separate third-party source declared"
@@ -225,21 +197,14 @@
     },
     {
       "path": "docs/SCREENSHOTS.md",
-      "sha256": "197ddd7fbfab1655cdd1f227e7a78855c490114ce4bb4990312b2235e988b7c8",
+      "sha256": "e3b3ddb99200dae0459848fe6d2df5f4defb903d9b090bc7409d29a59b9172a6",
       "status": "added",
       "license": "GPL-3.0-only",
       "origin": "TubeFish repository addition; no separate third-party source declared"
     },
     {
       "path": "docs/STATUS.md",
-      "sha256": "cb308ca0f2738c7ec2a21bcdaa1b1e19975f28aafd5d74584a4d5572ed09e7d7",
-      "status": "added",
-      "license": "GPL-3.0-only",
-      "origin": "TubeFish repository addition; no separate third-party source declared"
-    },
-    {
-      "path": "docs/TEST-BUILD.md",
-      "sha256": "5cb726577d6944ac4a6f053029bf7ee40f76bfa00e4da39fdd92df3f33166e71",
+      "sha256": "d7d07f72db7c806d28f6a28384cb4792770378dc060686ec9d84bd87b74c3e79",
       "status": "added",
       "license": "GPL-3.0-only",
       "origin": "TubeFish repository addition; no separate third-party source declared"
@@ -253,105 +218,169 @@
     },
     {
       "path": "docs/USER-GUIDE.md",
-      "sha256": "564de495ed1ab2b2a2edfc1d42f98e7b7d2356f8fc53114a8380eabb01d7c044",
+      "sha256": "a617229cb48b81b090dc88acc5ba0327ec1c2fc7c4d37861e4cfbec627d206c0",
       "status": "added",
       "license": "GPL-3.0-only",
       "origin": "TubeFish repository addition; no separate third-party source declared"
     },
     {
       "path": "docs/screenshots/accounts.png",
-      "sha256": "eb8d6f60657a2b66436e238de56c362eb3382d5d4ab1587da46ad3665b13504e",
+      "sha256": "7678a8b6d0ff74ac460b3a45d163cbc28169f960a8768a461d8adc69c61d4ac3",
       "status": "added",
       "license": "GPL-3.0-only",
-      "origin": "User-supplied capture, 2026-12-13; redaction described in docs/SCREENSHOTS.md",
+      "origin": "User-supplied TubeFish 0.5.9 capture, 2026-12-14; image pixels preserved, non-visual metadata removed",
       "rights_note": "Project licence covers project contributions; displayed third-party thumbnails and service marks retain their owners' rights"
     },
     {
       "path": "docs/screenshots/appearance.png",
-      "sha256": "c329f099c5b7f26ffc27b2819d0afce080ad16368500adf525394718c752eb6c",
+      "sha256": "a66bd8b3b955e6add8311417cf4a333e1a20608413a894348b71d365606e60c8",
       "status": "added",
       "license": "GPL-3.0-only",
-      "origin": "User-supplied capture, 2026-12-13; redaction described in docs/SCREENSHOTS.md",
+      "origin": "User-supplied TubeFish 0.5.9 capture, 2026-12-14; image pixels preserved, non-visual metadata removed",
       "rights_note": "Project licence covers project contributions; displayed third-party thumbnails and service marks retain their owners' rights"
     },
     {
       "path": "docs/screenshots/downloads.png",
-      "sha256": "ec7ca6f624b759a070a2d0ec063d3f32a1faf64303563bf7a17199d7856d3232",
+      "sha256": "1b0dd5fb86ef325fa96c7daba57390d9010c0d0e52d9234d3c0ba0f94295f523",
       "status": "added",
       "license": "GPL-3.0-only",
-      "origin": "User-supplied capture, 2026-12-13; redaction described in docs/SCREENSHOTS.md",
+      "origin": "User-supplied TubeFish 0.5.9 capture, 2026-12-14; image pixels preserved, non-visual metadata removed",
       "rights_note": "Project licence covers project contributions; displayed third-party thumbnails and service marks retain their owners' rights"
     },
     {
-      "path": "docs/screenshots/library.png",
-      "sha256": "bc3e236bb9eac23db8040e3ad408e31febc3280fe4962705abf7d49ef465c827",
+      "path": "docs/screenshots/filter-date.png",
+      "sha256": "ec9497e89d434059411905c50cc31fee6fc275871a286709a3708bf93fdae2f7",
       "status": "added",
       "license": "GPL-3.0-only",
-      "origin": "User-supplied capture, 2026-12-13; redaction described in docs/SCREENSHOTS.md",
+      "origin": "User-supplied TubeFish 0.5.9 capture, 2026-12-14; image pixels preserved, non-visual metadata removed",
+      "rights_note": "Project licence covers project contributions; displayed third-party thumbnails and service marks retain their owners' rights"
+    },
+    {
+      "path": "docs/screenshots/filter-length.png",
+      "sha256": "70b81c5a93547cf554aa53c4df8d6730d4f5c1d67a3e339610f51f1522c1fd2b",
+      "status": "added",
+      "license": "GPL-3.0-only",
+      "origin": "User-supplied TubeFish 0.5.9 capture, 2026-12-14; image pixels preserved, non-visual metadata removed",
+      "rights_note": "Project licence covers project contributions; displayed third-party thumbnails and service marks retain their owners' rights"
+    },
+    {
+      "path": "docs/screenshots/filter-sort.png",
+      "sha256": "ce6820f2b4e03db21ae8754a01b15b4dfc6babf0abdd7c8949362dd9fc297ca5",
+      "status": "added",
+      "license": "GPL-3.0-only",
+      "origin": "User-supplied TubeFish 0.5.9 capture, 2026-12-14; image pixels preserved, non-visual metadata removed",
+      "rights_note": "Project licence covers project contributions; displayed third-party thumbnails and service marks retain their owners' rights"
+    },
+    {
+      "path": "docs/screenshots/following.png",
+      "sha256": "8be7731bf555032319ad4f5d0e339ac664c473b43d505e93e54afac029d4da95",
+      "status": "added",
+      "license": "GPL-3.0-only",
+      "origin": "User-supplied TubeFish 0.5.9 capture, 2026-12-14; image pixels preserved, non-visual metadata removed",
+      "rights_note": "Project licence covers project contributions; displayed third-party thumbnails and service marks retain their owners' rights"
+    },
+    {
+      "path": "docs/screenshots/home.png",
+      "sha256": "3f246608908f70f979dbbfef56103950583fa76494018c79cb12226bc7d97642",
+      "status": "added",
+      "license": "GPL-3.0-only",
+      "origin": "User-supplied TubeFish 0.5.9 capture, 2026-12-14; image pixels preserved, non-visual metadata removed",
+      "rights_note": "Project licence covers project contributions; displayed third-party thumbnails and service marks retain their owners' rights"
+    },
+    {
+      "path": "docs/screenshots/links.png",
+      "sha256": "c117a251f6cd3b293ee921a3af1465f4cd35e1357b26c3279566fa679171511f",
+      "status": "added",
+      "license": "GPL-3.0-only",
+      "origin": "User-supplied TubeFish 0.5.9 capture, 2026-12-14; image pixels preserved, non-visual metadata removed",
       "rights_note": "Project licence covers project contributions; displayed third-party thumbnails and service marks retain their owners' rights"
     },
     {
       "path": "docs/screenshots/playback.png",
-      "sha256": "e7c570b2149373b9c938be8c7377383fc170a4da2030c48b0bb52887055f7859",
+      "sha256": "a69f418e60772cd85784fe2aca054e4b7902114e4e4308c60030aed186984cdf",
       "status": "added",
       "license": "GPL-3.0-only",
-      "origin": "User-supplied capture, 2026-12-13; redaction described in docs/SCREENSHOTS.md",
+      "origin": "User-supplied TubeFish 0.5.9 capture, 2026-12-14; image pixels preserved, non-visual metadata removed",
+      "rights_note": "Project licence covers project contributions; displayed third-party thumbnails and service marks retain their owners' rights"
+    },
+    {
+      "path": "docs/screenshots/playlist-actions.png",
+      "sha256": "e88f74d8edbedc88d41d0efa27b62f27616f80363511b7e46437d53ff8026e08",
+      "status": "added",
+      "license": "GPL-3.0-only",
+      "origin": "User-supplied TubeFish 0.5.9 capture, 2026-12-14; image pixels preserved, non-visual metadata removed",
+      "rights_note": "Project licence covers project contributions; displayed third-party thumbnails and service marks retain their owners' rights"
+    },
+    {
+      "path": "docs/screenshots/playlists.png",
+      "sha256": "1d920c4ef57c9bea9bdf4d063b01a933c9fda528446d07012ae4e249be0c6779",
+      "status": "added",
+      "license": "GPL-3.0-only",
+      "origin": "User-supplied TubeFish 0.5.9 capture, 2026-12-14; image pixels preserved, non-visual metadata removed",
       "rights_note": "Project licence covers project contributions; displayed third-party thumbnails and service marks retain their owners' rights"
     },
     {
       "path": "docs/screenshots/privacy.png",
-      "sha256": "aa024e2fe1924327541e44d33420fd55b6a96365d907ab6a7d1968112f55156f",
+      "sha256": "154776ac8f085ebf5f65ccbc90914f3d7a398b78ffb65e717069a828f14aaec7",
       "status": "added",
       "license": "GPL-3.0-only",
-      "origin": "User-supplied capture, 2026-12-13; redaction described in docs/SCREENSHOTS.md",
+      "origin": "User-supplied TubeFish 0.5.9 capture, 2026-12-14; image pixels preserved, non-visual metadata removed",
       "rights_note": "Project licence covers project contributions; displayed third-party thumbnails and service marks retain their owners' rights"
     },
     {
-      "path": "docs/screenshots/search-playlists.png",
-      "sha256": "da62e10d5c7102cf49c74d94c2e20375dcb1570814c31a3e8e6fbd5e24f3cb24",
+      "path": "docs/screenshots/queue-drag.png",
+      "sha256": "ed97a2fe49d102c8e7445138a36e462c5a160d586510804e14df44f48be660f6",
       "status": "added",
       "license": "GPL-3.0-only",
-      "origin": "User-supplied capture, 2026-12-13; redaction described in docs/SCREENSHOTS.md",
+      "origin": "User-supplied TubeFish 0.5.9 capture, 2026-12-14; image pixels preserved, non-visual metadata removed",
+      "rights_note": "Project licence covers project contributions; displayed third-party thumbnails and service marks retain their owners' rights"
+    },
+    {
+      "path": "docs/screenshots/search-channels.png",
+      "sha256": "44f3bd4a5575c25eed75211297c13610ecb911ba078039d48e58b8e3b96c9580",
+      "status": "added",
+      "license": "GPL-3.0-only",
+      "origin": "User-supplied TubeFish 0.5.9 capture, 2026-12-14; image pixels preserved, non-visual metadata removed",
+      "rights_note": "Project licence covers project contributions; displayed third-party thumbnails and service marks retain their owners' rights"
+    },
+    {
+      "path": "docs/screenshots/search-dailymotion.png",
+      "sha256": "0248a3e4f5372051848f5c852d1471622c983f4685a015289c545b84827644ee",
+      "status": "added",
+      "license": "GPL-3.0-only",
+      "origin": "User-supplied TubeFish 0.5.9 capture, 2026-12-14; image pixels preserved, non-visual metadata removed",
       "rights_note": "Project licence covers project contributions; displayed third-party thumbnails and service marks retain their owners' rights"
     },
     {
       "path": "docs/screenshots/search-videos.png",
-      "sha256": "7def2317f50e440ab06892db4937f87e394a620e254974d0b8c37be1f5f7c650",
+      "sha256": "2ea517df03194bd46fc4e8e72a4b5d2c5a6b1190f7246d39713a9171dfb795a8",
       "status": "added",
       "license": "GPL-3.0-only",
-      "origin": "User-supplied capture, 2026-12-13; redaction described in docs/SCREENSHOTS.md",
+      "origin": "User-supplied TubeFish 0.5.9 capture, 2026-12-14; image pixels preserved, non-visual metadata removed",
       "rights_note": "Project licence covers project contributions; displayed third-party thumbnails and service marks retain their owners' rights"
     },
     {
       "path": "docs/screenshots/settings.png",
-      "sha256": "e73bb788eb0a9d934506b9f7e50f6d03cc327e95cb3b8a951270bf55d3c8c39d",
+      "sha256": "76ad6c9cb4f8c6782b0182b05d5ea88ee003e3f270064461d5bc54e6bf4a0197",
       "status": "added",
       "license": "GPL-3.0-only",
-      "origin": "User-supplied capture, 2026-12-13; redaction described in docs/SCREENSHOTS.md",
+      "origin": "User-supplied TubeFish 0.5.9 capture, 2026-12-14; image pixels preserved, non-visual metadata removed",
       "rights_note": "Project licence covers project contributions; displayed third-party thumbnails and service marks retain their owners' rights"
     },
     {
-      "path": "docs/screenshots/video-actions-bbc.png",
-      "sha256": "db8ece8d827383aaf758e3db6a94e8046c44ba4b2618a5726ad6cc7bd9dc8541",
+      "path": "docs/screenshots/sources.png",
+      "sha256": "d20db48968f3a4ba5e66e20b78ecad4aece65433ecccaa6fc592bb6fc275f705",
       "status": "added",
       "license": "GPL-3.0-only",
-      "origin": "User-supplied capture, 2026-12-13; redaction described in docs/SCREENSHOTS.md",
+      "origin": "User-supplied TubeFish 0.5.9 capture, 2026-12-14; image pixels preserved, non-visual metadata removed",
       "rights_note": "Project licence covers project contributions; displayed third-party thumbnails and service marks retain their owners' rights"
     },
     {
       "path": "docs/screenshots/video-actions.png",
-      "sha256": "be6d3f903ade054a25b20e7e72a5fd2cccf18fdb44901a35702f0886c613c33e",
+      "sha256": "c4853c7ac7a422260a3c1634ef8e09d980c2ecddbf60f04edaf2da25ea8e0fc4",
       "status": "added",
       "license": "GPL-3.0-only",
-      "origin": "User-supplied capture, 2026-12-13; redaction described in docs/SCREENSHOTS.md",
-      "rights_note": "Project licence covers project contributions; displayed third-party thumbnails and service marks retain their owners' rights"
-    },
-    {
-      "path": "docs/screenshots/video-source.png",
-      "sha256": "2ea3fe09c33db98e5f4bc27c89e8b5c959c00b33284385a6a9caa7c76ecb80c1",
-      "status": "added",
-      "license": "GPL-3.0-only",
-      "origin": "User-supplied capture, 2026-12-13; redaction described in docs/SCREENSHOTS.md",
+      "origin": "User-supplied TubeFish 0.5.9 capture, 2026-12-14; image pixels preserved, non-visual metadata removed",
       "rights_note": "Project licence covers project contributions; displayed third-party thumbnails and service marks retain their owners' rights"
     },
     {
@@ -2086,13 +2115,6 @@
       "rights_note": "Service identifier; trademark rights remain with the owner"
     },
     {
-      "path": "release-payload.json",
-      "sha256": "7b567d753d68b4e319ea1d1896c13d9ea7ea9ea5a619c50058508d49faff05c0",
-      "status": "added",
-      "license": "GPL-3.0-only",
-      "origin": "TubeFish repository addition; no separate third-party source declared"
-    },
-    {
       "path": "rpm/harbour-tubefish.spec",
       "sha256": "b0f65b4759c30d3b4b9fd76dec3e1344e3291921f0bd82c42010a8a4a3661211",
       "status": "modified",
@@ -2735,7 +2757,7 @@
     },
     {
       "path": "tools/audit-provenance.py",
-      "sha256": "3912daef4cdb8f6c60b057ca509b68073b8e09fc1a341c51cdc933b67b711232",
+      "sha256": "c4701abcf6b455c29a2b1e2e099e4f41b187f8aca9c8b73e49cc97805cc67ba9",
       "status": "added",
       "license": "GPL-3.0-only",
       "origin": "TubeFish repository addition; no separate third-party source declared"

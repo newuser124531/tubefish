@@ -1,65 +1,69 @@
-# Screenshots and walkthrough
+# TubeFish in pictures
 
-This gallery illustrates search, video actions, the library and settings. The screenshots were supplied on 13 December 2026, before the latest layout and icon updates; some controls differ from the current release. See the [user guide](USER-GUIDE.md) for current behaviour.
+Browse videos, follow creators and build a local library without leaving Sailfish OS. These screenshots show TubeFish 0.5.9 with Silica icons and example content.
 
-The images use example content and preferences. Account names are covered in Settings and Accounts. Displayed third-party thumbnails and service marks retain their owners' rights.
+## Home and discovery
 
-## Search and sources
+Home brings together recent videos and a shortcut to Following. In Search, choose a source, enter a query and select Videos, Channels or Playlists where available.
 
-Open **Search**, tap the source button, select the provider, enter a query and press the magnifying glass. Use the result-type tabs for the options available from that provider. YouTube supports video, channel and playlist discovery. The filter icon opens supported video search filters.
-
-| Video search | Playlist search | Source chooser |
+| Home | YouTube search | Dailymotion search |
 | --- | --- | --- |
-| <img src="screenshots/search-videos.png" width="220" alt="YouTube video results for a public trailer search"> | <img src="screenshots/search-playlists.png" width="220" alt="YouTube playlist results with creator names and collection actions"> | <img src="screenshots/video-source.png" width="220" alt="Discovery sources: YouTube, PeerTube, Dailymotion and Internet Archive"> |
+| <img src="screenshots/home.png" width="220" alt="Home feed with recent videos and the Following shortcut"> | <img src="screenshots/search-videos.png" width="220" alt="YouTube video results with durations, creator names and three-dot action menus"> | <img src="screenshots/search-dailymotion.png" width="220" alt="Dailymotion search results with Videos and Channels tabs"> |
 
-Vimeo appears in Accounts as public access with no account integration. It is not one of the four search providers shown in the source chooser. Playback-helper support for an external link is separate from built-in discovery.
+## Following and playlists
+
+A solid bell identifies a followed creator; a hollow bell offers Follow. Following is stored locally. Save a published playlist to your library, or create a playlist of your own.
+
+| Find creators | Following | Playlists |
+| --- | --- | --- |
+| <img src="screenshots/search-channels.png" width="220" alt="Channel search showing solid and hollow Following bells"> | <img src="screenshots/following.png" width="220" alt="Following list with channel discovery and import controls"> | <img src="screenshots/playlists.png" width="220" alt="Local playlist library with New playlist and Add playlist controls"> |
 
 ## Video actions
 
-Open the **three-dot menu** beside a video. The sheet offers local saving, playlists, audio/video downloading, sharing, playback queue operations and supported creator actions. **Save to Watch later** keeps a reference; use **Download** for an offline file. **Follow** keeps a local creator entry. Close the sheet with its **×** button.
+The three-dot menu brings together Watch later, playlists, downloads, sharing, queue controls and creator actions. Saving a reference to Watch later or a playlist keeps the media online; Download creates an offline copy.
 
-| Video action sheet | Another video's action sheet |
+| Video actions | Published playlist actions |
 | --- | --- |
-| <img src="screenshots/video-actions.png" width="250" alt="Video action sheet with save, download, share, queue, creator and watched-state controls"> | <img src="screenshots/video-actions-bbc.png" width="250" alt="The same action sheet for a different public trailer and creator"> |
+| <img src="screenshots/video-actions.png" width="250" alt="Video menu with Watch later, playlist, download, sharing, queue and creator actions"> | <img src="screenshots/playlist-actions.png" width="250" alt="Published playlist menu with viewing, saving, downloading and copying options"> |
 
-## Library and downloads
+## Search filters
 
-Open **Library** for Downloads and Watch later, then Following, Playlists, History and both queues. **Downloads** separates **All**, **Video** and **Audio** items. Its **Download queue** row opens transfers; the filter icon controls list filtering and ordering. The **Playback queue** controls playing order and is separate from the transfer queue.
+Tap a selector to choose an option, then Apply to run the search. Reset restores the default choices; closing the panel discards unsubmitted changes. When Hide Shorts is off in Privacy, Show also offers All videos or Shorts only.
 
-| Library | Downloads |
+| Sort order | Upload date | Duration |
+| --- | --- | --- |
+| <img src="screenshots/filter-sort.png" width="220" alt="Search filter panel with Relevance, Upload date, View count and Rating choices"> | <img src="screenshots/filter-date.png" width="220" alt="Upload-date selector with Any time, Today, This week, This month and This year"> | <img src="screenshots/filter-length.png" width="220" alt="Duration selector with Any, Under 4 minutes, 4–20 minutes and Over 20 minutes"> |
+
+## Downloads and playback queue
+
+Downloads separates offline video and audio from pending transfers. In the playback queue, drag a row by its three-line handle to change the playing order. The floating preview follows your finger and shows where the item will be dropped.
+
+| Downloads | Reordering the playback queue |
 | --- | --- |
-| <img src="screenshots/library.png" width="220" alt="Library overview with saved-media cards, collections, history and queues"> | <img src="screenshots/downloads.png" width="220" alt="Offline downloads and a separate entry for pending transfers"> |
+| <img src="screenshots/downloads.png" width="250" alt="Offline Downloads page with All, Video and Audio tabs and a separate Download queue"> | <img src="screenshots/queue-drag.png" width="250" alt="A video being dragged within the playback queue, with a floating preview and drop marker"> |
 
 ## Settings and accounts
 
-Tap the gear to open **Settings**. **Accounts** lists YouTube and PeerTube account options, followed by services with public access only. Public viewing requires no sign-in. Remembered-session limitations are described in [supported features and limitations](STATUS.md#providers-and-accounts).
+Settings groups appearance, playback, downloads, sources, privacy and link handling. Public browsing needs no account. YouTube and compatible PeerTube accounts provide optional account features.
 
 | Settings | Accounts |
 | --- | --- |
-| <img src="screenshots/settings.png" width="220" alt="Settings sections with the personal account name covered"> | <img src="screenshots/accounts.png" width="220" alt="Account options with the personal YouTube name covered and the Saved state visible"> |
+| <img src="screenshots/settings.png" width="250" alt="Settings grouped into account, experience, service and privacy sections"> | <img src="screenshots/accounts.png" width="250" alt="YouTube and PeerTube account options alongside public-access services"> |
 
-## Playback and appearance
+## Appearance and playback
 
-Under **Settings → Playback**, choose quality, captions and gestures; configure queue autoplay, portrait fullscreen and audio. Hardware decoding is experimental and applies to the next video. Under **Settings → Appearance**, choose Wallpaper or Plain background, density, text size, icon style and icon size. The preview reflects the selected values.
+Choose an ambience wallpaper or plain background, layout density, text size, icon style and icon size. Playback preferences include quality, captions, seeking gestures, autoplay and audio controls. Hardware decoding is experimental.
 
-| Playback | Appearance |
+| Appearance | Playback |
 | --- | --- |
-| <img src="screenshots/playback.png" width="220" alt="Playback settings including experimental hardware decoding and volume boost"> | <img src="screenshots/appearance.png" width="220" alt="Appearance preview and independent layout and sizing preferences"> |
+| <img src="screenshots/appearance.png" width="250" alt="Appearance settings with Silica and TubeFish original icons and independent density and size controls"> | <img src="screenshots/playback.png" width="250" alt="Playback preferences for quality, captions, gestures, autoplay, decoding and audio"> |
 
-## Privacy controls
+## Sources, privacy and links
 
-Open **Settings → Privacy** for private viewing, search suggestions, SponsorBlock, sign-in browser protection and content filters. Private viewing limits new automatic history/resume writes and optional account use, and suppresses new search-suggestion requests. During ordinary viewing, online suggestions send partial queries when enabled; turn that control off to disable them. Web protection covers the sign-in browser, and SponsorBlock skips marked segments. None of these controls guarantees network anonymity. See [privacy and data handling](PRIVACY.md).
+Choose a default discovery provider and, for PeerTube, a search server. Privacy settings control local viewing records, online suggestions, content filters and sign-in browser protection. Link handling provides a copied-link shortcut and optional native browser routing.
 
-<img src="screenshots/privacy.png" width="250" alt="Privacy settings with separate private-viewing and online-suggestion switches, SponsorBlock, web protection and content filtering">
+| Sources | Privacy controls | Links |
+| --- | --- | --- |
+| <img src="screenshots/sources.png" width="220" alt="Default discovery provider and PeerTube search-server preferences"> | <img src="screenshots/privacy.png" width="220" alt="Privacy settings including private viewing, online suggestions, SponsorBlock and content filters"> | <img src="screenshots/links.png" width="220" alt="Supported links, copied-link opening and native browser-routing controls"> |
 
-## Preparing screenshots for publication
-
-The published PNGs retain their original dimensions and have no embedded text metadata. Account names were covered with opaque rectangles in two images; all other pixels were preserved.
-
-1. Prefer signed-out public browsing or a disposable demonstration account. Search for public, non-personal content. Close notifications before capturing.
-2. Check every screen for account names, avatars, email addresses, private instance hosts, personal searches, history, playlist names, local paths and notification banners. The Settings account summary can reveal a name as well as the Accounts page.
-3. Avoid capturing sign-in pages, session imports, cookie files, authentication callbacks, tokens or signed media URLs. Use public result pages and settings to illustrate the workflow instead.
-4. Where redaction is needed, cover the entire value with an opaque rectangle. Export a flattened image, remove embedded metadata and inspect the exported copy at full size. Blur and translucent overlays can leave details readable.
-5. Share only the inspected exports. Keep original captures and account data out of the repository, patches, archives and issue attachments. Verify the archive contents before publishing.
-
-Record the app version and OS build with new captures. Keep playback and session-validation results in the [device validation record](DEVICE-VALIDATION.md).
+See the [user guide](USER-GUIDE.md) for instructions and [privacy and data handling](PRIVACY.md) for the scope of privacy controls. Displayed third-party content and service marks remain the property of their respective owners.

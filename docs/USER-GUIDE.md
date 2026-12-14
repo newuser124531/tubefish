@@ -21,9 +21,9 @@ Follow a supported channel directly from its result or creator page. A solid bel
 
 The source chooser lists YouTube, PeerTube, Dailymotion and Internet Archive. Vimeo is listed under Accounts as public access with no account integration; that does not make it a selectable search source. Extraction of other supported links depends on the installed playback helper.
 
-| Search controls | Example results |
+| Search results | Discovery preferences |
 | --- | --- |
-| <img src="screenshots/video-source.png" width="220" alt="Video source chooser listing four discovery providers"> | <img src="screenshots/search-videos.png" width="220" alt="YouTube video search with source button, type tabs and three-dot menus"> |
+| <img src="screenshots/search-videos.png" width="220" alt="YouTube video search with source button, type tabs and three-dot menus"> | <img src="screenshots/sources.png" width="220" alt="Default discovery provider and PeerTube search-server settings"> |
 
 ## Video actions
 
@@ -51,7 +51,7 @@ Minimise playback to continue browsing with the mini-player. In the app switcher
 
 Use **Show more** to expand the description. Underlined web links open their exact address in Jolla Browser, including when TubeFish is configured as a system link handler. Use **Show** or **Hide** beside Comments to expand or collapse the comments section where supported.
 
-Native playback uses GStreamer for the primary online path and QtMultimedia for applicable local and HLS streams. Hardware decoding is experimental. If a stream is unavailable, try another supported quality or source; not all formats are playable.
+Hardware decoding is experimental. If a stream is unavailable, try another supported quality or source; not all formats are playable.
 
 ## Library
 
@@ -63,11 +63,15 @@ Native playback uses GStreamer for the primary online path and QtMultimedia for 
 
 On supported media lists, long-press an item to enter multi-selection. Tap additional rows, then use the contextual action bar. Select-all applies to loaded items. Destructive operations require confirmation. Search multi-selection currently covers video results; not every channel or playlist result type supports bulk actions. Downloads, Following and Playlists provide date/name sorting in either direction and relevant filters. Older items without recorded dates retain their relative order.
 
-| Library overview | Downloaded media |
+| Following | Downloaded media |
 | --- | --- |
-| <img src="screenshots/library.png" width="220" alt="Library cards and links to collections and queues"> | <img src="screenshots/downloads.png" width="220" alt="Downloads with All, Video and Audio tabs and a separate transfer queue"> |
+| <img src="screenshots/following.png" width="220" alt="Followed creators with channel discovery and import controls"> | <img src="screenshots/downloads.png" width="220" alt="Downloads with All, Video and Audio tabs and a separate transfer queue"> |
 
 The **Download queue** shows transfers; **Downloads** lists offline items. Use **All**, **Video** or **Audio** to narrow that list, or the filter icon for name filtering and ordering. Change the storage folder under **Settings → Downloads → Folder**. The default is the app folder; a selected shared folder or SD card must be writable. **Reset to app folder** returns to the default location for subsequent downloads.
+
+| Playlists | Reordering the playback queue |
+| --- | --- |
+| <img src="screenshots/playlists.png" width="220" alt="Playlist library with creation and import controls"> | <img src="screenshots/queue-drag.png" width="220" alt="Moving a queued video with the three-line drag handle and floating preview"> |
 
 ## Accounts
 
@@ -77,7 +81,7 @@ Public viewing is the default. Under Settings → Accounts, choose YouTube or Pe
 
 **PeerTube:** enter the public HTTPS origin of the server where the account exists, then sign in with supported credentials. Follow import is available on compatible instances. External identity providers and two-factor sign-in are not supported by this flow; sessions are held in memory.
 
-Remembered YouTube sessions remain subject to the limitations in [supported features and limitations](STATUS.md#providers-and-accounts). If saving or restoring fails, reconnect from Accounts and note the displayed error before reporting it.
+Remembered YouTube sessions remain subject to the limitations in [compatibility and known limitations](STATUS.md#accounts). If saving or restoring fails, reconnect from Accounts and note the displayed error before reporting it.
 
 ## Preferences
 
@@ -97,7 +101,7 @@ Open the gear, then select the relevant Settings section.
 | --- | --- |
 | <img src="screenshots/playback.png" width="220" alt="Playback controls for quality, captions, gestures, autoplay, decoding and audio"> | <img src="screenshots/appearance.png" width="220" alt="Independent surface, density, text-size and icon-size choices"> |
 
-To reduce automatic local viewing records, enable **Settings → Privacy → Private viewing session**. This also suppresses new search-suggestion requests. To disable suggestions during ordinary viewing, turn off **Online search suggestions**. Private viewing suspends optional account use and new automatic history/resume writes; it does not make network requests anonymous or delete existing data. Web protection covers the isolated sign-in browser. SponsorBlock skips marked segments rather than filtering all network advertising. See [privacy](PRIVACY.md) for the full scope and [the privacy screenshot](SCREENSHOTS.md#privacy-controls) for the layout.
+To reduce automatic local viewing records, enable **Settings → Privacy → Private viewing session**. This also suppresses new search-suggestion requests. To disable suggestions during ordinary viewing, turn off **Online search suggestions**. Private viewing suspends optional account use and new automatic history/resume writes; it does not make network requests anonymous or delete existing data. Web protection covers the isolated sign-in browser. SponsorBlock skips marked segments rather than filtering all network advertising. See [privacy](PRIVACY.md) for the full scope and [the privacy screenshot](SCREENSHOTS.md#sources-privacy-and-links) for the layout.
 
 ## Browsing and recovery
 

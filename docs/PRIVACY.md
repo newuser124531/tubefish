@@ -16,7 +16,7 @@ Searches and playback send requests to the selected provider and its media infra
 
 YouTube sign-in uses an application-owned, temporary Gecko profile in the TubeFish sandbox. It does not read the stock browser's private cookie database. On explicit Connect, only scoped authentication data is considered for the session handoff, followed by account validation. The temporary profile is removed after the attempt. In-memory sessions are used for account operations; extractor calls that need a session may use temporary owner-only cookie files. These are removed after use. Advanced session-file import must be initiated by the user; the original export remains the user's responsibility.
 
-Remembered sessions are stored via owner-only, device-lock-protected Sailfish Secrets requests. Automatic non-interactive restoration is attempted where a saved session exists. A locked secret may require explicit authentication. There is no persistent plaintext fallback. Sign out requests removal from the current and legacy store; failed removal blocks restoration until resolved. Save, restore and removal still require device qualification. Session expiry or provider revocation can require fresh sign-in.
+Remembered sessions are stored via owner-only, device-lock-protected Sailfish Secrets requests. Automatic non-interactive restoration is attempted where a saved session exists. A locked secret may require explicit authentication. There is no persistent plaintext fallback. Sign out requests removal from the current and legacy store; failed removal blocks restoration until resolved. Storage availability, session expiry or provider revocation can require fresh sign-in.
 
 PeerTube credentials are sent to the selected instance; its token is held in memory. Full remote synchronisation and multiple independent persistent profiles are not implemented.
 
@@ -36,16 +36,16 @@ These controls do not cover all native HTTP requests, media extraction or playba
 | Secrets | Store, restore and delete remembered sessions |
 | WebView | Isolated interactive web sign-in |
 
-The shared media permissions provide directory-level access, not just access to a single chosen file. Sailjail remains enabled. The current implementation is not a comprehensive security audit or guarantee that third-party services cannot track requests.
+The shared media permissions provide directory-level access, not just access to a single chosen file. Sailjail remains enabled.
 
 ## Diagnostics
 
 Normal playback errors are shown in the player without copying raw GStreamer messages or signed media URLs into the system journal. Optional developer diagnostics are disabled by default. `TUBEFISH_DEBUG=1` enables them; the historical `YOUFISH_DEBUG` flag is also accepted. Proxy diagnostics are written to `proxy-debug.log` inside application-owned storage with owner-only permissions. Optional helper services may maintain their own logs.
 
-Diagnostic output can include media identifiers or request details. Enable it only for a specific investigation, remove the local logs afterwards, and redact private data before sharing. Runtime imports do not create synthetic sandbox reports or launch extractor benchmarks.
+Diagnostic output can include media identifiers or request details. Enable it only for a specific investigation, remove the local logs afterwards, and redact private data before sharing.
 
 ## Screenshots and documentation
 
 Settings can show the connected account's name directly beneath Accounts; the Accounts page can show it again beside the YouTube session state. Review both before publishing. PeerTube origins, searches, local paths, history and collection names may also identify a user. Private viewing does not remove these details from an existing screen.
 
-Use signed-out or demonstration content where possible. Cover personal values with opaque rectangles, flatten the export, remove embedded metadata and inspect the final file. Do not publish original captures, session files, login callbacks, tokens or signed media URLs. The [screenshot guide](SCREENSHOTS.md#preparing-screenshots-for-publication) provides a repeatable preparation checklist and the inspected documentation gallery.
+Use signed-out or demonstration content where possible. Cover personal values with opaque rectangles, flatten the export, remove embedded metadata and inspect the final file. Do not publish session files, login callbacks, tokens or signed media URLs. See the [contribution guide](../CONTRIBUTING.md#screenshots) for preparing documentation images.

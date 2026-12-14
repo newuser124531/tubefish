@@ -23,7 +23,7 @@ Download the aarch64 RPM from the [latest stable release](https://github.com/new
 
 Close TubeFish before updating. Install over the existing package to preserve the library, settings and helper installations; uninstalling or clearing application data is unnecessary. Upgrades retain the `harbour-tubefish` package name and Sailjail identity.
 
-Version 0.5.8 uses the same RPM as 0.5.8-rc2, so users of that candidate already have the stable package. Source changes on `main` may precede the next packaged release.
+The release page provides the package version, checksums and corresponding source. Use the stable release for normal installation.
 
 ## First use
 
@@ -33,7 +33,7 @@ Search YouTube or select another source. Public viewing does not require an acco
 
 Native applications can offer TubeFish for supported media links. Android AppSupport may open Jolla Browser directly, bypassing native default handlers. For links received in Android apps, copy the address and paste it into TubeFish's Search field.
 
-The optional native-default router introduced in 0.5.4 cannot intercept that Android handoff. If you previously enabled it and want to restore your browser defaults, run this as the normal phone user:
+The optional native-default router cannot intercept that Android handoff. If you previously enabled it and want to restore your browser defaults, run this as the normal phone user:
 
 ```sh
 python3 /usr/share/harbour-tubefish/tools/android-links.py disable

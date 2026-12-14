@@ -1,31 +1,19 @@
-# TubeFish 0.5.9 (prerelease)
+# Release notes
 
-- Compact native selectors in Search and Library filter panels, with a text Reset action and a single Apply button.
-- **All videos / Shorts only** in YouTube Search filters when **Hide Shorts** is disabled. Hide Shorts retains priority, and existing sort, date and duration choices continue to apply.
+## 0.5.9
 
-Filter changes take effect on Apply; closing the panel discards them.
+- Compact native selectors for Search and Library filters, with a Reset action and one Apply button.
+- **All videos** and **Shorts only** choices in YouTube Search when **Hide Shorts** is off. Sort, upload date and duration filters can be combined with this choice.
+- Updated screenshots and user documentation throughout the repository.
 
-# TubeFish 0.5.8
+Filter changes take effect when you tap Apply. Closing the panel leaves the previous selection in place.
 
-Released 14 December 2026.
+Install over the existing package to preserve your library and settings. The RPM is unchanged from 0.5.9-rc1; if that version is already installed, no reinstall is needed.
 
-## Interface
+## 0.5.8
 
 - Consistent Silica and TubeFish original icon styles, selectable in Appearance. Silica is the default, and provider logos retain their colours.
-- Corrected follow indicators: a solid bell means Following; a hollow bell means not following.
-- Improved button sizing, text wrapping and alignment across Home, Channel, Following, Appearance, Search filters, Library and bulk actions.
-- More beside the video title, with the four primary actions arranged in one row or balanced pairs.
-- An explicit Show/Hide control and loading feedback for Comments.
-- Corrected row heights, spacing and action menus in Related videos.
-- Denser Compact search results and smaller queue drag handles, with a floating preview, drop marker and edge scrolling.
-
-## Playback
-
-- Underlined description links that open their exact address in Jolla Browser.
-- Live video on the app-switcher cover, with play/pause and Stop controls for the current media.
-
-## Upgrading
-
-Install over the existing package to preserve settings and collections. The stable RPM is identical to 0.5.8-rc2; users of that candidate do not need to reinstall.
-
-Matching build source, checksums and validation records accompany the [release](https://github.com/newuser124531/tubefish/releases/tag/v0.5.8). See [supported features and limitations](docs/STATUS.md) and the [dependency review](docs/DEPENDENCY-REVIEW.md) for outstanding issues, including provider compatibility, remembered sessions and helper maintenance.
+- Corrected Following indicators, button sizing, text wrapping and alignment across the app.
+- Clearer video actions and Comments controls, corrected Related video rows, denser Compact search results and improved queue dragging.
+- Underlined description links that open in Jolla Browser.
+- Live video and playback controls on the app-switcher cover.

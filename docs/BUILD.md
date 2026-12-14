@@ -1,51 +1,40 @@
-# Build and release
+# Building TubeFish
 
-## Toolchain
+## Requirements
 
-The release target is Sailfish OS 5.2 on aarch64 with Qt 5.6. The maintained workflow uses `ghcr.io/sailfishos-open/docker-sailfishos-builder-aarch64:5.2.0.15` and records the resolved image digest for each build. Use compatible C++, Qt Quick and JavaScript APIs.
+The release target is Sailfish OS 5.2.0.15 on aarch64 with Qt 5.6.3. Use compatible C++, Qt Quick and JavaScript APIs. The maintained SDK image is `ghcr.io/sailfishos-open/docker-sailfishos-builder-aarch64:5.2.0.15`.
 
-## GitHub workflow
+## Build with an existing Docker image
 
-Run the manual **Build Sailfish RPM** workflow on the reviewed branch. It has read-only repository permissions and does not publish releases.
+From a clean, committed checkout, reuse the installed ARM64 image by its local ID:
 
-The workflow checks file provenance, runs the offline suite and coverage gate, renders shared controls under Qt Quick, exports the exact commit into a clean build directory and compiles the RPM in the SDK. It also runs native URL tests, a headless routing check, and layout and component checks against Qt 5.6 and Silica. Package verification covers identity, version, architecture, launcher, tracked QML assets, backend modules, link-routing files and licence notices. Tests and development probes are excluded from the RPM.
+```sh
+sdk_image=sha256:3238a8434d0c678a3865ea38f2e55c78cca1d86e8deb9a07c0603cb314787008
+docker image inspect "$sdk_image" >/dev/null &&
+build_dir=$(mktemp -d "${TMPDIR:-/tmp}/tubefish-build.XXXXXXXX") &&
+git archive HEAD | tar -xf - -C "$build_dir" &&
+docker run --rm --pull=never --platform linux/arm64 \
+    -v "$build_dir:/source" "$sdk_image" buildrpm -s harbour-tubefish.spec
+```
 
-The retained artifact contains the RPM, exact source archive, `SHA256SUMS`, `BUILD-COMMIT`, SDK image digest, package metadata, installed-file list, rendering captures and test/build logs. Required checks must pass before the job succeeds. Desktop rendering uses a minimal theme fixture; SDK checks use the target Qt and Silica components. Neither replaces [device acceptance](DEVICE-TESTS.md).
+The RPM is written beneath the exported build directory's `RPMS/` folder. The checkout remains separate from generated build files. Any additional SDK dependencies belong in the disposable container and should come from its configured official Jolla repositories with integrity checks enabled.
 
-## Local builds
+`tools/build-docker.sh` automates testing, clean source export and artifact collection when the same image is available under its configured tag. It verifies that the image is installed before starting and does not pull an image.
+
+## Build with an installed Sailfish SDK
 
 ```sh
 sh build.sh
 ```
 
-This uses an installed Sailfish SDK in a sibling shadow-build directory. Override `TARGET` for the matching local SDK target. `sh clean.sh` removes generated in-source build products.
+The script uses a sibling shadow-build directory. Override `TARGET` for the matching local SDK target. `sh clean.sh` removes generated in-source build products.
 
-For an isolated Docker build from a clean committed checkout:
+## Automated checks
 
-```sh
-docker pull ghcr.io/sailfishos-open/docker-sailfishos-builder-aarch64:5.2.0.15
-bash tools/build-docker.sh
-```
+See [TESTING.md](../TESTING.md) for offline, rendering and device checks. The manual **Build Sailfish RPM** GitHub workflow also compiles against the ARM64 SDK, exercises Qt 5.6/Silica components and verifies installed package contents. It retains the RPM, matching source, checksums, SDK identity and logs without publishing a release.
 
-The Docker helper runs offline tests, archives `HEAD`, builds in a temporary directory and records the RPM and provenance under `dist/<commit>/`. It does not publish. The GitHub workflow supplies the complete release validation.
+## Source and release integrity
 
-## Release verification
+Run `python3 tools/audit-provenance.py` before building. Refresh the inventory against the pinned references after reviewing source changes, as described in [licensing and provenance](LICENSING-AUDIT.md). Preserve required copyright, licence and modification notices.
 
-1. Confirm the successful workflow's exact commit and SDK digest. Review test results, package metadata, installed files, licence notices and unresolved warnings.
-2. Complete the applicable device checks and record results in [device validation](DEVICE-VALIDATION.md). Keep limitations current in [STATUS.md](STATUS.md) and the [dependency review](DEPENDENCY-REVIEW.md).
-3. Tag the reviewed build commit. Publish the matching RPM, exact source archive, checksums and validation records. Update release notes with user-visible changes and upgrade information.
-4. Download the uploaded assets and verify their bytes before publishing the release. Never replace a published tag or RPM with different content.
-
-Promoting an unchanged release candidate preserves its RPM and build source. Later documentation commits may record device feedback without changing the build tag. The [release validation record](RELEASE-REVIEW.md) identifies the package, source and evidence for each release.
-
-## Source and licence review
-
-Run `python3 tools/audit-provenance.py` before building. After reviewing source changes, refresh the inventory against the pinned references as described in the [licensing audit](LICENSING-AUDIT.md). Preserve required copyright, licence and modification notices.
-
-Provide corresponding source and required licence notices to binary recipients under the applicable licence terms. Review release assets for credentials, personal data and unrelated build output. Routine builds and releases must preserve repository visibility. The initial public-source migration is documented in [MIGRATION.md](MIGRATION.md).
-
-## Historical runtime-only package
-
-Version 0.5.6 used `tools/build-runtime-rpm.py` to retain the verified 0.5.5 ARM64 executable while repackaging runtime files. That builder checks the base-package hash, complete source inventory, native sources, package identity, dependencies and extracted payload. It accepts only leading licence-comment changes in native sources and does not compile C++. Its `BUILD-PROVENANCE.json` records this distinction. Existing translation binaries were retained, with new labels falling back to English.
-
-Current releases use the full SDK build described above.
+A release provides its RPM, corresponding source and checksums. Release metadata identifies the source used for compilation. If release documentation changes after compilation, the original build-source archive is supplied separately. Published tags and assets must retain their original bytes. Repository visibility is preserved during routine builds and releases.

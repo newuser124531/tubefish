@@ -10,7 +10,7 @@ The maintained checks cover offline behaviour, rendered shared components, the n
 sh test.sh
 ```
 
-Python 3 and Node.js are required. The runner executes all `tests/test_*.py` modules, function coverage and both JavaScript suites. It returns a nonzero status on any failure. Fixtures and mocked requests avoid live credentials and provider access.
+Python 3 and Node.js are required. The runner executes all `tests/test_*.py` modules, function coverage and the JavaScript suites for logic, UI state, icons and playback ownership. It returns a nonzero status on any failure. Fixtures and mocked requests avoid live credentials and provider access.
 
 | Command | Purpose |
 | --- | --- |
@@ -35,4 +35,4 @@ An optional host parser check is `lupdate qml -no-obsolete -ts /path/to/temporar
 
 `python3 tests/live_ytdlp.py` is an opt-in live extraction check; `--pot` includes the optional token-provider path. `python3 tests/test_parsers.py --live` checks current parser responses; `--record` refreshes sanitised fixtures. These commands contact third-party services and may download helpers. Provider challenges and rate limits can prevent a conclusive result.
 
-Use the [device checklist](docs/DEVICE-TESTS.md) for installation, upgrades, launch, orientation, media playback, downloads, native links, accounts and sandbox boundaries. Record the package, commit, device OS, steps and unresolved failures. Do not equate a successful host test with phone qualification. [Current support](docs/STATUS.md) records the available device evidence.
+Use the [device checklist](docs/DEVICE-TESTS.md) for installation, upgrades, launch, orientation, media playback, downloads, native links, accounts and sandbox boundaries. Include the package, commit, device OS, steps and unresolved failures in test reports. Host checks complement testing on the phone. See [compatibility and known limitations](docs/STATUS.md) for supported platforms and feature constraints.

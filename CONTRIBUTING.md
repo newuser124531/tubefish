@@ -10,11 +10,9 @@ Read the [architecture](docs/ARCHITECTURE.md) before changing a component. Keep 
 2. Make a focused change in the component that owns the behaviour.
 3. Add relevant regression coverage and check failure handling and data preservation.
 4. Validate native changes against the supported SDK and applicable device checks.
-5. Update user-facing documentation, release notes or implementation status where behaviour changes. Use clear, descriptive commit messages and preserve existing copyright and licence notices.
+5. Update user-facing documentation, release notes or compatibility notes where behaviour changes. Use clear, descriptive commit messages and preserve existing copyright and licence notices.
 
 Use synthetic fixtures and sanitised diagnostics; never commit account data, private URLs, credentials or local build output.
-
-For documentation images, follow the [screenshot preparation guide](docs/SCREENSHOTS.md#preparing-screenshots-for-publication). Publish inspected, flattened exports with personal values covered and metadata removed. Keep original captures out of Git and contribution archives. Screenshots illustrate the interface; record behavioural validation separately.
 
 Run `sh test.sh` and `git diff --check`. The ARM64 workflow also checks rendered shared controls, native compilation and package contents. Behaviour changes need relevant regression coverage and the applicable [device acceptance checks](docs/DEVICE-TESTS.md). Do not lower coverage or remove useful regressions to make a build pass.
 
@@ -31,3 +29,9 @@ Changes to dependencies, helper downloads, sessions, external links or permissio
 Translations are in `translations/`. Add supported language files to `TRANSLATIONS` in `harbour-tubefish.pro`; preserve `%1`, `%2` and `%n` placeholders. Unfinished entries fall back to English. Qt Linguist can edit the files; the SDK refreshes the translation catalogue during a build.
 
 `tools/generate-ui-icons.py` regenerates the monochrome UI assets using CairoSVG on a development host. CairoSVG is not a runtime dependency. Review generated assets before committing them.
+
+## Screenshots
+
+Use public content or a demonstration account. Check account names, private server addresses, searches, collection names, local paths and notifications before publishing. Cover personal values with opaque rectangles, flatten the export, remove embedded metadata and inspect the final image. Keep unredacted originals and credentials out of Git and contribution archives.
+
+Use descriptive filenames under `docs/screenshots/` and provide accurate alt text. Retain screenshot provenance and third-party content rights in the source inventory. Update the gallery and user guide when visible controls change.

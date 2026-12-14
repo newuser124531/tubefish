@@ -22,9 +22,9 @@ Available features vary by provider. See [supported features and limitations](do
 
 ## Screenshots
 
-| Search | Library | Appearance | Privacy |
+| Home | Search | Following | Appearance |
 | --- | --- | --- | --- |
-| <img src="docs/screenshots/search-videos.png" width="200" alt="Search results with video actions and source selection"> | <img src="docs/screenshots/library.png" width="200" alt="Library with downloads, Watch later, Following, playlists, history and queues"> | <img src="docs/screenshots/appearance.png" width="200" alt="Appearance preferences for surface, density, text and icons"> | <img src="docs/screenshots/privacy.png" width="200" alt="Privacy preferences for private viewing, suggestions and content filtering"> |
+| <img src="docs/screenshots/home.png" width="200" alt="Home feed with recent videos and a Following shortcut"> | <img src="docs/screenshots/search-videos.png" width="200" alt="YouTube video search with creator names, durations and action menus"> | <img src="docs/screenshots/following.png" width="200" alt="Following list with solid bell indicators"> | <img src="docs/screenshots/appearance.png" width="200" alt="Appearance preferences for backgrounds, density, text and icons"> |
 
 See the [illustrated walkthrough and full gallery](docs/SCREENSHOTS.md).
 
@@ -32,7 +32,7 @@ See the [illustrated walkthrough and full gallery](docs/SCREENSHOTS.md).
 
 Install the `harbour-tubefish` aarch64 RPM from the [latest stable release](https://github.com/newuser124531/tubefish/releases/latest), directly or through Harpoon. Upgrade over the existing package to preserve your library and settings.
 
-TubeFish targets Sailfish OS 5.2 on ARM64 with Qt 5.6. Playback helpers are managed from Settings and stored in application-owned storage.
+TubeFish targets Sailfish OS 5.2 on ARM64 with Qt 5.6.3. Playback helpers are managed from Settings and stored in application-owned storage.
 
 See [installation and upgrades](docs/INSTALLATION.md) for setup and troubleshooting, and the [release notes](RELEASE-NOTES.md) for changes in the current version.
 
@@ -41,17 +41,21 @@ See [installation and upgrades](docs/INSTALLATION.md) for setup and troubleshoot
 | Guide | Contents |
 | --- | --- |
 | [User guide](docs/USER-GUIDE.md) | Search, playback, library, accounts and preferences |
-| [Screenshots and walkthrough](docs/SCREENSHOTS.md) | Illustrated tasks, settings and safe screenshot preparation |
+| [Screenshots](docs/SCREENSHOTS.md) | Discovery, collections, filters and settings in pictures |
 | [Installation](docs/INSTALLATION.md) | Requirements, upgrades and troubleshooting |
-| [Supported features and limitations](docs/STATUS.md) | Platform, providers, accounts and known issues |
+| [Compatibility](docs/STATUS.md) | Platforms, providers, accounts and known limitations |
 | [Privacy](docs/PRIVACY.md) | Storage, network requests, sessions and permissions |
+| [Security](SECURITY.md) | Vulnerability reporting |
+
+## For contributors
+
+| Guide | Contents |
+| --- | --- |
 | [Architecture](docs/ARCHITECTURE.md) | Runtime components and integration boundaries |
 | [Build and release](docs/BUILD.md) | SDK, package verification and source provenance |
 | [App icon](docs/BRANDING.md) | Sailfish template, editable master, exports and attribution |
 | [Testing](TESTING.md) | Maintained regression suite and device acceptance |
 | [Contributing](CONTRIBUTING.md) | Code, documentation and translation changes |
-| [Security](SECURITY.md) | Vulnerability reporting |
-| [Release validation](docs/RELEASE-REVIEW.md) | Package provenance, checks and device feedback |
 
 ## Licence and attribution
 

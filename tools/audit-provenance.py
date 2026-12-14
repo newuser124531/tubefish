@@ -84,7 +84,7 @@ def inventory(upstream, pins):
             if base in ('youtube','peertube'):
                 record['rights_note']='Service identifier; trademark rights remain with the owner'
         if name.startswith('docs/screenshots/'):
-            record.update(origin='User-supplied capture, 2026-12-13; redaction described in docs/SCREENSHOTS.md',
+            record.update(origin='User-supplied TubeFish 0.5.9 capture, 2026-12-14; image pixels preserved, non-visual metadata removed',
                           rights_note='Project licence covers project contributions; displayed third-party thumbnails and service marks retain their owners\' rights')
         if name.startswith('tests/fixtures/'):
             record['rights_note']='Upstream recorded response fixture; third-party content/marks retain their owners\' rights'
@@ -95,7 +95,7 @@ def inventory(upstream, pins):
         if name == 'licenses/CC-BY-3.0.txt':
             record['origin']='Creative Commons Attribution 3.0 legal code; cc-license pin in UPSTREAM.json'
         records.append(record)
-    return {'schema_version':1, 'review_date':'2026-12-13', 'pins':'UPSTREAM.json',
+    return {'schema_version':1, 'review_date':'2026-12-14', 'pins':'UPSTREAM.json',
             'scope':'Every git-tracked file. Added means absent at the declared pin, not proof of independent authorship. Operating-system libraries and separately downloaded helpers are not bundled.',
             'self_hash':'provenance.json excludes its own digest; release SHA256SUMS covers its exact archived bytes.',
             'counts':dict(sorted(Counter(r['status'] for r in records).items())), 'files':records}
