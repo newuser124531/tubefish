@@ -1,19 +1,30 @@
 # Device validation record
 
+## TubeFish 0.5.8
+
+On 14 December 2026 the user reported “Works fine” after the 0.5.8-rc2 candidate
+and requested stable publication. Stable 0.5.8 retains the exact tested package:
+`harbour-tubefish-0.5.8-1.2612132253.aarch64.rpm`, SHA-256
+`2bc2fb6f374d9fa52b387ee4445b9287808c493fbb2fa3ee953a7900b7262889`.
+
+This confirms overall device use of the candidate. The exact OS build and
+individual checklist results were not supplied; the brief confirmation is not a
+completed per-case matrix or additional provider/hardware-decoder qualification.
+
 ## TubeFish 0.5.8-rc1 feedback
 
 The user reported inverted bell states, a lone More action, collapsed/overlapping
-Related rows, an unclear comments expander and a missing video cover. The next
-candidate addresses these specific reports. No successful cover/decoder test on
-this phone is inferred from native layout checks.
+Related rows, an unclear comments expander and a missing video cover. Version 0.5.8-rc2 addressed these specific reports; its subsequent user
+confirmation is recorded above. Native layout checks alone did not qualify
+cover/decoder rendering.
 
 ## TubeFish 0.5.7 regression report
 
 On 13 December 2026 the user supplied screenshots showing clipped or split
 button labels in Home, video details, Channel, Following, Appearance and Search
 filters. Earlier desktop fixture results did not establish correct phone
-rendering. Version 0.5.8 addresses these reports and requires fresh phone checks;
-no successful 0.5.8 device result is claimed.
+rendering. These reports were addressed in the 0.5.8 candidates; the subsequent brief
+device confirmation and its limits are recorded above.
 
 ## TubeFish 0.5.6 candidate
 

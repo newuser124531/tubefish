@@ -1,3 +1,25 @@
+# TubeFish 0.5.8 stable release review
+
+Published on 14 December 2026 following the user's “Works fine” confirmation of
+0.5.8-rc2 and request to release. The exact tested ARM64 RPM is promoted unchanged;
+no rebuild or runtime modification is required. Existing rc2 installations
+already contain the released package. The scope of the confirmation is recorded
+in [DEVICE-VALIDATION.md](DEVICE-VALIDATION.md).
+
+The release tag and source archive identify build commit
+`4f078a165e30517f5b397afd42089f47e5c94089`. Post-build documentation records the
+subsequent phone confirmation; the current tracked-file inventory is refreshed.
+Build-source provenance installed in the RPM remains tied to that exact build.
+
+The recorded build passed 487 Python tests and coverage, 84 logic checks,
+10 UI-state checks, 52 Qt Quick checks, 162 native Qt 5.6/Silica layout configurations,
+17 native page/component compilation checks and 16 native URL cases. Package
+lint has zero errors and seven warnings for the SDK licence allowlist, timestamp
+and intentionally identical icon exports. The existing application-library RPATH
+warning remains. Full evidence and checksums accompany the release.
+
+---
+
 # TubeFish 0.5.8-rc2 candidate review
 
 This candidate corrects the inverted bell-state mapping, moves More beside the

@@ -1,7 +1,11 @@
-# TubeFish 0.5.8-rc2 device checks
+# TubeFish 0.5.8 regression checks
 
-Install the candidate RPM over the existing app after closing TubeFish. This keeps
-settings and collections. This candidate also addresses the playback/Related feedback on 0.5.8-rc1.
+The user confirmed the 0.5.8-rc2 candidate works well on 14 December 2026.
+Stable 0.5.8 uses the same RPM. This checklist remains available for regression
+testing; the brief confirmation does not enumerate individual results.
+
+Close TubeFish before upgrading. Installing over the existing app preserves
+settings and collections.
 
 1. Open Settings → Appearance → Icon style. Select Silica, visit Search,
    Library, Settings, a video action menu and the player, then repeat with
@@ -34,13 +38,6 @@ settings and collections. This candidate also addresses the playback/Related fee
    and reopen. Audio and controls must belong to the video identified on screen.
    Open Quality, Audio, Speed, Subtitles and Translate in both icon styles.
 
-Record the package version (`rpm -q harbour-tubefish`), OS build and any failing
-sequence. Mock Silica tests do not establish complete target-device rendering
-or decoder behaviour. The earlier positive phone confirmation covers 0.5.6, not this candidate.
-
-To roll back, close TubeFish and install the published 0.5.6 RPM using
-`devel-su rpm -Uvh --oldpackage <rpm-path>`.
-
 8. Open Related videos with enough results to scroll. Rows must have normal
    spacing and no overlapping titles/metadata. Play a result and use its three
    dots to open the shared action sheet. Repeat with large text and compact density.
@@ -54,3 +51,10 @@ To roll back, close TubeFish and install the published 0.5.6 RPM using
     video and HLS where available. Start B then return to A: cover controls must
     still operate B until A is explicitly reclaimed. Lock/unlock the phone too;
     hidden covers must not keep unnecessary video decoding active.
+
+Record the package version (`rpm -q harbour-tubefish`), OS build and any failing
+sequence. Mock Silica tests do not establish complete target-device rendering
+or decoder behaviour. The 14 December confirmation covers 0.5.8-rc2 overall without enumerated results.
+
+To roll back, close TubeFish and install the published 0.5.6 RPM using
+`devel-su rpm -Uvh --oldpackage <rpm-path>`.

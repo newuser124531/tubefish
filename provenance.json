@@ -61,7 +61,7 @@
     },
     {
       "path": "README.md",
-      "sha256": "704ac02b29edb7237b5bb53f2f61986fdc5de0257f984f2b2cfcb8dba42ad2be",
+      "sha256": "cf94b3972c83f170aa4ebae87b6a85a4c9ff525f85a0a3dcefe538df7230ccf5",
       "status": "modified",
       "license": "GPL-3.0-only",
       "origin": "FinTube 1.5.3",
@@ -74,7 +74,7 @@
     },
     {
       "path": "RELEASE-NOTES.md",
-      "sha256": "27b6f47f6f5a3aae8cb6fd978ad259677533443ba43479f3c4dd99c0867c91c5",
+      "sha256": "810d17808420ca14e76c8f6576daf0b897ec1e1d9d988a5a90acc73c44f8ebde",
       "status": "added",
       "license": "GPL-3.0-only",
       "origin": "TubeFish repository addition; no separate third-party source declared"
@@ -169,7 +169,7 @@
     },
     {
       "path": "docs/DEVICE-VALIDATION.md",
-      "sha256": "c59cccde05b2cf0461328ce22800c7ac87f5569af35e3de8572e42ef28998400",
+      "sha256": "215ee52f9768aa7b53b2b7c4f66150c017a68157437907b2150ce6c52af07646",
       "status": "added",
       "license": "GPL-3.0-only",
       "origin": "TubeFish repository addition; no separate third-party source declared"
@@ -204,7 +204,7 @@
     },
     {
       "path": "docs/RELEASE-REVIEW.md",
-      "sha256": "b235bca80f51f410367d11d1bfbdf27869546c04443785132074a4d98534972b",
+      "sha256": "7f0667e7d17246df958bf40032b126dd50641cb93fd1ba02f68d7b13366fd5b0",
       "status": "added",
       "license": "GPL-3.0-only",
       "origin": "TubeFish repository addition; no separate third-party source declared"
@@ -239,7 +239,7 @@
     },
     {
       "path": "docs/TEST-BUILD.md",
-      "sha256": "0a63caa687ecf81a4fe6af294ca11961859765affa0f4b40679f45bd213b6344",
+      "sha256": "4bfbeecc44ac2c17aa595c3228b802ced25a2e94defd5e8c9f8d1fa9f268672d",
       "status": "added",
       "license": "GPL-3.0-only",
       "origin": "TubeFish repository addition; no separate third-party source declared"
