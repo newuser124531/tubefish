@@ -46,14 +46,19 @@ class UIAndDispatch(unittest.TestCase):
 
     def test_youtube_account_redirect_is_trusted_but_cannot_connect(self):
         cpp = read('src/youtubeweblogin.cpp')
-        trusted = cpp.split('QString YoutubeLoginWindow::trustedHost', 1)[1]
-        trusted, connect = trusted.split('bool YoutubeLoginWindow::canConnect', 1)
-        connect = connect.split('QString YoutubeLoginWindow::blockedPageMessage', 1)[0]
+        self.assertIn('return TubeYouTubeLogin::trustedHost(url);', cpp)
+        self.assertIn('return TubeYouTubeLogin::canConnect(url);', cpp)
+        self.assertIn('TubeYouTubeLogin::diagnosticDestination(url)', cpp)
+        policy = read('src/youtubeloginpolicy.h')
+        trusted = policy.split('inline QString trustedHost', 1)[1]
+        trusted, connect = trusted.split('inline bool canConnect', 1)
+        connect = connect.split('inline QString diagnosticDestination', 1)[0]
         self.assertIn('QStringLiteral("accounts.youtube.com")', trusted)
+        self.assertIn('QStringLiteral("myaccount.google.com")', trusted)
         self.assertIn('if (isGoogleOAuth(url)) return QString();', trusted)
-        self.assertIn('allowed.contains(host)', trusted)
         self.assertIn('const QString host = trustedHost(url);', connect)
         self.assertNotIn('accounts.youtube.com', connect)
+        self.assertNotIn('myaccount.google.com', connect)
 
     def test_blocked_sign_in_can_retry(self):
         qml = read('qml/auth/YouTubeLogin.qml')

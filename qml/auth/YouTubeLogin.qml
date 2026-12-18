@@ -102,6 +102,7 @@ ApplicationWindow {
                     Label {
                         width: parent.width
                         text: page.blocked ? page.blockedMessage : qsTr("YouTube did not load")
+                        textFormat: Text.PlainText
                         horizontalAlignment: Text.AlignHCenter
                         wrapMode: Text.Wrap
                     }

@@ -1,4 +1,5 @@
 #include "linkrouting.h"
+#include "youtubeloginpolicy.h"
 #include <QCoreApplication>
 #include <cstdio>
 
@@ -31,6 +32,39 @@ int main(int argc, char **argv)
         if (TubeLinkRouting::webUrl(text).isValid()) return 3;
         ++checks;
     }
+    const QStringList handoff = QStringList()
+        << "https://accounts.youtube.com/accounts/SetSID"
+        << "https://myaccount.google.com/interstitials/agegraceperiod"
+        << "https://www.google.com/accounts/SetSID"
+        << "https://google.com/settings/interstitials/twosvupgrade"
+        << "https://accounts.google.com/v3/signin/identifier";
+    for (const QString &text : handoff) {
+        const QUrl url(text);
+        if (TubeYouTubeLogin::trustedHost(url) != url.host() || TubeYouTubeLogin::canConnect(url)) return 4;
+        ++checks;
+    }
+    const QStringList blocked = QStringList()
+        << "https://myaccount.google.com.example.org/interstitials/agegraceperiod"
+        << "http://myaccount.google.com/interstitials/agegraceperiod"
+        << "https://myaccount.google.com:444/"
+        << "https://user@myaccount.google.com/"
+        << "https://www.google.com/search"
+        << "https://www.google.com/accounts-help"
+        << "https://www.google.com/accounts/../search"
+        << "https://www.google.com/accounts%2Fsearch"
+        << "https://accounts.google.com/o/oauth2/v2/auth";
+    for (const QString &text : blocked) {
+        const QUrl url(text);
+        if (!TubeYouTubeLogin::trustedHost(url).isEmpty() || TubeYouTubeLogin::canConnect(url)) return 5;
+        ++checks;
+    }
+    if (!TubeYouTubeLogin::canConnect(QUrl("https://www.youtube.com/"))) return 6;
+    ++checks;
+    const QUrl blockedWithParameters("https://user:password@example.org/private?sid=secret#fragment");
+    if (TubeYouTubeLogin::diagnosticDestination(blockedWithParameters) != QStringLiteral("https://example.org")
+            || TubeYouTubeLogin::diagnosticDestination(QUrl("intent:private")) != QStringLiteral("intent:"))
+        return 7;
+    checks += 2;
     std::printf("%d native URL routing checks passed\n", checks);
     return 0;
 }

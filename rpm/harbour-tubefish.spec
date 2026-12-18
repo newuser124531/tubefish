@@ -1,7 +1,7 @@
 # Modified for TubeFish on 2026-12-13; derived from FinTube 1.5.3: rpm/harbour-fintube.spec.
 Name:       harbour-tubefish
 Summary:    An account-free video client for Sailfish OS
-Version:    0.5.10
+Version:    0.5.11
 Release:    1
 License:    GPLv3 and LGPLv2+ and CC-BY-3.0
 URL:        https://github.com/newuser124531/tubefish
@@ -81,6 +81,10 @@ install -Dm644 licenses/CC-BY-3.0.txt %{buildroot}%{_datadir}/%{name}/licenses/C
 %{_datadir}/icons/hicolor/172x172/apps/%{name}.png
 
 %changelog
+* Fri Dec 18 2026 newuser124531 <362872423+newuser124531@users.noreply.github.com> - 0.5.11-1
+- Allow Google Account pages and documented Google sign-in paths after password entry.
+- Show the destination of a blocked sign-in redirect without URL credentials or parameters.
+
 * Fri Dec 18 2026 newuser124531 <362872423+newuser124531@users.noreply.github.com> - 0.5.10-1
 - Allow YouTube's first-party account redirect during sign-in.
 - Show a reason and a retry action when sign-in navigation is blocked.

@@ -38,6 +38,7 @@ HEADERS += src/urlinbox.h \
            src/linkrouter.h \
            src/linkrouting.h \
            src/youtubeweblogin.h \
+           src/youtubeloginpolicy.h \
            src/sessionvault.h \
            src/videoplayer.h \
            src/hwvideosink.h
