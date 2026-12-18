@@ -10,7 +10,8 @@ ApplicationWindow {
         WebViewPage {
             id: page
             property string trustedHost: tubeLoginController.trustedHost(browser.url)
-            property bool blocked: false
+            property string blockedMessage: ""
+            readonly property bool blocked: blockedMessage !== ""
             property bool configured: false
             property bool stalled: false
             property bool finishing: false
@@ -24,6 +25,12 @@ ApplicationWindow {
                 WebEngineSettings.cookieBehavior = tubeBlockThirdParty ? WebEngineSettings.BlockThirdParty : WebEngineSettings.AcceptAll
                 WebEngineSettings.setPreference("privacy.trackingprotection.enabled",tubeTrackingProtection,WebEngineSettings.BoolPref)
                 WebEngineSettings.doNotTrack = tubeDoNotTrack
+            }
+            function retry() {
+                blockedMessage = ""
+                stalled = false
+                browser.load("https://www.youtube.com/")
+                loadDeadline.restart()
             }
             Timer { interval: 250; repeat: true; running: !page.configured; onTriggered: page.begin() }
             Timer {
@@ -40,7 +47,8 @@ ApplicationWindow {
                 Label {
                     x: Theme.horizontalPageMargin
                     width: parent.width - 2*x
-                    text: page.trustedHost ? "https://" + page.trustedHost : qsTr("Opening YouTube…")
+                    text: page.blocked ? qsTr("Redirect stopped")
+                        : page.trustedHost ? "https://" + page.trustedHost : qsTr("Opening YouTube…")
                     color: Theme.highlightColor
                     font.pixelSize: Theme.fontSizeSmall
                     elide: Text.ElideRight
@@ -52,12 +60,13 @@ ApplicationWindow {
                     wrapMode: Text.Wrap
                     font.pixelSize: Theme.fontSizeExtraSmall
                     color: Theme.secondaryColor
+                    visible: !page.blocked && !page.stalled
                 }
                 Row {
                     x: Theme.horizontalPageMargin
                     width: parent.width - 2*x
                     Button { width: parent.width/2; text: qsTr("Cancel"); enabled: !page.finishing; onClicked: tubeLoginController.cancel() }
-                    Button { width: parent.width/2; text: qsTr("Connect"); enabled: !page.finishing && !page.blocked && browser.loaded && !browser.loading && tubeLoginController.canConnect(browser.url); onClicked: { page.finishing = true; tubeLoginController.accept(browser.url) } }
+                    Button { width: parent.width/2; text: qsTr("Connect"); enabled: !page.finishing && !page.blocked && !page.stalled && browser.loaded && !browser.loading && tubeLoginController.canConnect(browser.url); onClicked: { page.finishing = true; tubeLoginController.accept(browser.url) } }
                 }
                 ProgressBar { width: parent.width; minimumValue: 0; maximumValue: 100; value: browser.loadProgress; visible: browser.loading }
             }
@@ -72,18 +81,19 @@ ApplicationWindow {
                 onLoadingChanged: if (loading) { page.stalled = false; loadDeadline.restart() }
                 webViewPage: page
                 onUrlChanged: {
+                    if (page.blocked) return
                     var address = url.toString()
-                    if (address.indexOf("about:neterror") === 0) {
+                    if (address.indexOf("about:neterror") === 0 || address.indexOf("about:certerror") === 0) {
                         page.stalled = true
                     } else if (address && address !== "about:blank" && !tubeLoginController.trustedHost(url)) {
+                        page.blockedMessage = tubeLoginController.blockedPageMessage(url)
                         stop()
-                        page.blocked = true
                     }
                 }
             }
             Rectangle {
                 anchors.fill: browser
-                visible: page.stalled && !page.blocked
+                visible: page.stalled || page.blocked
                 color: Theme.overlayBackgroundColor
                 Column {
                     width: parent.width - 2 * Theme.horizontalPageMargin
@@ -91,12 +101,13 @@ ApplicationWindow {
                     spacing: Theme.paddingMedium
                     Label {
                         width: parent.width
-                        text: qsTr("YouTube did not load")
+                        text: page.blocked ? page.blockedMessage : qsTr("YouTube did not load")
                         horizontalAlignment: Text.AlignHCenter
                         wrapMode: Text.Wrap
                     }
                     Label {
                         width: parent.width
+                        visible: !page.blocked
                         text: qsTr("Browser engine: %1 · Settings: %2 · View: %3 · Progress: %4%")
                             .arg(WebEngine.initialized ? qsTr("ready") : qsTr("not ready"))
                             .arg(WebEngineSettings.initialized ? qsTr("ready") : qsTr("not ready"))
@@ -111,21 +122,9 @@ ApplicationWindow {
                         anchors.horizontalCenter: parent.horizontalCenter
                         text: qsTr("Retry")
                         enabled: WebEngine.initialized
-                        onClicked: {
-                            page.stalled = false
-                            browser.load("https://www.youtube.com/")
-                            loadDeadline.restart()
-                        }
+                        onClicked: page.retry()
                     }
                 }
-            }
-            Label {
-                anchors.centerIn: browser
-                width: page.width - 2*Theme.horizontalPageMargin
-                visible: page.blocked
-                text: qsTr("Unsupported sign-in page. Cancel to return.")
-                wrapMode: Text.Wrap
-                horizontalAlignment: Text.AlignHCenter
             }
         }
     }

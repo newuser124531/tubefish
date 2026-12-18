@@ -45,6 +45,7 @@ public:
         : QObject(parent), m_profile(profile) {}
     Q_INVOKABLE QString trustedHost(const QUrl &url) const;
     Q_INVOKABLE bool canConnect(const QUrl &url) const;
+    Q_INVOKABLE QString blockedPageMessage(const QUrl &url) const;
     Q_INVOKABLE void accept(const QUrl &url);
     Q_INVOKABLE void cancel();
 signals:

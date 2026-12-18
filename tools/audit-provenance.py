@@ -125,7 +125,11 @@ def main():
         if name != MANIFEST and sha(data) != record['sha256']:
             raise ValueError('File changed since audit: '+name)
         if record['status'] == 'modified':
-            if b'Modified for TubeFish on 2026-12-13' not in data[:1024]:
+            if name == 'README.md':
+                notice = (ROOT/'NOTICE').read_bytes()
+                if b'README.md was modified for TubeFish on 2026-12-13' not in notice:
+                    raise ValueError('Missing modification notice: '+name)
+            elif b'Modified for TubeFish on 2026-12-13' not in data[:1024]:
                 raise ValueError('Missing modification notice: '+name)
     for source in pins['additional_sources']:
         if source['id'] in ('gnu-lgpl','cc-license'):

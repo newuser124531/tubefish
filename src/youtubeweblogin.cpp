@@ -40,6 +40,12 @@ bool validProfile(const QString &path)
     return ::lstat(bytes.constData(), &st) == 0 && S_ISDIR(st.st_mode)
         && st.st_uid == ::geteuid() && (st.st_mode & 0777) == 0700;
 }
+
+bool isGoogleOAuth(const QUrl &url)
+{
+    return url.host().compare(QStringLiteral("accounts.google.com"), Qt::CaseInsensitive) == 0
+        && url.path().startsWith(QStringLiteral("/o/oauth2"));
+}
 }
 
 YoutubeWebLogin::YoutubeWebLogin(QObject *parent) : QObject(parent)
@@ -154,13 +160,15 @@ QString YoutubeLoginWindow::trustedHost(const QUrl &url) const
     if (!url.isValid() || url.scheme() != QStringLiteral("https")
             || !url.userInfo().isEmpty() || (url.port() != -1 && url.port() != 443)) return QString();
     const QString host = url.host().toLower();
+    // YouTube can establish its first-party session on accounts.youtube.com
+    // before returning to the site. Connect remains unavailable on that host.
     static const QStringList allowed = QStringList() << QStringLiteral("www.youtube.com")
         << QStringLiteral("m.youtube.com") << QStringLiteral("youtube.com")
+        << QStringLiteral("accounts.youtube.com")
         << QStringLiteral("accounts.google.com") << QStringLiteral("consent.google.com")
         << QStringLiteral("consent.youtube.com");
     // This is ordinary first-party web sign-in, not an embedded OAuth client.
-    if (host == QStringLiteral("accounts.google.com") && url.path().startsWith(QStringLiteral("/o/oauth2")))
-        return QString();
+    if (isGoogleOAuth(url)) return QString();
     return allowed.contains(host) ? host : QString();
 }
 
@@ -169,6 +177,13 @@ bool YoutubeLoginWindow::canConnect(const QUrl &url) const
     const QString host = trustedHost(url);
     return host == QStringLiteral("www.youtube.com") || host == QStringLiteral("m.youtube.com")
         || host == QStringLiteral("youtube.com");
+}
+
+QString YoutubeLoginWindow::blockedPageMessage(const QUrl &url) const
+{
+    if (isGoogleOAuth(url))
+        return tr("This Google sign-in step requires a supported browser.");
+    return tr("TubeFish stopped a redirect outside its YouTube sign-in pages.");
 }
 
 void YoutubeLoginWindow::accept(const QUrl &url)

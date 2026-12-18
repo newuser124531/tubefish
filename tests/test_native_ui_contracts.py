@@ -44,6 +44,25 @@ class UIAndDispatch(unittest.TestCase):
         self.assertIn('validProfile', cpp)
         self.assertIn('m_process.setStandardErrorFile(QProcess::nullDevice())', cpp)
 
+    def test_youtube_account_redirect_is_trusted_but_cannot_connect(self):
+        cpp = read('src/youtubeweblogin.cpp')
+        trusted = cpp.split('QString YoutubeLoginWindow::trustedHost', 1)[1]
+        trusted, connect = trusted.split('bool YoutubeLoginWindow::canConnect', 1)
+        connect = connect.split('QString YoutubeLoginWindow::blockedPageMessage', 1)[0]
+        self.assertIn('QStringLiteral("accounts.youtube.com")', trusted)
+        self.assertIn('if (isGoogleOAuth(url)) return QString();', trusted)
+        self.assertIn('allowed.contains(host)', trusted)
+        self.assertIn('const QString host = trustedHost(url);', connect)
+        self.assertNotIn('accounts.youtube.com', connect)
+
+    def test_blocked_sign_in_can_retry(self):
+        qml = read('qml/auth/YouTubeLogin.qml')
+        retry = qml.split('function retry() {', 1)[1].split('}', 1)[0]
+        self.assertLess(retry.index('blockedMessage = ""'), retry.index('browser.load('))
+        self.assertIn('onClicked: page.retry()', qml)
+        self.assertIn('!page.blocked && !page.stalled', qml)
+        self.assertIn('tubeLoginController.blockedPageMessage(url)', qml)
+
     def test_url_inbox_matches_desktop_and_registered_before_qml(self):
         source = read('src/harbour-tubefish.cpp')
         inbox = read('src/urlinbox.h')
