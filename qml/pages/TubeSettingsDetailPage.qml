@@ -242,7 +242,7 @@ TubePage {
             }
             Column {
                 width:parent.width; spacing:Theme.paddingMedium; visible:page.section==="about"
-                Label { x:Theme.horizontalPageMargin; width:parent.width-2*x; text:"TubeFish 0.5.12"; font.pixelSize:Theme.fontSizeLarge * app.textScale }
+                Label { x:Theme.horizontalPageMargin; width:parent.width-2*x; text:"TubeFish 0.5.13"; font.pixelSize:Theme.fontSizeLarge * app.textScale }
                 TubeActionRow { x:Theme.horizontalPageMargin; width:parent.width-2*x; glyph:"settings"; title:qsTr("Playback tools"); subtitle:"yt-dlp · ffmpeg"; onClicked:pageStack.push(Qt.resolvedUrl("ProvidersPage.qml")) }
                 Label { x:Theme.horizontalPageMargin; width:parent.width-2*x; text:qsTr("Native video client derived from FinTube. GPLv3."); wrapMode:Text.Wrap; color:Theme.secondaryColor; font.pixelSize:Theme.fontSizeSmall * app.textScale }
             }

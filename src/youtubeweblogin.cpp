@@ -214,29 +214,33 @@ int YoutubeWebLogin::runHelper(int argc, char **argv)
     if (!prefs.open(QIODevice::WriteOnly) || prefs.write(config) != config.size() || !prefs.commit()) return 3;
     // Only this process initializes Gecko. The media app's engine is untouched.
     SailfishOS::WebEngine::initialize(profile);
-    std::unique_ptr<QQuickView> ownedView(SailfishApp::createView());
-    QQuickView &view = *ownedView;
-    view.rootContext()->setContextProperty(QStringLiteral("tubeLoginController"), &controller);
-    view.rootContext()->setContextProperty(QStringLiteral("tubeBlockThirdParty"), qgetenv("TUBEFISH_WEB_COOKIES") != "0");
-    view.rootContext()->setContextProperty(QStringLiteral("tubeTrackingProtection"), qgetenv("TUBEFISH_WEB_TRACKERS") != "0");
-    view.rootContext()->setContextProperty(QStringLiteral("tubeDoNotTrack"), qgetenv("TUBEFISH_WEB_DNT") != "0");
+    auto *webEngine = SailfishOS::WebEngine::instance();
+    std::unique_ptr<QQuickView> view(SailfishApp::createView());
+    view->rootContext()->setContextProperty(QStringLiteral("tubeLoginController"), &controller);
+    view->rootContext()->setContextProperty(QStringLiteral("tubeBlockThirdParty"), qgetenv("TUBEFISH_WEB_COOKIES") != "0");
+    view->rootContext()->setContextProperty(QStringLiteral("tubeTrackingProtection"), qgetenv("TUBEFISH_WEB_TRACKERS") != "0");
+    view->rootContext()->setContextProperty(QStringLiteral("tubeDoNotTrack"), qgetenv("TUBEFISH_WEB_DNT") != "0");
+    const auto loginResult = [&profile]() {
+        return QFileInfo::exists(profile + QString::fromLatin1(marker)) ? 0 : 2;
+    };
     QObject::connect(&controller, &YoutubeLoginWindow::closing, &application, [&]() {
-        // Do not destroy the QML button/window inside its own click callback.
-        // Let the callback unwind before closing the view and stopping Gecko.
-        QTimer::singleShot(0, &application, [&]() {
-            view.hide();
-            view.setSource(QUrl());
-            QTimer::singleShot(0, &application, []() {
-                SailfishOS::WebEngine::instance()->stopEmbedding();
-            });
+        // Give Gecko time to flush the profile. If it never acknowledges
+        // shutdown, end the helper so TubeFish can validate the SQLite snapshot.
+        QTimer::singleShot(5000, &application, [loginResult]() { ::_exit(loginResult()); });
+        // Unwind the button callback before destroying the native window and
+        // its QML tree. Gecko can finish closing once the last view is gone.
+        QTimer::singleShot(0, &application, [&view, webEngine]() {
+            view->close();
+            view.reset();
+            QTimer::singleShot(0, webEngine, [webEngine]() { webEngine->stopEmbedding(); });
         });
     });
     QObject::connect(&application, &QGuiApplication::lastWindowClosed, &controller, &YoutubeLoginWindow::cancel);
-    QObject::connect(SailfishOS::WebEngine::instance(), &SailfishOS::WebEngine::contextDestroyed,
+    QObject::connect(webEngine, &SailfishOS::WebEngine::contextDestroyed,
                      &application, &QCoreApplication::quit);
-    view.setSource(QUrl(QStringLiteral("file:///usr/share/harbour-tubefish/qml/auth/YouTubeLogin.qml")));
-    if (view.status() == QQuickView::Error) return 3;
-    view.showFullScreen();
+    view->setSource(QUrl(QStringLiteral("file:///usr/share/harbour-tubefish/qml/auth/YouTubeLogin.qml")));
+    if (view->status() == QQuickView::Error) return 3;
+    view->showFullScreen();
     const int result = application.exec();
-    return result == 0 && QFileInfo::exists(profile + QString::fromLatin1(marker)) ? 0 : 2;
+    return result == 0 ? loginResult() : 2;
 }

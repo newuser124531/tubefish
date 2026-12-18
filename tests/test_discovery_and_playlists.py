@@ -144,11 +144,21 @@ class UIContracts(unittest.TestCase):
         self.assertIn('validProfile(m_profile->path())', finish)
         self.assertIn('emit profileReady', finish)
         self.assertLess(finish.index('&& confirmed'), finish.index('emit profileReady'))
-        self.assertIn('view.setSource(QUrl());', source)
         self.assertNotIn('QOverload', source)
         handoff = self.read('python/youtube_web_login.py')
         self.assertIn('marker.read_bytes() != b\'connect\\n\'', handoff)
         self.assertIn('ytm.connect_web_session(', handoff)
+
+    def test_sign_in_window_is_destroyed_before_engine_shutdown(self):
+        source = self.read('src/youtubeweblogin.cpp')
+        closing = source[source.index('QObject::connect(&controller, &YoutubeLoginWindow::closing'):]
+        self.assertLess(closing.index('view->close();'), closing.index('view.reset();'))
+        self.assertLess(closing.index('view.reset();'), closing.index('webEngine->stopEmbedding();'))
+        self.assertIn('QTimer::singleShot(5000, &application', closing)
+        self.assertIn('::_exit(loginResult());', closing)
+        self.assertIn('contextDestroyed', closing)
+        main = self.read('qml/harbour-tubefish.qml').split('onProfileReady: {', 1)[1]
+        self.assertLess(main.index('app.activate()'), main.index('backend.connectWebProfile('))
 
 
 if __name__ == '__main__':

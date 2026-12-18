@@ -449,6 +449,7 @@ ApplicationWindow {
             app.showToast(message)
         }
         onProfileReady: {
+            app.activate()
             app.youtubeLoginMessage = qsTr("Checking account…")
             backend.connectWebProfile(profilePath, function(res) {
                 webLogin.releaseProfile()
