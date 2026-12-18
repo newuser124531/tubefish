@@ -25,7 +25,8 @@ inline QString trustedHost(const QUrl &url)
         << QStringLiteral("m.youtube.com") << QStringLiteral("youtube.com")
         << QStringLiteral("accounts.youtube.com") << QStringLiteral("accounts.google.com")
         << QStringLiteral("consent.google.com") << QStringLiteral("consent.youtube.com")
-        << QStringLiteral("myaccount.google.com");
+        << QStringLiteral("myaccount.google.com")
+        << QStringLiteral("gds.google.com");
     if (hosts.contains(host)) return host;
 
     // Google also uses these first-party paths during account sign-in.

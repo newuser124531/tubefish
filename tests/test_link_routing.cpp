@@ -34,6 +34,7 @@ int main(int argc, char **argv)
     }
     const QStringList handoff = QStringList()
         << "https://accounts.youtube.com/accounts/SetSID"
+        << "https://gds.google.com/gds/welcome"
         << "https://myaccount.google.com/interstitials/agegraceperiod"
         << "https://www.google.com/accounts/SetSID"
         << "https://google.com/settings/interstitials/twosvupgrade"
@@ -44,6 +45,9 @@ int main(int argc, char **argv)
         ++checks;
     }
     const QStringList blocked = QStringList()
+        << "https://gds.google.com.example.org/gds/welcome"
+        << "http://gds.google.com/gds/welcome"
+        << "https://sites.google.com/view/example"
         << "https://myaccount.google.com.example.org/interstitials/agegraceperiod"
         << "http://myaccount.google.com/interstitials/agegraceperiod"
         << "https://myaccount.google.com:444/"

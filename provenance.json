@@ -1214,7 +1214,7 @@
     },
     {
       "path": "qml/pages/TubeSettingsDetailPage.qml",
-      "sha256": "c3675918a0b5da580a758eb09605e6576cdb7b60b1daf08cdfb12e2a5ebf0a96",
+      "sha256": "8f32b270c15c5c87140220f12938d47d6d1045a1c0af97d6c2b89b8bd5897c20",
       "status": "added",
       "license": "GPL-3.0-only",
       "origin": "TubeFish repository addition; no separate third-party source declared"
@@ -2116,7 +2116,7 @@
     },
     {
       "path": "rpm/harbour-tubefish.spec",
-      "sha256": "9cce8be13cf8eebff8c316110bfe6ef48a6a95567a1c26ef118f5263ccb8f352",
+      "sha256": "3e015d286dadaf64e5ae25c055df93d0a7182b9071b36e84e78abe76aaff3ebd",
       "status": "modified",
       "license": "GPL-3.0-only",
       "origin": "FinTube 1.5.3",
@@ -2246,7 +2246,7 @@
     },
     {
       "path": "src/youtubeloginpolicy.h",
-      "sha256": "18860f63e2e59ad12c798effdf7c1076b6a676cd7189674079efd02534143b76",
+      "sha256": "c49d97281fca850ac8e1f57fdacbfe6d452426a3b7b8e986b3a44963cd733ee5",
       "status": "added",
       "license": "GPL-3.0-only",
       "origin": "TubeFish repository addition; no separate third-party source declared"
@@ -2695,7 +2695,7 @@
     },
     {
       "path": "tests/test_link_routing.cpp",
-      "sha256": "2109c67c4593d4bfecce099cf29c4fbcb6fc351e5d20eb354f98105897ba4761",
+      "sha256": "9fae5cbd6c99ae1c84f0b0d7ff44593f37065ccd577e27309f02ddddff5e8b2d",
       "status": "added",
       "license": "GPL-3.0-only",
       "origin": "TubeFish repository addition; no separate third-party source declared"
