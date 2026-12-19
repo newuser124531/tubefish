@@ -622,6 +622,8 @@ def playlists_innertube():
                 add(r.get("playlistId"),
                     _nav(r, ["title", "simpleText"], "") or _runs_text(r.get("title")))
         for r in _iter_find(d, "lockupViewModel"):           # newer layout
+            if r.get("contentType") in ("LOCKUP_CONTENT_TYPE_VIDEO", "LOCKUP_CONTENT_TYPE_CHANNEL"):
+                continue
             title = _nav(r, ["metadata", "lockupMetadataViewModel", "title", "content"], "")
             add(r.get("contentId"), title)
 

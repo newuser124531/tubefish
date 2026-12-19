@@ -118,6 +118,12 @@ class UIContracts(unittest.TestCase):
             self.assertNotIn('right: overflow.left', qml)
             self.assertNotIn('menu: ContextMenu', qml)
 
+    def test_history_row_reserves_room_for_wrapped_metadata(self):
+        qml = self.read('qml/pages/HistoryPage.qml')
+        self.assertIn('TubeVideoMetadata {', qml)
+        self.assertIn('byline: model.channel', qml)
+        self.assertIn('Math.max(thumbH, rowMetadata.implicitHeight', qml)
+
     def test_submit_and_playlist_navigation(self):
         search = self.read('qml/pages/SearchPage.qml')
         self.assertIn('id: submitSearch', search)

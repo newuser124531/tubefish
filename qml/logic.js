@@ -432,8 +432,7 @@ function fullPage(count, pageSize) {
     return count >= pageSize
 }
 
-// A playlist page opened on a saved YouTube playlist with no videos stored yet (just imported)
-// fetches them once, so the user doesn't have to tap Refresh.
+// Try to load videos once when opening an older saved YouTube playlist with no stored items.
 function shouldAutoRefreshPlaylist(kind, itemCount, alreadyRefreshed) {
     return kind === "youtube" && itemCount === 0 && !alreadyRefreshed
 }

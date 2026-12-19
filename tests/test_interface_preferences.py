@@ -17,6 +17,7 @@ class InterfacePreferences(unittest.TestCase):
         defaults=youfish.get_settings()
         self.assertEqual(defaults['ui_canvas'],'ambience')
         self.assertEqual(defaults['ui_icon_style'],'sailfish')
+        self.assertEqual(defaults['peertube_instance'],'https://peertube.org')
         self.assertTrue(defaults['web_block_third_party'])
         self.assertTrue(defaults['web_tracking_protection'])
         values={'ui_icon_style':'original','ui_canvas':'ambience','ui_density':'comfortable','ui_text':'large','ui_icons':'small','web_block_third_party':False,'web_tracking_protection':False,'web_do_not_track':False,'default_search_source':'peertube','double_tap_seek':False,'queue_autoplay':False}
@@ -40,6 +41,11 @@ class InterfacePreferences(unittest.TestCase):
         self.assertEqual(youfish.get_settings()['ui_canvas'],'editorial')
         self.assertTrue(youfish.set_interface_preference('ui_text','large')['ok'])
         self.assertEqual(youfish.get_settings()['ui_canvas'],'editorial')
+
+    def test_explicit_peertube_choices_override_the_default_server(self):
+        for server in ('https://video.example.org', ''):
+            youfish.set_setting('peertube_instance', server)
+            self.assertEqual(youfish.get_settings()['peertube_instance'], server)
 
     def test_invalid_settings_do_not_change_disk(self):
         for key,value in [('ui_canvas','red'),('ui_icon_style','custom'),('ui_icon_style',None),('ui_density',None),('web_do_not_track',1),('unrelated','value')]:

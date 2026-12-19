@@ -4970,7 +4970,7 @@ _SETTINGS_DEFAULTS = {"ui_canvas": "ambience", "ui_density": "balanced", "ui_tex
                       "web_block_third_party": True, "web_tracking_protection": True, "web_do_not_track": True,
                       "default_search_source": "youtube", "double_tap_seek": True, "queue_autoplay": True,
                       "hide_shorts": True, "sponsorblock": False,
-                      "search_suggestions": False, "peertube_instance": "",
+                      "search_suggestions": False, "peertube_instance": "https://peertube.org",
                       # Per-category SponsorBlock action: "skip" (auto-skip), "manual" (show a
                       # tap-to-skip button), or absent/"off" (ignore). Historically only these three
                       # were auto-skipped; every other fetched category stays off until the user
@@ -5812,9 +5812,7 @@ def _library_playlists():
 
 
 def import_youtube_playlists():
-    """Import the signed-in account's YouTube playlists (InnerTube per selected identity, yt-dlp
-    fallback). Each becomes a kind="youtube" library entry with EMPTY items — opening or refreshing
-    it fetches the videos, like a NewPipe-imported saved playlist. Deduped by list id."""
+    """Import videos into new and previously empty account playlists, deduped by list id."""
     try:
         import ytm
         signed_in = bool(ytm.netscape_cookies())
@@ -5828,28 +5826,42 @@ def import_youtube_playlists():
     except Exception as ex:
         return {"ok": False, "error": str(ex)}
     lst = _load_playlists()
-    have_yt = set(p.get("yt_id") for p in lst if p.get("yt_id"))
-    added = 0
+    existing = {p["yt_id"]: p for p in lst if p.get("yt_id")}
+    seen = set()
+    added = repaired = failed = skipped = 0
     for pl in playlists:
         yt_id = (pl.get("yt_id") or "").strip()
-        # Skip empties, dupes, and any channel-id row (UC…) that isn't a real playlist — uploads is
-        # UU…, liked LL, watch-later WL, user playlists PL…, so only UC is excluded.
-        if not yt_id or yt_id.startswith("UC") or yt_id in have_yt:
+        if not re.fullmatch(r"[A-Za-z0-9_-]{2,150}", yt_id) or yt_id.startswith("UC") or yt_id in seen:
+            continue
+        seen.add(yt_id)
+        saved = existing.get(yt_id)
+        if saved is not None and (saved.get("items") or saved.get("account_import")):
+            skipped += 1
+            continue
+        result = youtube_playlist(yt_id, limit=None, account=True)
+        if not result.get("ok"):
+            failed += 1
             continue
         title = (pl.get("title") or "Playlist").strip()[:100] or "Playlist"
-        lst.insert(0, {"id": uuid.uuid4().hex[:12], "title": title,
-                       "kind": "youtube", "yt_id": yt_id, "items": [], "added_at": time.time()})
-        have_yt.add(yt_id)
-        added += 1
-    if added:
-        _save_playlists(lst)
-    total = len(playlists)
+        if saved is None:
+            lst.insert(0, {"id": uuid.uuid4().hex[:12], "title": title, "kind": "youtube",
+                           "yt_id": yt_id, "items": result["items"], "account_import": True,
+                           "added_at": time.time()})
+            added += 1
+        else:
+            saved.update(items=result["items"], account_import=True)
+            repaired += 1
+    if (added or repaired) and not _save_playlists(lst):
+        return {"ok": False, "error": "Could not save imported YouTube playlists."}
+    total = len(seen)
     if total:
-        summary = ("Imported %d new playlist%s (%d already saved)."
-                   % (added, "" if added == 1 else "s", total - added))
+        summary = "Imported %d new and filled %d saved YouTube playlists." % (added, repaired)
     else:
         summary = "No playlists found for this account."
-    return {"ok": True, "added": added, "skipped": total - added, "total": total,
+    if failed:
+        summary += " Could not load %d playlist(s). Retry the import." % failed
+    return {"ok": True, "added": added, "repaired": repaired, "failed": failed,
+            "skipped": skipped, "total": total,
             "count": len(lst), "summary": summary}
 
 
@@ -5860,6 +5872,7 @@ def import_youtube_account():
     pls = import_youtube_playlists()
     sa = subs.get("added", 0) if subs.get("ok") else 0
     pa = pls.get("added", 0) if pls.get("ok") else 0
+    repaired = pls.get("repaired", 0)
     if not subs.get("ok") and not pls.get("ok"):
         return {"ok": False, "subs": subs, "playlists": pls, "subs_added": 0, "playlists_added": 0,
                 "error": subs.get("error") or pls.get("error") or "import failed"}
@@ -5870,9 +5883,16 @@ def import_youtube_account():
         parts.append("%d subscription%s" % (sa, "" if sa == 1 else "s"))
     if pa:
         parts.append("%d playlist%s" % (pa, "" if pa == 1 else "s"))
-    summary = ("Imported " + " and ".join(parts) + ".") if parts else "Nothing new to import."
+    messages = ["Imported " + " and ".join(parts) + "."] if parts else []
+    if repaired:
+        messages.append("Filled %d saved YouTube playlist(s)." % repaired)
+    if not pls.get("ok"):
+        messages.append("Playlist import failed. " + (pls.get("error") or "Try again."))
+    elif pls.get("failed"):
+        messages.append("Could not load %d YouTube playlist(s). Retry the import." % pls["failed"])
+    summary = " ".join(messages) or "Nothing new to import."
     return {"ok": True, "subs": subs, "playlists": pls,
-            "subs_added": sa, "playlists_added": pa, "summary": summary}
+            "subs_added": sa, "playlists_added": pa, "playlists_repaired": repaired, "summary": summary}
 
 
 # QML-facing thin wrappers over the optional `ytm` cookie module, so the QML side only ever calls
@@ -7582,8 +7602,9 @@ def _load_playlists():
 def _save_playlists(lst):
     try:
         _atomic_write_json(_playlists_path(), lst)
+        return True
     except Exception:
-        pass
+        return False
 
 
 def _playlist_summary(p):
@@ -7689,20 +7710,31 @@ def remove_from_playlist(pl_id, video_id):
 
 
 @_timed_fn("q.playlist")
-def youtube_playlist(ref, limit=200):
-    """Fetch a YouTube playlist's videos (flat). ref = a list id or any playlist URL."""
+def youtube_playlist(ref, limit=200, account=False):
+    """Fetch flat videos. Account library requests take only a YouTube list id."""
     path = _ytdlp_path()
     if not path:
         return {"ok": False, "error": "yt-dlp not found"}
+    if account and not re.fullmatch(r"[A-Za-z0-9_-]{2,150}", ref or ""):
+        return {"ok": False, "error": "Invalid YouTube playlist ID."}
     url = ref if "://" in (ref or "") else ("https://www.youtube.com/playlist?list=" + (ref or ""))
+    if account:
+        url = _with_authuser(url)
     try:
-        with _cookies_args() as cargs:
+        limit_args = [] if limit is None else ["--playlist-end", str(int(limit))]
+        cookie_args = _cookies_args(account=True) if account else _cookies_args()
+        with cookie_args as cargs:
+            if account and not cargs:
+                return {"ok": False, "error": "Sign in to load this YouTube playlist."}
             proc = _ytdlp_run(
                 path, [*_COMMON_ARGS, *cargs, *_yt_extractor_args(), "--flat-playlist",
-                       "--playlist-end", str(int(limit)), "--dump-single-json", "--", url], 120)
+                       *limit_args, "--dump-single-json", "--", url], 120)
         if proc.returncode != 0:
             return {"ok": False, "error": _ytdlp_err(proc.stderr, "playlist fetch failed")}
         data = json.loads(proc.stdout)
+        entries = data.get("entries")
+        if not isinstance(entries, list):
+            return {"ok": False, "error": "YouTube did not return playlist videos."}
         items = [{
             "id": e.get("id", ""),
             "title": e.get("title") or "(untitled)",
@@ -7711,7 +7743,8 @@ def youtube_playlist(ref, limit=200):
             "duration": e.get("duration") or 0,
             "thumbnail": _video_thumb(e.get("id", "")) or _pick_thumb(e),
             "live": 1 if (e.get("live_status") == "is_live" or e.get("is_live")) else 0,
-        } for e in data.get("entries", []) if e.get("id")]
+        } for e in entries if isinstance(e, dict) and isinstance(e.get("id"), str)
+            and re.fullmatch(r"[A-Za-z0-9_-]{11}", e["id"])]
         return {"ok": True,
                 "title": data.get("title") or "Playlist",
                 "uploader": data.get("uploader") or data.get("channel") or "",
@@ -7744,11 +7777,13 @@ def refresh_playlist(pl_id):
     lst = _load_playlists()
     for p in lst:
         if p.get("id") == pl_id and p.get("kind") == "youtube":
-            res = youtube_playlist(p.get("yt_id") or "")
+            yt_id = p.get("yt_id") or ""
+            res = youtube_playlist(yt_id, limit=None, account=True) if p.get("account_import") else youtube_playlist(yt_id)
             if res.get("ok"):
                 p["title"] = res["title"]
                 p["items"] = res["items"]
-                _save_playlists(lst)
+                if not _save_playlists(lst):
+                    return {"ok": False, "error": "Could not save the refreshed playlist."}
                 return get_playlist(pl_id)
             return res
     return get_playlist(pl_id)

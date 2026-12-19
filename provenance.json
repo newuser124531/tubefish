@@ -169,7 +169,7 @@
     },
     {
       "path": "docs/INSTALLATION.md",
-      "sha256": "1c413716aab61c8280d86f931ca8e831bc2d23c542d091fca6af39059b929e73",
+      "sha256": "4ddce2b4d518f83992cd7e1a9a9970d10d147c7145456d77ecda2823c783a4fa",
       "status": "added",
       "license": "GPL-3.0-only",
       "origin": "TubeFish repository addition; no separate third-party source declared"
@@ -583,7 +583,7 @@
     },
     {
       "path": "python/youfish.py",
-      "sha256": "b14a521d7880103431f19648fe00775192ceb4a76f69edbe880dc8fa48871148",
+      "sha256": "5f07380c003f10064a38108436ab63d6b056b13b8098330f2bc774d917b99da2",
       "status": "modified",
       "license": "GPL-3.0-only",
       "origin": "FinTube 1.5.3",
@@ -603,7 +603,7 @@
     },
     {
       "path": "python/ytm.py",
-      "sha256": "3287788ab6f4f1c14c0aaa119a2196c87911f3f8cad82c7b31fddffbdde93811",
+      "sha256": "42fe87c6d9959306b83b927d1d9c738b38d2a7984ef2ff8199d6f1d29e68f9f9",
       "status": "modified",
       "license": "GPL-3.0-only",
       "origin": "FinTube 1.5.3",
@@ -616,7 +616,7 @@
     },
     {
       "path": "qml/Backend.qml",
-      "sha256": "7189655a63871006b2b1fb61ef420a046b2baf190813dc59a801e5b213d9792f",
+      "sha256": "0a0721549775438e71fb6d70b7232c5bcf527fe2b02a377f89119988a1338b50",
       "status": "modified",
       "license": "GPL-3.0-only",
       "origin": "FinTube 1.5.3",
@@ -683,7 +683,7 @@
     },
     {
       "path": "qml/harbour-tubefish.qml",
-      "sha256": "f0875ee7136e753b593136637c28673712978a0302d76d7eb47b1bdab44f546d",
+      "sha256": "da2bb97a10acf895df726142c78081ceca700deff9d0b47fb25ee0e37228796c",
       "status": "modified",
       "license": "GPL-3.0-only",
       "origin": "FinTube 1.5.3",
@@ -696,7 +696,7 @@
     },
     {
       "path": "qml/logic.js",
-      "sha256": "57c1b209bfa50a40bbd7b1e9b87c3965a328a28d4b79c23614cad8e33d63a12a",
+      "sha256": "7a5c4200e359015af64258ec175e7e8251423b87fb92778daa7db4856109b2bf",
       "status": "modified",
       "license": "GPL-3.0-only",
       "origin": "FinTube 1.5.3",
@@ -774,7 +774,7 @@
     },
     {
       "path": "qml/pages/HistoryPage.qml",
-      "sha256": "7c3146674e384acb8636401feab394edaeb749772175fa4ac8b2851114d88cd2",
+      "sha256": "dc34b15379a7d1d51650c2d1995e3c7dfd46c2d479974b0fdde0b73b6132cb25",
       "status": "modified",
       "license": "GPL-3.0-only",
       "origin": "FinTube 1.5.3",
@@ -852,7 +852,7 @@
     },
     {
       "path": "qml/pages/PlaylistPage.qml",
-      "sha256": "0e7bb3fe05fe04c76c28a4d1c2ffd75a229a65cdc0c386e89445c39324487817",
+      "sha256": "c1fa2741e419683956bcd3116adcc858ed19f245e66a4b82aed9fe6cf426b3d1",
       "status": "modified",
       "license": "GPL-3.0-only",
       "origin": "FinTube 1.5.3",
@@ -1214,7 +1214,7 @@
     },
     {
       "path": "qml/pages/TubeSettingsDetailPage.qml",
-      "sha256": "ea2359aeae157fd0257c29dbf5256b8567c9a4bedafabca83668dcac49076fa5",
+      "sha256": "a8d9e1307d6a105cb3b4ec39edba2d5f0daaac8f38401c1c3af5dbed77ca17cd",
       "status": "added",
       "license": "GPL-3.0-only",
       "origin": "TubeFish repository addition; no separate third-party source declared"
@@ -1228,7 +1228,7 @@
     },
     {
       "path": "qml/pages/TubeSourcesPage.qml",
-      "sha256": "104405360b2a600920a346f656cccb5c18d6cbcebdc28804a5fcf4c617fb8b6c",
+      "sha256": "56f9f3aee21c79836aa007ca471d5122aa36fc3dff169cc8c8717a5854b328a8",
       "status": "added",
       "license": "GPL-3.0-only",
       "origin": "TubeFish repository addition; no separate third-party source declared"
@@ -2116,7 +2116,7 @@
     },
     {
       "path": "rpm/harbour-tubefish.spec",
-      "sha256": "6bc804926f6e9613a8dcec7d0576bb8b71d3345fb1a02e02443ab079248018cf",
+      "sha256": "ce649aeb52c8ebdd10e51ce7b290e2346da1c23f53983ff63e1bf74cdffe0329",
       "status": "modified",
       "license": "GPL-3.0-only",
       "origin": "FinTube 1.5.3",
@@ -2661,14 +2661,14 @@
     },
     {
       "path": "tests/test_discovery_and_playlists.py",
-      "sha256": "970121be2f72e1e77c1433e07c4f36c7eb9dc84b35cd1df2a560293f4842ba8a",
+      "sha256": "0d2478d4a27cfbe47c54d948e5269aeaf05ca8d9ad2fdc5a0116bfe17f5d37cd",
       "status": "added",
       "license": "GPL-3.0-only",
       "origin": "TubeFish repository addition; no separate third-party source declared"
     },
     {
       "path": "tests/test_engine.py",
-      "sha256": "ba1f088bac4b93c885e2028e00040deeec9e4f349e94bc29b7366beb07326f4d",
+      "sha256": "ef3c1bb7f9a929d64d8c51ec4cce2f124935c6a2432814fb290b39a0b42d2042",
       "status": "modified",
       "license": "GPL-3.0-only",
       "origin": "FinTube 1.5.3",
@@ -2681,7 +2681,7 @@
     },
     {
       "path": "tests/test_interface_preferences.py",
-      "sha256": "e702ca9dbbc3e1b582c220e80e36cc3f6cf48876132c3c8b8c0fa29a4b926bc4",
+      "sha256": "6b8d0024bf84b8e6ce03dcc66f2e835bc20725add0f7b0c5816844e7a8fac657",
       "status": "added",
       "license": "GPL-3.0-only",
       "origin": "TubeFish repository addition; no separate third-party source declared"

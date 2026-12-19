@@ -115,7 +115,7 @@ TubePage {
             readonly property var metrics: Logic.mediaRowMetrics(width,Theme.horizontalPageMargin,Theme.paddingMedium,app.iconActionSize,selectionInset,app.textScale,app.densityScale)
             property real thumbW: metrics.thumbnail
             property real thumbH: Math.round(thumbW * 9 / 16)
-            contentHeight: thumbH + 2 * Theme.paddingSmall
+            contentHeight: Math.max(thumbH, rowMetadata.implicitHeight, overflow.height) + 2 * Theme.paddingSmall
             property var record:Logic.videoRecord(model.id,model.title,model.channel,model.dur,model.thumbnail,"","", "")
             Rectangle { anchors.fill:parent; radius:Theme.paddingMedium; color:Theme.rgba(Theme.highlightColor, bulkSelection.contains(item.record) ? 0.17 : 0); visible:bulkSelection.active }
             TubeIconAction { id: overflow; visible:!bulkSelection.active; width:visible ? app.iconActionSize : 0; anchors { right:parent.right; rightMargin:Theme.horizontalPageMargin; verticalCenter:parent.verticalCenter } glyph:bulkSelection.active ? "selection" : "more"; label:bulkSelection.active ? qsTr("Toggle selection") : qsTr("Video actions"); showLabel:false; onClicked:{if(bulkSelection.active)bulkSelection.toggle(item.record);else app.videoActions(item.record)} }
@@ -159,29 +159,14 @@ TubePage {
                 }
                 WatchOverlay { anchors.fill: parent; videoId: model.id || "" }
             }
-            Column {
-                anchors {
-                    left: vThumb.right; leftMargin: Theme.paddingMedium
-                    right: overflow.left; rightMargin: Theme.paddingSmall
-                    verticalCenter: parent.verticalCenter
-                }
-                Label {
-                    width: parent.width
-                    text: model.title
-                    wrapMode: Text.Wrap
-                    maximumLineCount: 2
-                    elide: Text.ElideRight
-                    color: item.highlighted ? Theme.highlightColor : Theme.primaryColor
-                    font.pixelSize: Theme.fontSizeSmall * app.textScale
-                }
-                Label {
-                    width: parent.width
-                    visible: text.length > 0
-                    text: model.channel || ""
-                    truncationMode: TruncationMode.Fade
-                    color: Theme.secondaryColor
-                    font.pixelSize: Theme.fontSizeExtraSmall * app.textScale
-                }
+            TubeVideoMetadata {
+                id: rowMetadata
+                x: vThumb.x + vThumb.width + Theme.paddingMedium
+                width: Math.max(1, parent.width - x - Theme.horizontalPageMargin - overflow.width - Theme.paddingSmall)
+                anchors.verticalCenter: parent.verticalCenter
+                headline: model.title || ""
+                byline: model.channel || ""
+                emphasized: item.highlighted
             }
         }
 

@@ -313,14 +313,12 @@ ApplicationWindow {
         else if (key === "youtube-import") importYoutubeAccount()
     }
 
-    // --- Live YouTube account import: subscriptions + playlists (Home → More → "Import from YouTube") ---
-    // Needs an imported browser login (Settings → Accounts). Two network calls;
-    // a toast reports the combined result. Guarded so a signed-out tap explains itself.
     // An engine result as {ok, text} for a toast (Logic.resultMessage). Called through the captured
     // window from pyotherside callbacks, where this file's ids and imports may not resolve.
     function resultMessage(res) { return Logic.resultMessage(res) }
 
     function importYoutubeAccount() {
+        if (app.backend.accountBusy) return
         if (!app.backend.youtubeLoggedIn) {
             app.showToast(qsTr("Sign in first: Settings → Accounts"))
             return

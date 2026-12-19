@@ -27,7 +27,7 @@ The release page provides the package version, checksums and corresponding sourc
 
 ## First use
 
-Search YouTube or select another source. Public viewing does not require an account. For PeerTube discovery, leave the instance setting empty to use the global SepiaSearch index, or enter a specific public HTTPS instance. Accounts, appearance, playback and download preferences are under Settings.
+Search YouTube or select another source. Public viewing does not require an account. PeerTube discovery defaults to [peertube.org](https://peertube.org). Select a public HTTPS instance in Settings → Sources, or clear the server and save to use the global SepiaSearch index. Accounts, appearance, playback and download preferences are under Settings.
 
 ## Android links and native browser defaults
 

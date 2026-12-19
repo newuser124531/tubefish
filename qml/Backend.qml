@@ -92,7 +92,7 @@ Item {
     property string ytSelectedName: ""    // display name of the active identity ("" = default)
     property bool privateSession: false
     property bool searchSuggestions: false
-    property string peerTubeInstance: ""
+    property string peerTubeInstance: "https://peertube.org"
     property var sourceFollows: []
     property var collectionViews: ({})
     property var privateCollectionViews: ({})
@@ -345,7 +345,7 @@ Item {
             backend.portraitFullscreen = !!s.portrait_fullscreen
             backend.sponsorBlock = !!s.sponsorblock
             backend.searchSuggestions = !!s.search_suggestions
-            backend.peerTubeInstance = s.peertube_instance || ""
+            backend.peerTubeInstance = typeof s.peertube_instance === "string" ? s.peertube_instance : "https://peertube.org"
             backend.sourceFollows = Array.isArray(s.source_follows) ? s.source_follows : []
             backend.collectionViews = s.collection_views && typeof s.collection_views === "object" ? s.collection_views : ({})
             backend.rememberedSession = !!s.remembered_session
@@ -693,13 +693,14 @@ Item {
             if (callback) callback(res || {})
         })
     }
-    // Import BOTH subscriptions and playlists from the signed-in account (needs an imported login).
-    // Refreshes whichever stores gained entries; res = {ok, subs_added, playlists_added, summary,
-    // error?} → caller callback.
+    // Import the connected account's subscriptions and playlists into the local library.
     function importYoutubeAccount(callback) {
+        if (backend.accountBusy) return
+        backend.accountBusy = true
         py.call("youfish.import_youtube_account", [], function(res) {
+            backend.accountBusy = false
             if (res && res.subs_added > 0) backend.loadSubscriptions()
-            if (res && res.playlists_added > 0) backend.loadPlaylists()
+            if (res && (res.playlists_added > 0 || res.playlists_repaired > 0)) backend.loadPlaylists()
             if (callback) callback(res || {})
         })
     }

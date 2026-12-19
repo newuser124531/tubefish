@@ -1315,7 +1315,10 @@ class ImportYoutubePlaylists(unittest.TestCase):
         self._store = []
         youfish._ytdlp_path = lambda: "/fake/yt-dlp"
         youfish._load_playlists = lambda: list(self._store)
-        youfish._save_playlists = lambda lst: self._store.__setitem__(slice(None), lst)
+        def save(lst):
+            self._store[:] = lst
+            return True
+        youfish._save_playlists = save
         _fake_ytm("# ck\n")
 
     def tearDown(self):
@@ -1328,13 +1331,26 @@ class ImportYoutubePlaylists(unittest.TestCase):
         else:
             sys.modules.pop("ytm", None)
 
-    def _mock_feed(self, entries):
-        youfish.subprocess.run = lambda cmd, **kw: types.SimpleNamespace(
-            returncode=0, stdout=json.dumps({"entries": entries}), stderr="")
+    def _mock_feed(self, entries, unavailable=()):
+        self.playlist_requests = []
 
-    def test_maps_dedupes_and_stores_empty_youtube_entries(self):
+        def run(cmd, **kw):
+            url = cmd[-1]
+            if "/feed/playlists" in url:
+                return types.SimpleNamespace(returncode=0, stdout=json.dumps({"entries": entries}), stderr="")
+            self.playlist_requests.append(cmd)
+            list_id = urllib.parse.parse_qs(urllib.parse.urlsplit(url).query)["list"][0]
+            if list_id in unavailable:
+                return types.SimpleNamespace(returncode=1, stdout="", stderr="Playlist is unavailable")
+            response = {"id": list_id, "entries": [None, {"id": "abcdefghijk", "title": "Video"}]}
+            return types.SimpleNamespace(returncode=0, stdout=json.dumps(response), stderr="")
+        youfish.subprocess.run = run
+
+    def test_maps_dedupes_and_fills_previously_empty_entries(self):
         self._store[:] = [{"id": "aaa", "title": "Old", "kind": "youtube",
                            "yt_id": "PLhave", "items": []}]
+        sys.modules["ytm"].playback_cookies = lambda: ""
+        sys.modules["ytm"].selected_account = lambda: {"authuser": 2}
         self._mock_feed([
             {"id": "PLnew", "url": "https://www.youtube.com/playlist?list=PLnew", "title": "New PL"},
             {"id": "PLhave", "title": "Old"},                                  # dupe by yt_id
@@ -1343,14 +1359,36 @@ class ImportYoutubePlaylists(unittest.TestCase):
         ])
         res = youfish.import_youtube_playlists()
         self.assertTrue(res["ok"], res)
-        self.assertEqual(res["added"], 2)                       # PLnew + LL (PLhave deduped)
+        self.assertEqual((res["added"], res["repaired"], res["failed"]), (2, 1, 0))
         yt_ids = [p["yt_id"] for p in self._store]
         self.assertIn("PLnew", yt_ids)
         self.assertIn("LL", yt_ids)
         newpl = [p for p in self._store if p["yt_id"] == "PLnew"][0]
         self.assertEqual(newpl["kind"], "youtube")
-        self.assertEqual(newpl["items"], [])                    # lazy — fetched on open
+        self.assertEqual([item["id"] for item in newpl["items"]], ["abcdefghijk"])
         self.assertEqual(newpl["title"], "New PL")
+        repaired = next(p for p in self._store if p["id"] == "aaa")
+        self.assertTrue(repaired["account_import"])
+        self.assertEqual(repaired["items"], newpl["items"])
+        self.assertEqual(len(self.playlist_requests), 3)
+        for argv in self.playlist_requests:
+            self.assertIn("--cookies", argv)
+            self.assertNotIn("--playlist-end", argv)
+            self.assertTrue(argv[-1].endswith("&authuser=2"))
+        self.assertTrue(youfish.refresh_playlist("aaa")["ok"])
+        self.assertIn("--cookies", self.playlist_requests[-1])
+
+    def test_partial_failure_reports_retry_without_creating_an_empty_playlist(self):
+        feed = [{"id": "PLgood", "title": "Available"}, {"id": "PLretry", "title": "Retry"}]
+        self._mock_feed(feed, unavailable={"PLretry"})
+        result = youfish.import_youtube_playlists()
+        self.assertEqual((result["added"], result["failed"]), (1, 1))
+        self.assertIn("Retry", result["summary"])
+        self.assertEqual([p["yt_id"] for p in self._store], ["PLgood"])
+        self._mock_feed(feed)
+        result = youfish.import_youtube_playlists()
+        self.assertEqual((result["added"], result["failed"], result["skipped"]), (1, 0, 1))
+        self.assertEqual(len(self.playlist_requests), 1)
 
     def test_skips_channel_id_rows(self):
         # feed/playlists should only list playlists; if a channel-id (UC…) row slips in, it must
@@ -1385,7 +1423,10 @@ class ImportYoutubeAccount(unittest.TestCase):
         youfish.list_subscriptions = lambda: list(self._subs)
         youfish._save_subscriptions = lambda s: self._subs.__setitem__(slice(None), s)
         youfish._load_playlists = lambda: list(self._pls)
-        youfish._save_playlists = lambda p: self._pls.__setitem__(slice(None), p)
+        def save(playlists):
+            self._pls[:] = playlists
+            return True
+        youfish._save_playlists = save
         _fake_ytm("# ck\n")
 
         def fake(cmd, **kw):
@@ -1396,6 +1437,8 @@ class ImportYoutubeAccount(unittest.TestCase):
             elif "feed/playlists" in u:
                 entries = [{"id": "PLa", "title": "PL A",
                             "url": "https://www.youtube.com/playlist?list=PLa"}]
+            elif "playlist?list=PLa" in u:
+                entries = [{"id": "abcdefghijk", "title": "Video"}]
             else:
                 entries = []
             return types.SimpleNamespace(returncode=0,
@@ -1428,7 +1471,8 @@ class ImportYoutubeAccount(unittest.TestCase):
         # Both halves succeed but add nothing (already imported) → clean "Nothing new" summary,
         # not "Imported 0 subscriptions and 0 playlists."
         self._subs[:] = [{"id": "UCa", "name": "Chan A", "url": "", "thumbnail": ""}]
-        self._pls[:] = [{"id": "x", "title": "PL A", "kind": "youtube", "yt_id": "PLa", "items": []}]
+        self._pls[:] = [{"id": "x", "title": "PL A", "kind": "youtube", "yt_id": "PLa",
+                         "items": [{"id": "abcdefghijk"}]}]
         res = youfish.import_youtube_account()
         self.assertTrue(res["ok"])
         self.assertEqual(res["subs_added"], 0)
@@ -3009,6 +3053,7 @@ class YtmInnerTube(unittest.TestCase):
         resp = {"contents": {"x": [
             {"gridPlaylistRenderer": {"playlistId": "PLaaa", "title": {"simpleText": "Mix"}}},
             {"playlistRenderer": {"playlistId": "UCnope", "title": {"simpleText": "not a playlist"}}},
+            {"lockupViewModel": {"contentId": "abcdefghijk", "contentType": "LOCKUP_CONTENT_TYPE_VIDEO"}},
             {"lockupViewModel": {"contentId": "PLbbb",
                 "metadata": {"lockupMetadataViewModel": {"title": {"content": "Faves"}}}}}]}}
         ytm._innertube = lambda ep, body, **k: dict(resp)
