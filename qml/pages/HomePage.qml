@@ -164,7 +164,7 @@ TubePage {
             }
             MenuItem {
                 text: qsTr("Search")
-                onClicked: pageStack.push(Qt.resolvedUrl("SearchPage.qml"))
+                onClicked: app.navigateTo("search")
             }
             MenuItem {
                 text: page.refreshing ? qsTr("Refreshing…") : qsTr("Refresh")

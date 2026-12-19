@@ -26,9 +26,19 @@ TubePage {
     readonly property bool compactResults: app.backend.uiDensity === "compact"
     property string sourceKey: "youtube"
     property string requestedKind: ""
+    property bool focusSearchOnActivation: false
     Component.onCompleted: {
         page.chooseSource(app.backend.defaultSearchSource)
         if (requestedKind.length) page.chooseKind(requestedKind)
+    }
+    Timer {
+        interval: 0
+        running: page.focusSearchOnActivation && page.status === PageStatus.Active
+        onTriggered: {
+            page.focusSearchOnActivation = false
+            searchField.forceActiveFocus()
+            Qt.inputMethod.show()
+        }
     }
     property int requestSerial: 0
     property bool loading: false
@@ -246,7 +256,6 @@ TubePage {
                         if (text.length === 0) { page.suggestions = []; suggestTimer.stop() }
                         else suggestTimer.restart()
                     }
-                    // Keyboard opens only when the user taps the field.
                 }
                 TubeButton {
                     id: submitSearch

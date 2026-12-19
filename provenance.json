@@ -683,7 +683,7 @@
     },
     {
       "path": "qml/harbour-tubefish.qml",
-      "sha256": "95919a213ab93a51c013927aa3c1f34a6ae85970965e9486ea23629495626ed4",
+      "sha256": "f0875ee7136e753b593136637c28673712978a0302d76d7eb47b1bdab44f546d",
       "status": "modified",
       "license": "GPL-3.0-only",
       "origin": "FinTube 1.5.3",
@@ -787,7 +787,7 @@
     },
     {
       "path": "qml/pages/HomePage.qml",
-      "sha256": "6d73d953e825b0c4f368a1ac35c146721c4495eeeab9019023379454b20a7f4d",
+      "sha256": "42c579536fcfaf64f046a7cc21f2466bcb918e7af7da2d2cac2b1e5bfd008b83",
       "status": "modified",
       "license": "GPL-3.0-only",
       "origin": "FinTube 1.5.3",
@@ -904,7 +904,7 @@
     },
     {
       "path": "qml/pages/SearchPage.qml",
-      "sha256": "88a72375ba751659a58c8badcafdd65c7400cea2386f248c9eefdf406f69bb4a",
+      "sha256": "5e170e6e21a722e1d32bb6d521d03f31e4747eb537957b114b6002bfde453e69",
       "status": "modified",
       "license": "GPL-3.0-only",
       "origin": "FinTube 1.5.3",
@@ -1214,7 +1214,7 @@
     },
     {
       "path": "qml/pages/TubeSettingsDetailPage.qml",
-      "sha256": "84d97ef0c172730e9407e9945a8865f6521f8b8ad6cd374d0623865171a633d3",
+      "sha256": "ea2359aeae157fd0257c29dbf5256b8567c9a4bedafabca83668dcac49076fa5",
       "status": "added",
       "license": "GPL-3.0-only",
       "origin": "TubeFish repository addition; no separate third-party source declared"
@@ -2116,7 +2116,7 @@
     },
     {
       "path": "rpm/harbour-tubefish.spec",
-      "sha256": "0c00b8045cd3498c4f4c0bee0ca1c65aefe6379aa4e67ba0295dec2458ec29d3",
+      "sha256": "6bc804926f6e9613a8dcec7d0576bb8b71d3345fb1a02e02443ab079248018cf",
       "status": "modified",
       "license": "GPL-3.0-only",
       "origin": "FinTube 1.5.3",
@@ -2750,7 +2750,7 @@
     },
     {
       "path": "tests/ui_state_test.js",
-      "sha256": "601b6c254094713c8a671a77e8dba12a6b493669c545582f7bdabae7cbc93c73",
+      "sha256": "c440a78d2407c0a570bda080507bcfd09da1b08e3db6a871394645c399d71bd0",
       "status": "added",
       "license": "GPL-3.0-only",
       "origin": "TubeFish repository addition; no separate third-party source declared"

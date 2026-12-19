@@ -33,6 +33,44 @@ function fixture() {
 function test(name, fn) {
     fn(); count++; console.log("PASS: " + name);
 }
+test("search opened from Home requests the keyboard once when active", function() {
+    var appSource = fs.readFileSync(path.join(root, "qml/harbour-tubefish.qml"), "utf8");
+    var navigate = appSource.match(/^    function navigateTo\([^\n]*\) \{[\s\S]*?^    \}/m);
+    var timer = source.match(/^    Timer \{\n        interval: 0\n        running: ([^\n]+)\n        onTriggered: \{([\s\S]*?)^        \}/m);
+    assert(navigate && timer, "Missing search navigation or activation timer");
+    var events = [], pushed, popped, existing;
+    var context = vm.createContext({
+        app: {activeSection: "home"},
+        pageStack: {
+            find: function(predicate) { return existing && predicate(existing) ? existing : null; },
+            push: function(url, properties) { pushed = properties; },
+            pop: function(page) { popped = page; }
+        },
+        page: {status: "activating"},
+        PageStatus: {Active: "active"},
+        searchField: {forceActiveFocus: function() { events.push("focus"); }},
+        Qt: {resolvedUrl: function(url) { return url; }, inputMethod: {show: function() { events.push("keyboard"); }}}
+    });
+    vm.runInContext(navigate[0] + '\nnavigateTo("search");', context);
+    context.page.focusSearchOnActivation = pushed.focusSearchOnActivation;
+    assert.strictEqual(vm.runInContext(timer[1], context), false);
+    context.page.status = "active";
+    assert.strictEqual(vm.runInContext(timer[1], context), true);
+    vm.runInContext(timer[2], context);
+    assert.deepStrictEqual(events, ["focus", "keyboard"]);
+    assert.strictEqual(vm.runInContext(timer[1], context), false);
+
+    existing = {tubeRoot: true, tubeSection: "search"};
+    vm.runInContext('navigateTo("search");', context);
+    assert.strictEqual(popped, existing);
+    assert.strictEqual(existing.focusSearchOnActivation, true);
+
+    existing = null;
+    context.app.activeSection = "subscriptions";
+    vm.runInContext('navigateTo("search", "channel");', context);
+    assert.strictEqual(pushed.requestedKind, "channel");
+    assert.strictEqual(pushed.focusSearchOnActivation, false);
+});
 test("an older reply cannot replace a newer search", function() {
     var f = fixture();
     f.page.runSearch("first"); f.page.runSearch("second");

@@ -377,12 +377,15 @@ ApplicationWindow {
             }
             return
         }
+        var focusSearch = target === "search" && app.activeSection === "home"
         var existing = pageStack.find(function(p) { return p && p.tubeRoot === true && p.tubeSection === target })
         if (existing) {
             if (target === "search" && searchKind) existing.chooseKind(searchKind)
+            if (focusSearch) existing.focusSearchOnActivation = true
             if (pageStack.currentPage !== existing) pageStack.pop(existing)
         } else {
-            pageStack.push(Qt.resolvedUrl(target === "search" ? "pages/SearchPage.qml" : target === "subscriptions" ? "pages/SubscriptionsPage.qml" : "pages/TubeLibraryPage.qml"), target === "search" ? {requestedKind:searchKind || ""} : {})
+            pageStack.push(Qt.resolvedUrl(target === "search" ? "pages/SearchPage.qml" : target === "subscriptions" ? "pages/SubscriptionsPage.qml" : "pages/TubeLibraryPage.qml"),
+                           target === "search" ? {requestedKind: searchKind || "", focusSearchOnActivation: focusSearch} : {})
         }
     }
     TubeNavigation {
