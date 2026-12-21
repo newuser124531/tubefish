@@ -5063,13 +5063,19 @@ def get_settings():
     return s
 
 
+_settings_lock = threading.Lock()
+
+
+def _update_settings(updates):
+    with _settings_lock:
+        settings = _load_settings()
+        settings.update(updates)
+        _atomic_write_json(_settings_path(), settings)
+
+
 def set_setting(key, value):
-    s = _load_settings()
-    s[key] = value
     try:
-        path = _settings_path()
-        _atomic_write_json(path, s)
-        os.chmod(path, 0o600)     # owner-only (privacy)
+        _update_settings({key: value})
     except Exception:
         pass
     if key in _RESOLVE_OUTPUT_KEYS:      # D10: an output-affecting change drops cached resolves
@@ -5090,9 +5096,7 @@ def set_interface_preference(key, value):
             (key in switches and type(value) is bool)):
         return {"ok": False}
     try:
-        data = _load_settings()
-        data[key] = value
-        _atomic_write_json(_settings_path(), data)
+        _update_settings({key: value})
         return {"ok": True, "settings": get_settings()}
     except OSError:
         return {"ok": False}
@@ -7898,9 +7902,18 @@ def youtube_connect_web_profile(profile):
 
 def youtube_allow_account_media(enabled):
     import ytm
+    status = ytm.login_status()
+    if not status['logged_in']:
+        return {'ok': False, 'account_media': False}
+    settings = _load_settings()
+    if settings.get('remembered_session') and not settings.get('youtube_saved_session_blocked'):
+        try:
+            _update_settings({'youtube_account_media': bool(enabled)})
+        except OSError:
+            return {'ok': False, 'account_media': status['account_media']}
     result = ytm.allow_account_media(enabled)
     invalidate_resolve_cache()
-    return {'account_media': result}
+    return {'ok': True, 'account_media': result}
 
 
 def youtube_import_session_file(path):
@@ -7925,17 +7938,27 @@ def youtube_restore_vault(session):
 
 
 def youtube_restore_verified_vault(session):
-    """An explicit unlock must also confirm the account with YouTube."""
+    """Confirm the account before enabling any remembered media permission."""
     import ytm
     res = ytm.connect_web_session(session)
     if res.get('ok'):
+        res['account_media'] = ytm.allow_account_media(_remembered_youtube_account_media())
         invalidate_resolve_cache()
     return res
+
+
+def _remembered_youtube_account_media():
+    settings = _load_settings()
+    return (settings.get('remembered_session') is True
+            and not settings.get('youtube_saved_session_blocked')
+            and settings.get('youtube_account_media') is True)
 
 
 def youtube_suspend_session(enabled):
     import ytm
     res = ytm.suspend_session(enabled)
+    if not enabled and res.get('logged_in'):
+        res['account_media'] = ytm.allow_account_media(_remembered_youtube_account_media())
     invalidate_resolve_cache()
     return res
 
@@ -8004,10 +8027,10 @@ def bulk_library(action, rows, target=""):
         try:
             _atomic_write_json(_subs_path(), [r for r in list_subscriptions() if r.get("id") not in yt])
             _feed_durations_cache["ts"] = 0.0
-            settings = _load_settings()
-            settings["source_follows"] = [r for r in settings.get("source_follows", []) if (r.get("source"), r.get("creator"), str(r.get("instance") or "").rstrip('/')) not in others]
-            _atomic_write_json(_settings_path(), settings)
-            os.chmod(_settings_path(), 0o600)
+            with _settings_lock:
+                settings = _load_settings()
+                settings["source_follows"] = [r for r in settings.get("source_follows", []) if (r.get("source"), r.get("creator"), str(r.get("instance") or "").rstrip('/')) not in others]
+                _atomic_write_json(_settings_path(), settings)
             return {"ok": True, "done": len(rows), "failed": 0}
         except (OSError, TypeError, AttributeError):
             return {"ok": False, "done": 0, "failed": len(rows)}
@@ -8044,13 +8067,19 @@ def bulk_library(action, rows, target=""):
     return {"ok": done == len(rows), "done": done, "failed": len(rows)-done}
 
 
-def set_youtube_vault_flags(remembered, blocked):
+def set_youtube_vault_flags(remembered, blocked, slot=None, account_media=None):
     """Persist only non-secret account-state flags in one atomic settings update."""
-    settings = _load_settings()
-    settings["remembered_session"] = bool(remembered)
-    settings["youtube_saved_session_blocked"] = bool(blocked)
+    updates = {"remembered_session": bool(remembered), "youtube_saved_session_blocked": bool(blocked)}
+    if slot is not None:
+        if isinstance(slot, bool) or slot not in (0, 1, 2):
+            return {"ok": False}
+        updates["youtube_saved_session_slot"] = int(slot)
+    if not remembered or blocked:
+        updates["youtube_account_media"] = False
+    elif account_media is not None:
+        updates["youtube_account_media"] = bool(account_media)
     try:
-        _atomic_write_json(_settings_path(), settings)
+        _update_settings(updates)
         return {"ok": True}
     except OSError:
         return {"ok": False}

@@ -1,7 +1,7 @@
 # Modified for TubeFish on 2026-12-13; derived from FinTube 1.5.3: rpm/harbour-fintube.spec.
 Name:       harbour-tubefish
 Summary:    An account-free video client for Sailfish OS
-Version:    0.5.15
+Version:    0.5.16
 Release:    1
 License:    GPLv3 and LGPLv2+ and CC-BY-3.0
 URL:        https://github.com/newuser124531/tubefish
@@ -81,6 +81,10 @@ install -Dm644 licenses/CC-BY-3.0.txt %{buildroot}%{_datadir}/%{name}/licenses/C
 %{_datadir}/icons/hicolor/172x172/apps/%{name}.png
 
 %changelog
+* Sun Dec 20 2026 newuser124531 <362872423+newuser124531@users.noreply.github.com> - 0.5.16-1
+- Safely replace a saved YouTube session in Sailfish Secrets.
+- Remember the opt-in to use a saved YouTube account for search and playback.
+
 * Sat Dec 19 2026 newuser124531 <362872423+newuser124531@users.noreply.github.com> - 0.5.15-1
 - Import YouTube playlist videos with the connected account and fill older empty imports on retry.
 - Keep wrapped History titles above the creator name.

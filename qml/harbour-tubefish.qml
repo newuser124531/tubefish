@@ -435,7 +435,7 @@ ApplicationWindow {
     property bool signOutFlagSaved: true
     property string youtubeLoginMessage: ""
     function startYoutubeWebLogin(remember) {
-        if (!backend.pyReady || backend.privateSession || backend.accountBusy || vaultBusy || webLogin.busy || backend.youtubeSessionPresent || backend.rememberedSession) return
+        if (!backend.pyReady || !backend.settingsLoaded || backend.privateSession || backend.accountBusy || vaultBusy || webLogin.busy || backend.youtubeSessionPresent || backend.rememberedSession) return
         rememberNewYoutubeSession = !!remember
         youtubeLoginMessage = qsTr("Opening sign-in…")
         backend.accountBusy = true
@@ -467,14 +467,15 @@ ApplicationWindow {
         }
     }
     property bool vaultPreparing: false
+    property bool vaultNeedsCleanup: false
     readonly property bool vaultBusy: vault.busy || vaultPreparing
     function rememberAccount() {
-        if (vaultBusy || backend.accountBusy || backend.privateSession || !backend.youtubeLoggedIn) return
+        if (vaultBusy || backend.accountBusy || backend.privateSession || !backend.settingsLoaded || !backend.youtubeLoggedIn) return
         vaultPreparing = true
         backend.sessionForVault(function(session) {
             app.vaultPreparing = false
             if (backend.privateSession || !backend.youtubeLoggedIn || !session.length) { app.showToast(qsTr("No active session")); return }
-            vault.store(session)
+            vault.store(session, backend.savedSessionSlot)
         })
     }
     function unlockAccount() {
@@ -482,7 +483,7 @@ ApplicationWindow {
             quietVaultRestore = false
             backend.accountBusy = true
             vaultMessage = qsTr("Unlocking…")
-            vault.restore()
+            vault.restore(backend.savedSessionSlot)
         }
     }
     function tryStartupRestore() {
@@ -493,7 +494,7 @@ ApplicationWindow {
         quietVaultRestore = true
         backend.accountBusy = true
         vaultMessage = qsTr("Restoring session…")
-        vault.restoreQuietly()
+        vault.restoreQuietly(backend.savedSessionSlot)
     }
     // Once per launch, after preferences load. Never summon an authentication prompt automatically.
     Timer { interval: 500; running: !app.startupRestoreTried && backend.settingsLoaded && Qt.application.active; repeat: true; onTriggered: app.tryStartupRestore() }
@@ -505,7 +506,7 @@ ApplicationWindow {
             backend.youtubeLogout(function() {
                 app.vaultMessage = ""
                 app.showToast(qsTr("Signed out"))
-                if (backend.rememberedSession) vault.forget()
+                if (backend.rememberedSession || app.vaultNeedsCleanup) vault.forget()
             })
         }
         signOutFlagSaved = true
@@ -536,15 +537,23 @@ ApplicationWindow {
                 return
             }
             if (!ok) {
-                app.vaultMessage = operation === "forget" ? (app.signOutFlagSaved ? qsTr("Saved session not removed. Retry.") : qsTr("Sign-out not saved. Remove session before restarting.")) : qsTr("Session not saved (%1). Retry.").arg(vault.lastError)
+                if (operation === "forget") {
+                    app.vaultMessage = app.signOutFlagSaved ? qsTr("Saved session not removed. Retry.") : qsTr("Sign-out not saved. Remove session before restarting.")
+                } else if (vault.lastError === 22) {
+                    app.vaultMessage = qsTr("Secure storage is locked. Unlock your phone and retry.")
+                } else {
+                    app.vaultMessage = qsTr("Session not saved (%1). Retry.").arg(vault.lastError)
+                }
                 app.showToast(app.vaultMessage)
                 return
             }
             app.vaultMessage = ""
             if (operation === "store" || operation === "forget") {
                 var stored=operation === "store"
+                app.vaultNeedsCleanup = stored
                 app.vaultPreparing=true
-                backend.rememberVault(stored,function(ok){
+                backend.rememberVault(stored, slot, function(ok){
+                    if (ok) app.vaultNeedsCleanup = false
                     app.vaultPreparing=false
                     app.vaultMessage=ok ? "" : qsTr("Could not save account preferences. Retry.")
                     app.showToast(ok ? (stored ? qsTr("Session saved securely") : qsTr("Saved session removed")) : app.vaultMessage)

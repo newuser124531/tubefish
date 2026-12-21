@@ -87,11 +87,19 @@ class BulkOperations(unittest.TestCase):
     def test_vault_flags_are_atomic_and_nonsecret(self):
         self.write('settings.json', {'other': 3})
         self.assertTrue(youfish.set_youtube_vault_flags(True,False)['ok'])
-        self.assertTrue(youfish.set_youtube_vault_flags(True,True)['ok'])
+        self.assertNotIn('youtube_saved_session_slot', youfish.get_settings())
+        self.assertTrue(youfish.set_youtube_vault_flags(True, False, 1, True)['ok'])
+        with patch.object(youfish, '_atomic_write_json', side_effect=OSError('disk full')):
+            self.assertFalse(youfish.set_youtube_vault_flags(True, False, 2, True)['ok'])
+        settings = youfish.get_settings()
+        self.assertEqual(settings['youtube_saved_session_slot'], 1)
+        self.assertTrue(settings['youtube_account_media'])
+        self.assertTrue(youfish.set_youtube_vault_flags(True, True)['ok'])
         actual=json.loads((self.path/'settings.json').read_text())
-        self.assertEqual(actual,{'other':3,'remembered_session':True,'youtube_saved_session_blocked':True})
+        self.assertEqual(actual, {'other': 3, 'remembered_session': True, 'youtube_saved_session_blocked': True,
+                                  'youtube_saved_session_slot': 1, 'youtube_account_media': False})
         with patch.object(youfish,'_atomic_write_json',side_effect=OSError('disk full')):
-            self.assertFalse(youfish.set_youtube_vault_flags(False,False)['ok'])
+            self.assertFalse(youfish.set_youtube_vault_flags(False, False, 0)['ok'])
         self.assertEqual(json.loads((self.path/'settings.json').read_text()),actual)
 
     def test_watch_updates(self):
@@ -119,8 +127,8 @@ class UIContracts(unittest.TestCase):
         fn=app[app.index('function tryStartupRestore()'):app.index('function forgetAccount()')]
         self.assertIn('backend.settingsLoaded',fn)
         self.assertIn('backend.savedSessionBlocked',fn)
-        self.assertIn('vault.restoreQuietly()',fn)
-        self.assertNotIn('vault.restore()',fn)
+        self.assertIn('vault.restoreQuietly(backend.savedSessionSlot)',fn)
+        self.assertNotIn('vault.restore(',fn)
         self.assertIn('backend.blockSavedSession(true,',app)
         cpp=(ROOT/'src/sessionvault.cpp').read_text()
         self.assertIn('SecretManager::PreventInteraction',cpp)

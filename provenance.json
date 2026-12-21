@@ -183,7 +183,7 @@
     },
     {
       "path": "docs/PRIVACY.md",
-      "sha256": "efa5337d16901f2d287fd9e7a1d614a02b0369536917c0b5038d64ee48d5931c",
+      "sha256": "e96b67a8e55cae5afb1a687ee26e415ca96c7f2f5b465de059aded5e4e61103c",
       "status": "added",
       "license": "GPL-3.0-only",
       "origin": "TubeFish repository addition; no separate third-party source declared"
@@ -583,7 +583,7 @@
     },
     {
       "path": "python/youfish.py",
-      "sha256": "5f07380c003f10064a38108436ab63d6b056b13b8098330f2bc774d917b99da2",
+      "sha256": "057f68c701af5843d5675a1ec2555aa161b4bbf9e00fce05d0522c0213a462ee",
       "status": "modified",
       "license": "GPL-3.0-only",
       "origin": "FinTube 1.5.3",
@@ -616,7 +616,7 @@
     },
     {
       "path": "qml/Backend.qml",
-      "sha256": "0a0721549775438e71fb6d70b7232c5bcf527fe2b02a377f89119988a1338b50",
+      "sha256": "f913ea5a78ccb05a79ab5efb95b27d55934fa6ff2a916ceb8a82a24762fd61f7",
       "status": "modified",
       "license": "GPL-3.0-only",
       "origin": "FinTube 1.5.3",
@@ -683,7 +683,7 @@
     },
     {
       "path": "qml/harbour-tubefish.qml",
-      "sha256": "da2bb97a10acf895df726142c78081ceca700deff9d0b47fb25ee0e37228796c",
+      "sha256": "9a844be6eaa5efb96fac09cb207295b2c6f3c299bebb9165d84c23f575173493",
       "status": "modified",
       "license": "GPL-3.0-only",
       "origin": "FinTube 1.5.3",
@@ -969,7 +969,7 @@
     },
     {
       "path": "qml/pages/TubeAccountsPage.qml",
-      "sha256": "7965eeb2520fa0b6162c4536bf18af59693d1f1d41f2c3608c1c341a6e48a0af",
+      "sha256": "32f31d2e5707105e9aab0ad81aed697590aaeb397b7105d6bb71373e8d6d3e1e",
       "status": "added",
       "license": "GPL-3.0-only",
       "origin": "TubeFish repository addition; no separate third-party source declared"
@@ -1214,7 +1214,7 @@
     },
     {
       "path": "qml/pages/TubeSettingsDetailPage.qml",
-      "sha256": "a8d9e1307d6a105cb3b4ec39edba2d5f0daaac8f38401c1c3af5dbed77ca17cd",
+      "sha256": "f624d3f8aa9a99c87af1765b1beb472316fb265a7e533f47b2866f34cb37f4cf",
       "status": "added",
       "license": "GPL-3.0-only",
       "origin": "TubeFish repository addition; no separate third-party source declared"
@@ -2116,7 +2116,7 @@
     },
     {
       "path": "rpm/harbour-tubefish.spec",
-      "sha256": "ce649aeb52c8ebdd10e51ce7b290e2346da1c23f53983ff63e1bf74cdffe0329",
+      "sha256": "d645a16c7d9020389d383b2e3dbe1ce034b1130bd7f334317d2b07d8650125f9",
       "status": "modified",
       "license": "GPL-3.0-only",
       "origin": "FinTube 1.5.3",
@@ -2199,14 +2199,14 @@
     },
     {
       "path": "src/sessionvault.cpp",
-      "sha256": "e7bfcbf2b70367ff00dfaf186f8df5d0574e0debbea716d5cec39ab9ff4bd8fb",
+      "sha256": "979ad3c847c3463f77766c9158a4a02385a03374c5c0714da6a4d5c42a5b94ff",
       "status": "added",
       "license": "GPL-3.0-only",
       "origin": "TubeFish repository addition; no separate third-party source declared"
     },
     {
       "path": "src/sessionvault.h",
-      "sha256": "33cea76dbbfb12d2291af2fa9fed2b296f30adebed736e4d39cdf83e0a5e4146",
+      "sha256": "a8cd1c410327a97927d9ef1d8a7a871e2a2ba1a6c81e965850f8ad509615f40c",
       "status": "added",
       "license": "GPL-3.0-only",
       "origin": "TubeFish repository addition; no separate third-party source declared"
@@ -2647,7 +2647,7 @@
     },
     {
       "path": "tests/test_bulk_operations.py",
-      "sha256": "69b76a8753a93f0cc841b1d8261bbfd4ce246fb18eb8394be62a434d413979fa",
+      "sha256": "f77c9a46f147e71bede6ef193967aaf1099d4e076cb478a1172c2499d9a168d9",
       "status": "added",
       "license": "GPL-3.0-only",
       "origin": "TubeFish repository addition; no separate third-party source declared"
@@ -2743,7 +2743,7 @@
     },
     {
       "path": "tests/test_youtube_web_login.py",
-      "sha256": "e4a0a00f5edcd8c94a9a9127d13691068dfd4532ef03296f5f6346753d16962c",
+      "sha256": "480efdff63d6670d254c8ec34872d348506721f8e4a6532a30c693f4bafb8f74",
       "status": "added",
       "license": "GPL-3.0-only",
       "origin": "TubeFish repository addition; no separate third-party source declared"

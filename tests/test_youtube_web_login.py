@@ -29,6 +29,9 @@ class WebSessionTests(unittest.TestCase):
         self.root.mkdir(mode=0o700)
         self.addCleanup(shutil.rmtree, self.root, True)
         (self.root / '.tubefish-connect').write_bytes(b'connect\n')
+        settings = patch.object(youfish, '_settings_path', return_value=str(self.root / 'settings.json'))
+        settings.start()
+        self.addCleanup(settings.stop)
 
     def tearDown(self):
         ytm._session_cookies, ytm._session_suspended, ytm._session_media_allowed = self.old
@@ -149,6 +152,27 @@ class WebSessionTests(unittest.TestCase):
             self.assertTrue(youfish.youtube_restore_verified_vault(COOKIE)['ok'])
         self.assertEqual(ytm.selected_account()['name'],'Example channel')
         self.assertEqual(ytm.playback_cookies(),'')
+
+    def test_account_media_opt_in_is_restored_only_for_a_verified_saved_session(self):
+        self.assertTrue(youfish.set_youtube_vault_flags(True, False, 1, False)['ok'])
+        with patch.object(ytm, '_innertube', return_value=ACCOUNT):
+            self.assertFalse(youfish.youtube_restore_verified_vault(COOKIE)['account_media'])
+            self.assertTrue(youfish.youtube_allow_account_media(True)['account_media'])
+            with patch.object(youfish, '_atomic_write_json', side_effect=OSError('disk full')):
+                self.assertEqual(youfish.youtube_allow_account_media(False), {'ok': False, 'account_media': True})
+            ytm._session_cookies, ytm._session_media_allowed = None, False
+            with patch.object(ytm, '_innertube', return_value={}):
+                self.assertFalse(youfish.youtube_restore_verified_vault(COOKIE)['ok'])
+                self.assertEqual(ytm.playback_cookies(), '')
+            self.assertTrue(youfish.youtube_restore_verified_vault(COOKIE)['account_media'])
+            self.assertFalse(youfish.youtube_suspend_session(True)['account_media'])
+            self.assertEqual(ytm.playback_cookies(), '')
+            self.assertTrue(youfish.youtube_suspend_session(False)['account_media'])
+            self.assertFalse(youfish.youtube_allow_account_media(False)['account_media'])
+            self.assertFalse(youfish.youtube_restore_verified_vault(COOKIE)['account_media'])
+            self.assertTrue(youfish.youtube_allow_account_media(True)['account_media'])
+            self.assertTrue(youfish.set_youtube_vault_flags(True, True)['ok'])
+            self.assertFalse(youfish.youtube_restore_verified_vault(COOKIE)['account_media'])
 
     def test_corrupt_and_symlinked_profile_storage(self):
         db = self.root/'cookies.sqlite'

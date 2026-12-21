@@ -48,6 +48,7 @@ Item {
     property bool accountBusy: false
     property bool youtubeAccountMedia: false
     property bool rememberedSession: false
+    property int savedSessionSlot: 0
     property bool settingsLoaded: false
     property string uiCanvas: "ambience"
     property string uiDensity: "balanced"
@@ -349,6 +350,7 @@ Item {
             backend.sourceFollows = Array.isArray(s.source_follows) ? s.source_follows : []
             backend.collectionViews = s.collection_views && typeof s.collection_views === "object" ? s.collection_views : ({})
             backend.rememberedSession = !!s.remembered_session
+            backend.savedSessionSlot = s.youtube_saved_session_slot || 0
             backend.savedSessionBlocked = !!s.youtube_saved_session_blocked
             if (s.sponsorblock_actions && typeof s.sponsorblock_actions === "object")
                 backend.sbActions = s.sponsorblock_actions
@@ -635,11 +637,12 @@ Item {
         })
     }
     function allowYoutubeAccountMedia(enabled) {
-        if (backend.accountBusy || backend.privateSession) return
+        if (backend.accountBusy || backend.privateSession || !backend.settingsLoaded) return
         backend.accountBusy = true
         py.call("youfish.youtube_allow_account_media", [!!enabled], function(res) {
             backend.accountBusy = false
             backend.youtubeAccountMedia = !!(res && res.account_media)
+            if (!res || !res.ok) backend.toastRequested(qsTr("Could not save account preferences. Retry."))
         })
     }
     function importSessionFile(path, callback) {
@@ -657,7 +660,7 @@ Item {
     function restoreVaultSession(text, callback) {
         var lane = backend.fastLaneReady ? pyFast : py
         lane.call("youfish.youtube_restore_verified_vault", [text], function(res) {
-            backend.youtubeAccountMedia = false
+            backend.youtubeAccountMedia = !!(res && res.account_media)
             backend.loadLoginStatus()
             callback(res || {})
         })
@@ -666,10 +669,17 @@ Item {
         backend.savedSessionBlocked = !!value
         py.call("youfish.set_youtube_vault_flags", [backend.rememberedSession, !!value], function(res){if(callback)callback(!!(res && res.ok))})
     }
-    function rememberVault(value, callback) {
-        backend.rememberedSession = !!value
-        backend.savedSessionBlocked = false
-        py.call("youfish.set_youtube_vault_flags", [!!value, false], function(res){if(callback)callback(!!(res && res.ok))})
+    function rememberVault(value, slot, callback) {
+        var savedSlot = value ? slot : 0
+        py.call("youfish.set_youtube_vault_flags", [!!value, false, savedSlot, backend.youtubeAccountMedia], function(res) {
+            var ok = !!(res && res.ok)
+            if (ok) {
+                backend.rememberedSession = !!value
+                backend.savedSessionSlot = savedSlot
+                backend.savedSessionBlocked = false
+            }
+            if (callback) callback(ok)
+        })
     }
     function importBrowserLogin(callback) {
         py.call("youfish.youtube_import_login", [], function(res) {

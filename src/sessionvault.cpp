@@ -1,5 +1,4 @@
 #include "sessionvault.h"
-#include <Secrets/secret.h>
 #include <Secrets/storesecretrequest.h>
 #include <Secrets/storedsecretrequest.h>
 #include <Secrets/deletesecretrequest.h>
@@ -7,12 +6,14 @@
 
 using namespace Sailfish::Secrets;
 
-static Secret::Identifier sessionIdentifier(bool legacy = false)
+Secret::Identifier SessionVault::sessionIdentifier(Slot slot)
 {
-    // Standalone secret in the default storage plugin; its payload is separately
-    // encrypted by the default encryption plugin and protected by the device lock.
-    return Secret::Identifier(QStringLiteral("org.tubefish.TubeFish.youtube-session.v1"),
-                              QString(), legacy ? SecretManager::DefaultEncryptedStoragePluginName : SecretManager::DefaultStoragePluginName);
+    QString name = QStringLiteral("org.tubefish.TubeFish.youtube-session.v1");
+    if (slot == SlotA) name = QStringLiteral("org.tubefish.TubeFish.youtube-session.v2.a");
+    if (slot == SlotB) name = QStringLiteral("org.tubefish.TubeFish.youtube-session.v2.b");
+    return Secret::Identifier(name, QString(), slot == Legacy
+                              ? SecretManager::DefaultEncryptedStoragePluginName
+                              : SecretManager::DefaultStoragePluginName);
 }
 
 SessionVault::SessionVault(QObject *parent) : QObject(parent)
@@ -29,7 +30,7 @@ SessionVault::SessionVault(QObject *parent) : QObject(parent)
             abandoned->deleteLater();
             setLastError(-1); // local timeout, no service result
             emit busyChanged();
-            emit completed(QStringLiteral("restoreQuietly"), false, QString());
+            emit completed(QStringLiteral("restoreQuietly"), false, QString(), m_slot);
         } else {
             emit waiting();
         }
@@ -56,6 +57,7 @@ void SessionVault::track(Request *request, const QString &operation)
         int error = ok ? 0 : static_cast<int>(result.errorCode());
         const bool restoring = operation == QStringLiteral("restore") || operation == QStringLiteral("restoreQuietly");
         const bool absent = result.errorCode() == Result::InvalidSecretError;
+        const Slot slot = m_slot;
         QString data;
         if (ok && restoring) {
             const auto bytes = static_cast<StoredSecretRequest *>(request)->secret().data();
@@ -65,43 +67,68 @@ void SessionVault::track(Request *request, const QString &operation)
         m_request = nullptr;
         m_operation.clear();
         request->deleteLater();
+
+        // Standalone secrets cannot be overwritten. Only remove the inactive slot
+        // after a duplicate result, then try the write once more.
+        if (operation == QStringLiteral("store") && result.errorCode() == Result::SecretAlreadyExistsError) {
+            m_replacement = static_cast<StoreSecretRequest *>(request)->secret().data();
+            deleteSecret(QStringLiteral("clearInactive"), slot);
+            return;
+        }
+        QString completedOperation = operation;
+        if (operation == QStringLiteral("clearInactive")) {
+            const QByteArray replacement = m_replacement;
+            m_replacement.clear();
+            if (ok || absent) {
+                writeSecret(replacement, slot, QStringLiteral("retryStore"));
+                return;
+            }
+            completedOperation = QStringLiteral("store");
+        } else if (operation == QStringLiteral("retryStore")) {
+            completedOperation = QStringLiteral("store");
+        }
         // Only fall back if the preferred store explicitly says no secret exists.
-        // Never fall back from a locked/failed primary store to stale credentials.
-        if (restoring && !ok && absent && !m_legacy) {
-            readSecret(operation == QStringLiteral("restore"), true);
+        // This compatibility read applies only to sessions saved before v0.5.16.
+        if (restoring && !ok && absent && slot == Original) {
+            readSecret(operation == QStringLiteral("restore"), Legacy);
             return;
         }
         if (operation == QStringLiteral("forget")) {
-            if (!m_legacy) {
-                m_primaryDeleteOk = ok || absent;
-                m_primaryDeleteError = m_primaryDeleteOk ? 0 : error;
-                deleteSecret(true);
+            if (!ok && !absent && !m_deleteError)
+                m_deleteError = error;
+            if (slot != Legacy) {
+                deleteSecret(operation, static_cast<Slot>(slot + 1));
                 return;
             }
-            // Verify both locations; do not clear the restore-block flag on partial deletion.
-            ok = m_primaryDeleteOk && (ok || absent);
-            if (!m_primaryDeleteOk) error = m_primaryDeleteError;
+            ok = !m_deleteError;
+            error = m_deleteError;
         }
         setLastError(ok ? 0 : error);
         emit busyChanged();
         // Never log payloads or raw service errors.
-        emit completed(operation, ok, data);
+        emit completed(completedOperation, ok, data, slot);
     });
     request->startRequest();
 }
 
-void SessionVault::store(const QString &session)
+void SessionVault::store(const QString &session, int activeSlot)
 {
     if (busy()) return;
     const QByteArray data = session.toUtf8();
     if (data.isEmpty() || data.size() > 1024 * 1024) {
         setLastError(-2);
-        emit completed(QStringLiteral("store"), false, QString());
+        emit completed(QStringLiteral("store"), false, QString(), activeSlot);
         return;
     }
-    m_legacy = false;
     setLastError(0);
-    Secret secret(sessionIdentifier());
+    // Keep the published slot readable until TubeFish commits the replacement in settings.
+    writeSecret(data, activeSlot == SlotA ? SlotB : SlotA, QStringLiteral("store"));
+}
+
+void SessionVault::writeSecret(const QByteArray &data, Slot slot, const QString &operation)
+{
+    m_slot = slot;
+    Secret secret(sessionIdentifier(slot));
     secret.setType(Secret::TypeBlob);
     secret.setData(data);
     auto *request = new StoreSecretRequest(this);
@@ -112,32 +139,32 @@ void SessionVault::store(const QString &session)
     request->setEncryptionPluginName(SecretManager::DefaultEncryptionPluginName);
     request->setUserInteractionMode(SecretManager::SystemInteraction);
     request->setSecret(secret);
-    track(request, QStringLiteral("store"));
+    track(request, operation);
 }
 
-void SessionVault::restore()
+void SessionVault::restore(int slot)
 {
-    restoreWithInteraction(true);
+    restoreWithInteraction(true, slot);
 }
 
-void SessionVault::restoreQuietly()
+void SessionVault::restoreQuietly(int slot)
 {
-    restoreWithInteraction(false);
+    restoreWithInteraction(false, slot);
 }
 
-void SessionVault::restoreWithInteraction(bool interactive)
+void SessionVault::restoreWithInteraction(bool interactive, int slot)
 {
     if (busy()) return;
     setLastError(0);
-    readSecret(interactive, false);
+    readSecret(interactive, slot == SlotA || slot == SlotB ? static_cast<Slot>(slot) : Original);
 }
 
-void SessionVault::readSecret(bool interactive, bool legacy)
+void SessionVault::readSecret(bool interactive, Slot slot)
 {
-    m_legacy = legacy;
+    m_slot = slot;
     auto *request = new StoredSecretRequest(this);
     request->setManager(&m_manager);
-    request->setIdentifier(sessionIdentifier(legacy));
+    request->setIdentifier(sessionIdentifier(slot));
     request->setUserInteractionMode(interactive ? SecretManager::SystemInteraction : SecretManager::PreventInteraction);
     track(request, interactive ? QStringLiteral("restore") : QStringLiteral("restoreQuietly"));
 }
@@ -146,15 +173,16 @@ void SessionVault::forget()
 {
     if (busy()) return;
     setLastError(0);
-    deleteSecret(false);
+    m_deleteError = 0;
+    deleteSecret(QStringLiteral("forget"), Original);
 }
 
-void SessionVault::deleteSecret(bool legacy)
+void SessionVault::deleteSecret(const QString &operation, Slot slot)
 {
-    m_legacy = legacy;
+    m_slot = slot;
     auto *request = new DeleteSecretRequest(this);
     request->setManager(&m_manager);
-    request->setIdentifier(sessionIdentifier(legacy));
+    request->setIdentifier(sessionIdentifier(slot));
     request->setUserInteractionMode(SecretManager::SystemInteraction);
-    track(request, QStringLiteral("forget"));
+    track(request, operation);
 }

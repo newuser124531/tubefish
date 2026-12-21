@@ -16,7 +16,9 @@ Searches and playback send requests to the selected provider and its media infra
 
 YouTube sign-in uses an application-owned, temporary Gecko profile in the TubeFish sandbox. It does not read the stock browser's private cookie database. On explicit Connect, only scoped authentication data is considered for the session handoff, followed by account validation. The temporary profile is removed after the attempt. In-memory sessions are used for account operations; extractor calls that need a session may use temporary owner-only cookie files. These are removed after use. Advanced session-file import must be initiated by the user; the original export remains the user's responsibility.
 
-Remembered sessions are stored via owner-only, device-lock-protected Sailfish Secrets requests. Automatic non-interactive restoration is attempted where a saved session exists. A locked secret may require explicit authentication. There is no persistent plaintext fallback. Sign out requests removal from the current and legacy store; failed removal blocks restoration until resolved. Storage availability, session expiry or provider revocation can require fresh sign-in.
+Remembered sessions are stored via owner-only, device-lock-protected Sailfish Secrets requests. An update saves the replacement before changing which entry is restored. Automatic non-interactive restoration is attempted where a saved session exists. A locked secret may require explicit authentication. There is no persistent plaintext fallback. Sign out requests removal of both session entries and the legacy entries. Failed removal blocks restoration until resolved. Storage availability, session expiry or provider revocation can require fresh sign-in.
+
+**Use account for search and playback** is off by default. If you opt in for a remembered session, TubeFish saves that choice and applies it after verifying the restored account. Private viewing suspends account use and signing out clears the saved choice.
 
 PeerTube credentials are sent to the selected instance; its token is held in memory. Full remote synchronisation and multiple independent persistent profiles are not implemented.
 
